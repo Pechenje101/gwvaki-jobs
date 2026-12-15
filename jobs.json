@@ -1,9 +1,37 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-15T22:45:54.548303+00:00",
+ "generated_at": "2026-12-15T23:19:28.845689+00:00",
  "window_days": 7,
  "count": 61,
+ "sources": {
+  "tg_channels": [
+   "cpa_people",
+   "opento_igaming",
+   "IT_iGaming",
+   "betting_job",
+   "igaming_work",
+   "igcwork",
+   "cryptoheadhunter",
+   "fintech_vacancy",
+   "HRCPAgram",
+   "holder_job_devs",
+   "iGamingoffice",
+   "gambling_vacancy",
+   "roi_hunters",
+   "fintech_work",
+   "workingincrypto",
+   "recrutico_hiring"
+  ],
+  "chats": [
+   "cyprusithr"
+  ],
+  "feeds": [
+   "🏠 Удалёнка",
+   "🌍 Глобальная удалёнка",
+   "🪙 Crypto & Web3"
+  ]
+ },
  "jobs": [
   {
    "id": 1617959,
