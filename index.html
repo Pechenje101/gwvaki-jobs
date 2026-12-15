@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gwaki Jobs — вакансии iGaming</title>
+<meta name="description" content="Каталог вакансий iGaming за 7 дней из канала @gwvaki: беттинг, казино, крипта, аффилейт. Поиск по ключевым словам, отклик в один тап.">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:title" content="Gwaki Jobs — вакансии iGaming">
+<meta property="og:description" content="Свежие вакансии за 7 дней из канала @gwvaki. Поиск, фильтры, отклик в один тап.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%230a0e17'/%3E%3Crect x='12' y='12' width='40' height='40' rx='10' fill='none' stroke='%2330d5a8' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%237c5cff'/%3E%3Ccircle cx='40' cy='24' r='4' fill='%237c5cff'/%3E%3Ccircle cx='24' cy='40' r='4' fill='%237c5cff'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%237c5cff'/%3E%3C/svg%3E">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* ============ Gwaki Jobs — тёмная витрина в стиле Apple ============
+   Палитра: глубокий графит-навy, стеклянные карточки, один неоновый
+   градиент (violet→mint) на CTA и фокусе, золото — только зарплата.
+   Светлая тема включается по Telegram colorScheme / системе. */
+:root{
+  --maxw: 760px;
+  --grad: linear-gradient(135deg, #7c5cff 0%, #30d5a8 100%);
+  --grad-soft: linear-gradient(135deg, rgba(124,92,255,.16), rgba(48,213,168,.16));
+  --gold: #f5c04e;
+  --r-card: 22px; --r-pill: 999px;
+  --ease-spring: cubic-bezier(.32,.72,.24,1.08);
+  --shadow-card: 0 10px 30px rgba(0,0,0,.35);
+}
+html[data-theme="dark"]{
+  --bg:#0a0e17; --bg-2:#0e1424;
+  --text:#f2f5fa; --text-2:#98a2b3; --text-3:#6b7686;
+  --card: rgba(255,255,255,.048); --card-br: rgba(255,255,255,.09);
+  --card-hi: rgba(255,255,255,.085);
+  --chip: rgba(255,255,255,.06); --chip-on: rgba(124,92,255,.22);
+  --mark: rgba(48,213,168,.28);
+  --skel: rgba(255,255,255,.06);
+  --topbar: rgba(10,14,23,.72);
+}
+html[data-theme="light"]{
+  --bg:#f4f5f8; --bg-2:#eceef3;
+  --text:#10141c; --text-2:#5b6472; --text-3:#8a93a2;
+  --card: rgba(255,255,255,.92); --card-br: rgba(16,20,28,.07);
+  --card-hi: #ffffff;
+  --chip: rgba(16,20,28,.05); --chip-on: rgba(124,92,255,.14);
+  --mark: rgba(48,213,168,.3);
+  --skel: rgba(16,20,28,.06);
+  --topbar: rgba(244,245,248,.78);
+  --shadow-card: 0 10px 28px rgba(24,32,48,.09);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.45; letter-spacing:-.006em;
+  min-height:100dvh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+/* фоновый слой: медленно плывущие кости/чипы + мягкое свечение сверху */
+#bg{position:fixed; inset:0; z-index:0; pointer-events:none}
+.glow{position:fixed; inset:-20% -20% 40%; z-index:0; pointer-events:none;
+  background:radial-gradient(50% 45% at 50% 0%, rgba(124,92,255,.14), transparent 70%),
+             radial-gradient(34% 30% at 78% 12%, rgba(48,213,168,.10), transparent 70%);
+}
+.wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto;
+  padding:0 18px calc(28px + env(safe-area-inset-bottom));}
+
+/* ============ шапка ============ */
+.topbar{position:sticky; top:0; z-index:5; padding:calc(10px + env(safe-area-inset-top)) 0 10px;
+  background:linear-gradient(var(--topbar), var(--topbar));
+  backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid var(--card-br); margin:0 -18px; padding-left:18px; padding-right:18px;}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:inherit}
+.brand .logo{width:34px; height:34px; border-radius:10px; background:var(--grad-soft);
+  border:1px solid var(--card-br); display:grid; place-items:center; flex:none}
+.brand b{font-size:17px; font-weight:700; letter-spacing:-.02em}
+.brand .count{margin-left:auto; font-size:12.5px; font-weight:600; color:var(--text-2);
+  background:var(--chip); border:1px solid var(--card-br); padding:5px 11px; border-radius:var(--r-pill);
+  white-space:nowrap}
+.brand .count b{color:var(--text); font-size:13px}
+
+/* ============ hero ============ */
+.hero{padding:clamp(34px,9vw,64px) 2px 6px; text-align:center}
+.hero h1{margin:0; font-size:clamp(30px,7.4vw,44px); font-weight:800; letter-spacing:-.035em; line-height:1.06}
+.hero h1 .hl{background:var(--grad); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent}
+.hero .sub{margin:12px auto 0; max-width:34em; color:var(--text-2); font-size:clamp(14px,3.6vw,15.5px)}
+.hero .sub a{color:var(--text); text-decoration:none; border-bottom:1px solid var(--card-br)}
+
+/* ============ поиск ============ */
+.search{position:relative; margin:clamp(22px,5vw,30px) auto 0; max-width:560px}
+.search .lens{position:absolute; left:18px; top:50%; transform:translateY(-50%); color:var(--text-3); pointer-events:none}
+.search input{
+  width:100%; height:clamp(52px,12vw,60px); border-radius:var(--r-pill);
+  background:var(--card); border:1px solid var(--card-br); color:var(--text);
+  font-size:clamp(16px,4.2vw,17.5px); font-family:inherit; padding:0 52px 0 52px; outline:none;
+  box-shadow:var(--shadow-card); transition:border-color .25s, box-shadow .25s, background .25s;
+}
+.search input::placeholder{color:var(--text-3)}
+.search input:focus{border-color:rgba(124,92,255,.55); background:var(--card-hi);
+  box-shadow:0 0 0 4px rgba(124,92,255,.14), var(--shadow-card)}
+.search .clear{position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  width:34px; height:34px; border-radius:50%; border:0; background:var(--chip); color:var(--text-2);
+  font-size:16px; line-height:1; cursor:pointer; display:none; place-items:center}
+.search .clear:hover{background:var(--chip-on); color:var(--text)}
+.search.dirty .clear{display:grid}
+
+/* быстрые фильтры-чипы: горизонтальная лента, скролл пальцем на мобиле */
+.chips{display:flex; gap:8px; overflow-x:auto; padding:16px 2px 4px; margin:0 -18px; padding-left:20px; padding-right:20px;
+  scrollbar-width:none; -ms-overflow-style:none; scrollbar-color:transparent}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none; border:1px solid var(--card-br); background:var(--chip); color:var(--text-2);
+  border-radius:var(--r-pill); padding:8px 15px; font-size:13.5px; font-weight:600; cursor:pointer;
+  font-family:inherit; transition:all .2s}
+.chip:hover{color:var(--text)}
+.chip.on{background:var(--chip-on); border-color:rgba(124,92,255,.5); color:var(--text)}
+.meta{margin:18px 2px 6px; color:var(--text-3); font-size:13px; text-align:left; min-height:18px}
+
+/* ============ лента вакансий ============ */
+.results{display:flex; flex-direction:column; gap:14px; padding-top:6px}
+.job{background:var(--card); border:1px solid var(--card-br); border-radius:var(--r-card);
+  box-shadow:var(--shadow-card); padding:17px 17px 15px; cursor:pointer; position:relative;
+  opacity:0; transform:translateY(14px) scale(.985);
+  animation:rise .5s var(--ease-spring) forwards; animation-delay:calc(min(var(--i,0),14) * 38ms);
+  transition:background .25s, border-color .25s}
+@keyframes rise{to{opacity:1; transform:none}}
+.job:hover{background:var(--card-hi); border-color:var(--card-br)}
+.job.closed{opacity:.55}
+.job.closed:hover{opacity:.75}
+.job.flash{animation:rise .5s var(--ease-spring) forwards, pulse 1.6s ease 0s}
+@keyframes pulse{0%,100%{background:var(--card)} 35%{background:var(--chip-on); border-color:rgba(48,213,168,.45)}}
+.jhead{display:flex; gap:13px; align-items:flex-start}
+.jico{width:46px; height:46px; border-radius:14px; flex:none; display:grid; place-items:center;
+  font-weight:700; font-size:19px; color:#fff; letter-spacing:0; margin-top:2px}
+.jbody{flex:1; min-width:0}
+.jtitle{margin:0 0 3px; font-size:16.5px; font-weight:700; letter-spacing:-.015em; line-height:1.28}
+.jtitle mark{background:var(--mark); color:inherit; border-radius:4px; padding:0 2px}
+.jmeta{display:flex; flex-wrap:wrap; gap:4px 10px; color:var(--text-2); font-size:13px; align-items:center}
+.jmeta .dot{width:2.5px; height:2.5px; border-radius:50%; background:var(--text-3); flex:none}
+.jsal{margin-left:auto; color:var(--gold); font-weight:700; font-size:13px; white-space:nowrap}
+.jbadges{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
+.tag{font-size:11.5px; font-weight:600; color:var(--text-2); background:var(--chip);
+  border:1px solid var(--card-br); padding:3.5px 9px; border-radius:var(--r-pill); white-space:nowrap}
+.tag.loc{color:var(--text); background:var(--chip-on)}
+.badge-closed{font-size:11.5px; font-weight:700; color:var(--gold); background:rgba(245,192,78,.12);
+  border:1px solid rgba(245,192,78,.35); padding:3.5px 10px; border-radius:var(--r-pill)}
+.jdesc{margin:10px 0 0; color:var(--text-2); font-size:13.8px; line-height:1.5; white-space:pre-line;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:break-word}
+.job.open .jdesc{-webkit-line-clamp:unset; display:block; overflow:visible}
+.jdesc mark{background:var(--mark); color:inherit; border-radius:4px; padding:0 2px}
+.jfoot{display:flex; align-items:center; gap:12px; margin-top:13px}
+.when{color:var(--text-3); font-size:12.5px; white-space:nowrap}
+.golink{color:var(--text-3); font-size:12.5px; text-decoration:none; border-bottom:1px dotted var(--text-3)}
+.golink:hover{color:var(--text-2)}
+.cta{margin-left:auto; text-decoration:none; color:#fff; font-weight:700; font-size:14px;
+  background:var(--grad); padding:10px 18px; border-radius:var(--r-pill); white-space:nowrap;
+  box-shadow:0 6px 18px rgba(84,160,200,.22); transition:transform .18s var(--ease-spring), box-shadow .18s}
+.cta:hover{transform:translateY(-1.5px); box-shadow:0 10px 24px rgba(84,160,200,.3)}
+.cta:active{transform:scale(.97)}
+/* раскрытая карточка: полный CTA снизу */
+.job .cta-big{display:none}
+.job.open .cta-big{display:flex; margin-top:14px; text-decoration:none; color:#fff; font-weight:700; font-size:15px;
+  background:var(--grad); border-radius:16px; padding:14px 18px; align-items:center; justify-content:center; gap:9px;
+  box-shadow:0 8px 22px rgba(84,160,200,.25); transition:transform .18s var(--ease-spring)}
+.job.open .cta-big:hover{transform:translateY(-2px)}
+.job.open .cta-big:active{transform:scale(.98)}
+.job.open .cta{display:none}
+.chev{position:absolute; right:15px; top:19px; color:var(--text-3); transition:transform .3s}
+.job.open .chev{transform:rotate(180deg)}
+/* скелетоны загрузки */
+.skel{height:132px; border-radius:var(--r-card); background:var(--card); border:1px solid var(--card-br);
+  position:relative; overflow:hidden}
+.skel::after{content:""; position:absolute; inset:0; transform:translateX(-100%);
+  background:linear-gradient(90deg, transparent, var(--skel), transparent); animation:sh 1.4s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+/* пусто/ошибка */
+.empty{padding:54px 20px; text-align:center; color:var(--text-2); border:1px dashed var(--card-br);
+  border-radius:var(--r-card); background:var(--card)}
+.empty .e-ico{font-size:34px; margin-bottom:10px; filter:saturate(.7)}
+.empty b{color:var(--text); display:block; font-size:16.5px; margin-bottom:6px}
+.retry{margin-top:16px; border:0; cursor:pointer; font-family:inherit; font-weight:600; font-size:14px;
+  color:#fff; background:var(--grad); border-radius:var(--r-pill); padding:11px 22px}
+/* подвал */
+footer{margin-top:34px; padding-top:18px; border-top:1px solid var(--card-br);
+  color:var(--text-3); font-size:12.5px; line-height:1.6; text-align:center}
+footer a{color:var(--text-2); text-decoration:none; border-bottom:1px solid var(--card-br)}
+footer a:hover{color:var(--text)}
+:focus-visible{outline:2px solid rgba(124,92,255,.7); outline-offset:2px; border-radius:8px}
+@media (max-width:640px){
+  .jico{width:40px; height:40px; border-radius:12px; font-size:17px}
+  .jtitle{font-size:15.5px}
+  .cta{padding:9px 15px; font-size:13.5px}
+  .jfoot{gap:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important; scroll-behavior:auto}
+  .job{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="https://t.me/gwvaki" target="_blank" rel="noopener" aria-label="Gwaki Jobs, канал gwvaki">
+      <span class="logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="url(#g1)" stroke-width="2"/>
+          <circle cx="9" cy="9" r="1.7" fill="#7c5cff"/><circle cx="15" cy="9" r="1.7" fill="#7c5cff"/>
+          <circle cx="9" cy="15" r="1.7" fill="#30d5a8"/><circle cx="15" cy="15" r="1.7" fill="#30d5a8"/>
+          <defs><linearGradient id="g1" x1="3" y1="21" x2="21" y2="3">
+            <stop stop-color="#7c5cff"/><stop offset="1" stop-color="#30d5a8"/></linearGradient></defs>
+        </svg>
+      </span>
+      <b>Gwaki&nbsp;Jobs</b>
+      <span class="count" id="brandCount"><b>—</b></span>
+    </a>
+  </header>
+
+  <section class="hero">
+    <h1>Вакансии <span class="hl">iGaming</span><br>и беттинга</h1>
+    <p class="sub">Свежие вакансии за 7 дней из канала <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a> — казино, беттинг, крипта, аффилейт. Отклик рекрутеру в один тап.</p>
+    <div class="search" id="searchBox">
+      <svg class="lens" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+             placeholder="Должность, навык или компания…" aria-label="Поиск по вакансиям">
+      <button class="clear" id="clear" aria-label="Очистить поиск">✕</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Быстрые фильтры"></div>
+  </section>
+
+  <div class="meta" id="meta" aria-live="polite"></div>
+  <section class="results" id="results" aria-label="Список вакансий"></section>
+
+  <footer>
+    Источник — канал <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a>: каждая вакансия проходит модерацию владельца.<br>
+    Каталог обновляется автоматически после каждой публикации · окно 7 дней.
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ============ Gwaki Jobs: витрина публикаций @gwvaki ============
+   Данные: jobs.json рядом с этой страницей (пишет hirify-bot при каждой
+   публикации/закрытии/удалении поста и на старте рана). Всё локально в
+   браузере: поиск по токенам с весами, живая лента, аккордеон карточек.
+   В Telegram — тема/шапка/хаптика через WebApp SDK; в браузере — обычный
+   адаптивный сайт. */
+
+const $ = (s) => document.querySelector(s);
+const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined
+  ? window.Telegram.WebApp : null;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let DATA = null;          // {jobs, generated_at, channel…}
+let query = '';
+const chips = new Set();  // выбранные быстрые фильтры
+let renderIdx = 0, lastJobIds = null;
+
+/* ---------- тема: Telegram colorScheme → иначе системная ---------- */
+(function initTheme() {
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  if (tg && tg.colorScheme) dark = (tg.colorScheme === 'dark');
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('meta[name=theme-color]').content = dark ? '#0a0e17' : '#f4f5f8';
+  try {
+    if (tg) { tg.ready(); tg.expand(); }
+    if (tg && tg.setHeaderColor) tg.setHeaderColor(dark ? '#0a0e17' : '#f4f5f8');
+    if (tg && tg.setBackgroundColor) tg.setBackgroundColor(dark ? '#0a0e17' : '#f4f5f8');
+  } catch (e) { /* вне Telegram — штатно */ }
+})();
+
+/* ---------- фон: кости и чипы, медленный дрейф ---------- */
+(function bg() {
+  const cv = $('#bg'), ctx = cv.getContext('2d');
+  let W, H, dpr, shapes = [], raf = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const PIPS = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawn(n) {
+    shapes = Array.from({length: n}, () => ({
+      x: rnd(0, 1), y: rnd(0, 1.15),            // доли экрана
+      s: rnd(34, 96), rot: rnd(0, Math.PI * 2), vr: rnd(-.12, .12) / 60,
+      dx: rnd(-.06, .06) / 100, dy: rnd(-.045, .03) / 100,
+      a: rnd(.05, .11), die: Math.random() < .62, face: 1 + (Math.random() * 6 | 0),
+      hue: Math.random() < .5 ? '124,92,255' : '48,213,168',
+    }));
+  }
+  function die(s) { // контурная кость с точками — минимализм, без заливки
+    const r = s.s * .22;
+    ctx.beginPath();
+    ctx.roundRect(-s.s / 2, -s.s / 2, s.s, s.s, r);
+    ctx.stroke();
+    const p = s.s * .16, q = s.s / 2 - p;
+    ctx.beginPath();
+    for (const i of (PIPS[s.face] || PIPS[5])) {
+      const px = (i % 3 - 1) * q, py = ((i / 3 | 0) - 1) * q;
+      ctx.moveTo(px + p, py); ctx.arc(px, py, p, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  }
+  function chip(s) { // покерный чип: кольцо + пунктирная кайма
+    ctx.beginPath(); ctx.arc(0, 0, s.s / 2, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, s.s * .58, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([s.s * .1, s.s * .14]);
+    ctx.beginPath(); ctx.arc(0, 0, s.s * .79, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    const par = (scrollY || 0) * .22;           // лёгкий параллакс при скролле
+    for (const s of shapes) {
+      s.x += s.dx; s.y += s.dy; s.rot += s.vr;
+      if (s.x < -.15) s.x = 1.15; if (s.x > 1.15) s.x = -.15;
+      if (s.y < -.15) s.y = 1.15; if (s.y > 1.15) s.y = -.15;
+      const x = s.x * W, y = s.y * H - par;
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(s.rot);
+      ctx.lineWidth = Math.max(1.1, s.s * .028);
+      ctx.strokeStyle = `rgba(${s.hue},${s.a * 1.6})`;
+      ctx.fillStyle = `rgba(255,255,255,${s.a * .95})`;
+      (s.die ? die : chip)(s);
+      ctx.restore();
+    }
+    if (!reduceMotion) raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    resize();
+    spawn(W < 480 ? 9 : 13);
+    cancelAnimationFrame(raf);
+    frame();
+  }
+  addEventListener('resize', start, {passive: true});
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(raf);
+    else if (!reduceMotion) raf = requestAnimationFrame(frame);
+  });
+  start();
+})();
+
+/* ---------- утилиты ---------- */
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+  (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural = (n, one, few, many) => {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+};
+function timeAgo(iso) {
+  const t = Date.parse(iso); if (!t) return '';
+  const m = Math.max(0, (Date.now() - t) / 60000 | 0);
+  if (m < 1) return 'только что';
+  if (m < 60) return `${m} ${plural(m,'минуту','минуты','минут')} назад`;
+  const h = m / 60 | 0;
+  if (h < 24) return `${h} ${plural(h,'час','часа','часов')} назад`;
+  const d = h / 24 | 0;
+  return d === 1 ? 'вчера' : `${d} ${plural(d,'день','дня','дней')} назад`;
+}
+const MONO = ['#7c5cff,#30d5a8','#2f8fff,#7c5cff','#30d5a8,#2fb98a','#8f6cf0,#2f8fff'];
+function monogram(job) {
+  const src = (job.company || job.title || 'G') + 'GW';
+  const ch = [...src].find((c) => /\p{L}|\d/u.test(c)) || 'G';
+  const h = [...src].reduce((a, c) => a + c.codePointAt(0), 7);
+  return { ch: ch.toUpperCase(), grad: MONO[h % MONO.length] };
+}
+function haptic(kind) {
+  try {
+    if (tg && tg.HapticFeedback) {
+      if (kind === 'light') tg.HapticFeedback.impactOccurred('light');
+      else tg.HapticFeedback.selectionChanged();
+    }
+  } catch (e) { /* нет хаптики — не беда */ }
+}
+
+/* ---------- поиск: токены с весами (title×3, company/skills×2, текст×1) ---------- */
+const norm = (s) => String(s ?? '').toLowerCase().replace(/[ё]/g, 'е');
+function tokens(s) {
+  return norm(s).split(/[^0-9a-zа-я]+/i).filter((t) => t.length >= 2);
+}
+function scoreJob(job, toks) {
+  const hay = {
+    title: norm(job.title), company: norm(job.company),
+    skills: norm((job.skills || []).join(' ')), desc: norm(job.description),
+    misc: norm([job.location, job.work_format, job.salary, job.grade, job.employment_type].join(' ')),
+  };
+  let score = 0;
+  for (const t of toks) {                    // AND: каждый токен должен найтись
+    let w = 0;
+    if (hay.title.includes(t)) w = 3;
+    else if (hay.company.includes(t) || hay.skills.includes(t)) w = 2;
+    else if (hay.desc.includes(t) || hay.misc.includes(t)) w = 1;
+    if (!w) return 0;
+    score += w;
+  }
+  return score || 1;
+}
+function filterJobs(jobs) {
+  const qToks = tokens(query);
+  const cToks = [...chips].flatMap((c) => tokens(c));
+  const all = [...qToks, ...cToks];
+  if (!all.length) return jobs;
+  return jobs
+    .map((j) => ({ j, s: scoreJob(j, all) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || (b.j.posted_at > a.j.posted_at ? 1 : -1))
+    .map((x) => x.j);
+}
+
+/* ---------- быстрые фильтры: топ-слова реальных данных ---------- */
+const CHIP_STOP = new Set(['и','в','на','с','для','the','and','of','a','to','по','из','за','от',
+  'remot','vacancy','vacancies','job','jobs','вакансия','вакансии','работа','ищем','нужен']);
+function computeChips(jobs) {
+  const freq = new Map();
+  for (const j of jobs) {
+    const words = new Set([
+      ...tokens(j.title), ...tokens((j.skills || []).join(' ')),
+      ...(j.work_format ? [norm(j.work_format)] : []),
+      ...(j.location ? [norm(j.location)] : []),
+    ]);
+    for (const w of words) if (w.length >= 3 && !CHIP_STOP.has(w)) freq.set(w, (freq.get(w) || 0) + 1);
+  }
+  return [...freq.entries()]
+    .sort((a, b) => b[1] - a[1]).slice(0, 9)
+    .map(([w]) => w[0].toUpperCase() + w.slice(1));
+}
+function renderChips(words) {
+  const box = $('#chips');
+  box.textContent = '';
+  for (const w of words) {
+    const b = document.createElement('button');
+    b.className = 'chip' + (chips.has(w) ? ' on' : '');
+    b.type = 'button'; b.textContent = w;
+    b.addEventListener('click', () => {
+      chips.has(w) ? chips.delete(w) : chips.add(w);
+      b.classList.toggle('on');
+      haptic('select');
+      renderList();
+    });
+    box.appendChild(b);
+  }
+}
+
+/* ---------- подсветка совпадений ---------- */
+function markHits(text, toks) {
+  const src = String(text ?? ''); if (!toks.length) return esc(src);
+  const rx = new RegExp(`(${toks.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+  return esc(src).replace(rx, '<mark>$1</mark>');
+}
+
+/* ---------- карточка ---------- */
+function jobCard(job, toks, i) {
+  const { ch, grad } = monogram(job);
+  const contact = job.contact || {};
+  const closed = job.status === 'closed';
+  const skills = (job.skills || []).slice(0, 4);
+  const ctaUrl = job.contact_url || job.post_url || 'https://t.me/gwvaki';
+  const loc = job.location || job.work_format;
+  const el = document.createElement('article');
+  el.className = 'job' + (closed ? ' closed' : '');
+  el.style.setProperty('--i', i);
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-expanded', 'false');
+  el.innerHTML = `
+    <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="jhead">
+      <div class="jico" style="background:linear-gradient(135deg,${grad})">${esc(ch)}</div>
+      <div class="jbody">
+        <h3 class="jtitle">${markHits(job.title, toks)}</h3>
+        <div class="jmeta">
+          ${job.company ? `<span>${markHits(job.company, toks)}</span><i class="dot"></i>` : ''}
+          ${loc ? `<span>${esc(loc)}</span>` : ''}
+          ${job.salary ? `<span class="jsal">${esc(job.salary)}</span>` : ''}
+        </div>
+        ${(skills.length || closed) ? `<div class="jbadges">
+          ${skills.map((s) => `<span class="tag">${esc(s)}</span>`).join('')}
+          ${closed ? '<span class="badge-closed">🔒 закрыта</span>' : ''}
+        </div>` : ''}
+        <p class="jdesc">${markHits(job.description, toks)}</p>
+      </div>
+    </div>
+    <div class="jfoot">
+      <span class="when">${timeAgo(job.posted_at)}</span>
+      ${job.post_url ? `<a class="golink" href="${esc(job.post_url)}" target="_blank" rel="noopener">пост ↗</a>` : ''}
+      ${closed
+        ? `<a class="cta" style="background:var(--chip);color:var(--text-2);box-shadow:none" href="${esc(job.post_url || ctaUrl)}" target="_blank" rel="noopener">Смотреть пост</a>`
+        : `<a class="cta" href="${esc(ctaUrl)}" target="_blank" rel="noopener">Откликнуться ↗</a>`}
+    </div>
+    ${!closed ? `<a class="cta-big" href="${esc(ctaUrl)}" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21 3 10.5 13.5M21 3l-6.6 18-3.9-7.5L3 9.6 21 3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Откликнуться ${contact.display ? '· ' + esc(contact.display) : 'в Telegram'}</a>` : ''}
+  `;
+  const toggle = () => {
+    el.classList.toggle('open');
+    el.setAttribute('aria-expanded', el.classList.contains('open'));
+    haptic('light');
+  };
+  el.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;      // ссылки работают сами
+    toggle();
+  });
+  el.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+  return el;
+}
+
+/* ---------- лента ---------- */
+function renderList() {
+  const box = $('#results'), meta = $('#meta');
+  const jobs = DATA ? DATA.jobs : [];
+  const toks = [...tokens(query), ...[...chips].flatMap((c) => tokens(c))];
+  const list = filterJobs(jobs);
+
+  const fresh = jobs.map((j) => j.id).join(',');
+  const isNewData = lastJobIds !== null && fresh !== lastJobIds;
+
+  if (!DATA) {                               // скелетоны до первого ответа
+    box.textContent = '';
+    for (let i = 0; i < 4; i++) box.appendChild(Object.assign(document.createElement('div'), {className: 'skel'}));
+    meta.textContent = 'Загружаем вакансии…';
+    return;
+  }
+  box.textContent = '';
+  if (!list.length) {
+    const hasFilter = !!(query || chips.size);
+    const div = document.createElement('div');
+    div.className = 'empty';
+    div.innerHTML = hasFilter
+      ? `<div class="e-ico">🎲</div><b>Ничего не нашлось</b>Попробуйте другое слово или сбросьте фильтры — вакансии приходят каждый день.`
+      : `<div class="e-ico">🎲</div><b>Пока пусто</b>Вакансии появятся сразу после следующей публикации в канале.`;
+    box.appendChild(div);
+  } else {
+    const frag = document.createDocumentFragment();
+    list.forEach((j, i) => frag.appendChild(jobCard(j, toks, i)));
+    box.appendChild(frag);
+    renderIdx = list.length;
+  }
+  meta.textContent = query || chips.size
+    ? `${list.length} ${plural(list.length,'результат','результата','результатов')} по запросу${query ? ` «${query}»` : ''}`
+    : `${list.length} ${plural(list.length,'вакансия','вакансии','вакансий')} · обновлено ${timeAgo(DATA.generated_at) || 'только что'}`;
+  $('#brandCount').innerHTML = `<b>${jobs.length}</b> за 7 дней`;
+  if (isNewData) {                           // лента ожила: мигнём новыми
+    box.querySelectorAll('.job').forEach((el, i) => {
+      if (i < 3) el.classList.add('flash');
+    });
+  }
+  lastJobIds = fresh;
+}
+
+/* ---------- загрузка данных ---------- */
+async function loadJobs({ silent } = {}) {
+  try {
+    const r = await fetch('jobs.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    const first = DATA === null;
+    DATA = d;
+    if (first || !chips.size) renderChips(computeChips(d.jobs || []));
+    renderList();
+  } catch (e) {
+    if (!DATA) {
+      $('#results').textContent = '';
+      const div = document.createElement('div');
+      div.className = 'empty';
+      div.innerHTML = `<div class="e-ico">📡</div><b>Не удалось загрузить вакансии</b>Сеть моргнула — попробуем ещё раз.<br><button class="retry" type="button">Повторить</button>`;
+      div.querySelector('.retry').addEventListener('click', () => loadJobs());
+      $('#results').appendChild(div);
+      $('#meta').textContent = '';
+    } else if (!silent) {
+      renderList();  // старые данные остаются, следующая попытка — по таймеру
+    }
+  }
+}
+
+/* ---------- поиск ---------- */
+let deb = 0;
+$('#q').addEventListener('input', (e) => {
+  query = e.target.value.trim();
+  $('#searchBox').classList.toggle('dirty', !!query);
+  clearTimeout(deb);
+  deb = setTimeout(renderList, 160);
+});
+$('#clear').addEventListener('click', () => {
+  $('#q').value = ''; query = '';
+  $('#searchBox').classList.remove('dirty');
+  renderList(); $('#q').focus();
+});
+
+/* ---------- обновление: возврат в приложение / таймер ---------- */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) loadJobs({ silent: true });
+});
+setInterval(() => { if (!document.hidden) loadJobs({ silent: true }); }, 5 * 60 * 1000);
+addEventListener('resize', () => { if (renderIdx && DATA) renderList(); }, {passive: true});
+
+loadJobs();
+</script>
+</body>
+</html>

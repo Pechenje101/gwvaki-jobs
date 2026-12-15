@@ -1,0 +1,57 @@
+name: deploy
+
+# Деплой Gwaki Jobs (мини-апп) на GitHub Pages.
+# Пуш в main (в т.ч. обновление jobs.json ботом через Contents API) или
+# ручной запуск: проверяем данные → собираем артефакт → публикуем.
+# Сайт живёт 24/7 на инфраструктуре GitHub — никаких ранов бота для показа.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверка данных (jobs.json + index.html)
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          d = json.load(open('jobs.json', encoding='utf-8'))
+          jobs = d.get('jobs')
+          assert isinstance(jobs, list), 'jobs не список'
+          assert d.get('count') == len(jobs), 'count != len(jobs)'
+          for j in jobs:
+              assert j.get('title'), 'вакансия без title'
+              assert j.get('posted_at'), 'вакансия без posted_at'
+              assert j.get('contact_url'), 'вакансия без contact_url'
+          html = open('index.html', encoding='utf-8').read()
+          for needle in ('telegram-web-app.js', 'name="viewport"', 'jobs.json'):
+              assert needle in html, f'index.html без {needle}'
+          print(f'OK: {len(jobs)} вакансий, окно {d.get("window_days")} дн,'
+                f' обновлено {d.get("generated_at")}')
+          EOF
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
