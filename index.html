@@ -183,6 +183,27 @@ footer{margin-top:34px; padding-top:18px; border-top:1px solid var(--card-br);
   color:var(--text-3); font-size:12.5px; line-height:1.6; text-align:center}
 footer a{color:var(--text-2); text-decoration:none; border-bottom:1px solid var(--card-br)}
 footer a:hover{color:var(--text)}
+/* ---- источники конвейера (откуда парсим): сворачиваемый блок ---- */
+.src{margin:0 auto 14px; max-width:600px; text-align:left}
+.src summary{cursor:pointer; list-style:none; display:flex; align-items:center; gap:7px;
+  justify-content:center; color:var(--text-2); font-size:12.5px; padding:8px 16px;
+  border:1px solid var(--card-br); background:var(--chip); border-radius:var(--r-pill);
+  transition:color .2s, border-color .2s, background .2s}
+.src summary::-webkit-details-marker{display:none}
+.src summary:hover{color:var(--text); background:var(--chip-on); border-color:rgba(124,92,255,.45)}
+.src .src-ico{font-size:13px}
+.src .src-arrow{font-size:10px; color:var(--text-3); transition:transform .25s var(--ease-spring)}
+.src[open] .src-arrow{transform:rotate(180deg)}
+.src[open] summary{color:var(--text); border-color:rgba(124,92,255,.45)}
+.src-note{margin:12px auto 0; max-width:520px; text-align:center; color:var(--text-3)}
+.src-group{margin-top:12px}
+.src-cap{font-size:10.5px; font-weight:600; letter-spacing:.6px; text-transform:uppercase;
+  color:var(--text-3); margin-bottom:7px}
+.src-chips{display:flex; flex-wrap:wrap; gap:6px}
+.src-chip{font-size:12px; color:var(--text-2); background:var(--chip); border:1px solid var(--card-br);
+  padding:4px 11px; border-radius:var(--r-pill); text-decoration:none; white-space:nowrap;
+  transition:color .2s, background .2s, border-color .2s}
+.src-chip:hover{color:var(--text); background:var(--chip-on); border-color:rgba(124,92,255,.5)}
 :focus-visible{outline:2px solid rgba(124,92,255,.7); outline-offset:2px; border-radius:8px}
 @media (max-width:640px){
   .jico{width:40px; height:40px; border-radius:12px; font-size:17px}
@@ -236,7 +257,11 @@ footer a:hover{color:var(--text)}
   <section class="results" id="results" aria-label="Список вакансий"></section>
 
   <footer>
-    Источник — канал <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a>: каждая вакансия проходит модерацию владельца.<br>
+    <details class="src" id="srcBox">
+      <summary><span class="src-ico" aria-hidden="true">📡</span><span id="srcSummary">Откуда вакансии…</span><span class="src-arrow" aria-hidden="true">▾</span></summary>
+      <div class="src-note">Парсим анонимно и дедуп между источниками; публикуем в <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a> после модерации владельца.</div>
+      <div class="src-body" id="srcBody"></div>
+    </details>
     Каталог обновляется автоматически после каждой публикации · окно 7 дней.
   </footer>
 </div>
@@ -255,10 +280,23 @@ const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.i
   ? window.Telegram.WebApp : null;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let DATA = null;          // {jobs, generated_at, channel…}
+let DATA = null;          // {jobs, generated_at, channel, sources…}
 let query = '';
 const chips = new Set();  // выбранные быстрые фильтры
 let renderIdx = 0, lastJobIds = null;
+
+/* Источники конвейера «откуда парсим»: приоритет — sources из jobs.json
+   (бот пишет туда фактический список своего env). Фолбэк — боевой список
+   на момент релиза блока: страница не молчит про источники, пока бот
+   ни разу не переписал jobs.json с полем sources. */
+const FALLBACK_SOURCES = {
+  tg_channels: ['cpa_people', 'opento_igaming', 'IT_iGaming', 'betting_job',
+    'igaming_work', 'igcwork', 'cryptoheadhunter', 'fintech_vacancy',
+    'HRCPAgram', 'holder_job_devs', 'iGamingoffice', 'gambling_vacancy',
+    'roi_hunters', 'fintech_work', 'workingincrypto', 'recrutico_hiring'],
+  chats: ['cyprusithr'],
+  feeds: ['🏠 Удалёнка', '🌍 Глобальная удалёнка', '🪙 Crypto & Web3'],
+};
 
 /* ---------- тема: Telegram colorScheme → иначе системная ---------- */
 (function initTheme() {
@@ -570,6 +608,7 @@ async function loadJobs({ silent } = {}) {
     const first = DATA === null;
     DATA = d;
     if (first || !chips.size) renderChips(computeChips(d.jobs || []));
+    renderSources();
     renderList();
   } catch (e) {
     if (!DATA) {
@@ -584,6 +623,43 @@ async function loadJobs({ silent } = {}) {
       renderList();  // старые данные остаются, следующая попытка — по таймеру
     }
   }
+}
+
+/* ---------- источники конвейера: «откуда парсим» в футере ---------- */
+function renderSources() {
+  const s = (DATA && DATA.sources && Array.isArray(DATA.sources.tg_channels)
+             && DATA.sources.tg_channels.length) ? DATA.sources : FALLBACK_SOURCES;
+  const chans = s.tg_channels || [], chats = s.chats || [], feeds = s.feeds || [];
+  $('#srcSummary').textContent =
+    `Откуда вакансии: ${chans.length} ${plural(chans.length, 'канал', 'канала', 'каналов')}`
+    + (feeds.length ? ' · hirify.me' : '')
+    + (chats.length ? ` · ${chats.length} ${plural(chats.length, 'чат', 'чата', 'чатов')}` : '');
+  const body = $('#srcBody');
+  body.textContent = '';
+  const group = (cap, items) => {
+    if (!items.length) return;
+    const g = document.createElement('div');
+    g.className = 'src-group';
+    const c = document.createElement('div');
+    c.className = 'src-cap';
+    c.textContent = cap;
+    const row = document.createElement('div');
+    row.className = 'src-chips';
+    items.forEach(([label, url]) => {
+      const a = document.createElement('a');
+      a.className = 'src-chip';
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = label;
+      row.appendChild(a);
+    });
+    g.append(c, row);
+    body.appendChild(g);
+  };
+  group(`Телеграм-каналы · ${chans.length}`,
+        chans.map((n) => [`@${n}`, `https://t.me/${n}`]));
+  group('hirify.me', feeds.map((f) => [f, 'https://hirify.me/']));
+  group(`Чаты · ${chats.length}`,
+        chats.map((n) => [`@${n}`, `https://t.me/${n}`]));
 }
 
 /* ---------- поиск ---------- */
@@ -607,6 +683,7 @@ document.addEventListener('visibilitychange', () => {
 setInterval(() => { if (!document.hidden) loadJobs({ silent: true }); }, 5 * 60 * 1000);
 addEventListener('resize', () => { if (renderIdx && DATA) renderList(); }, {passive: true});
 
+renderSources();   // сразу с фолбэком; loadJobs перепишет из jobs.json
 loadJobs();
 </script>
 </body>
