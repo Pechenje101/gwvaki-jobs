@@ -284,20 +284,19 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    сколько людей заходит на страницу) ----------
    Боту нажатия web_app-кнопок НЕ видны: Telegram открывает приложение
    напрямую, без события боту — считать можно только здесь, на странице.
-   Счётчик — Яндекс.Метрика: бесплатные счётчики без регистрации не годятся
-   (пробы 16.12: abacus — Cloudflare запрещает POST из браузера «Cross-site
-   POST form submissions are forbidden»; getloli — JS-челлендж, картинка не
-   проходит; visitcount.itsvg.in — сервис умер, 404).
-   ВКЛЮЧЕНИЕ (2 минуты): metrika.yandex.ru → Добавить счётчик → вписать
-   8-значный ID в MTR_ID ниже → пуш. Пока MTR_ID = 0 страница не шлёт
-   НИЧЕГО никуда (полный no-op, ни одного внешнего запроса).
+   Счётчик — Яндекс.Метрика № 115143582 (создан владельцем 16.12, включён);
+   до этого пробы бесплатных счётчиков без регистрации провалились:
+   abacus — Cloudflare запрещает POST из браузера, getloli — JS-челлендж,
+   visitcount.itsvg.in — сервис умер (404).
+   Параметры init — как в сниппете из кабинета владельца (ssr, webvisor,
+   ecommerce и пр.); загрузчик — тот же официальный паттерн очереди ym(),
+   поэтому init и цели работают ещё до загрузки tag.js.
    Цели: open (первая загрузка), search (первый поиск за сессию),
    open_job (раскрытие карточки), apply_click («Откликнуться»/«пост ↗»).
-   Количество ПОЛЬЗОВАТЕЛЕЙ — штатный отчёт Метрики «Посетители»
-   (уникальность по её anonymous clientId; ни Telegram ID, ни каких-либо
-   личных данных мы не отправляем). Всё в try/catch: аналитика не должна
-   уметь ломать витрину. */
-const MTR_ID = 0; // ← 8-значный ID счётчика Яндекс.Метрики; 0 = выключена
+   Количество ПОЛЬЗОВАТЕЛЕЙ — штатный отчёт «Посетители»; ни Telegram ID,
+   ни каких-либо личных данных страница не отправляет. Всё в try/catch:
+   аналитика не должна уметь ломать витрину. */
+const MTR_ID = 115143582; // счётчик Яндекс.Метрики владельца; 0 = выключена
 
 function ymGoal(name) {
   try {
@@ -314,13 +313,18 @@ function ymGoal(name) {
   window.ym.l = 1 * new Date();
   const s = document.createElement('script');
   s.async = 1;
-  s.src = 'https://mc.yandex.ru/metrika/tag.js';
+  s.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + MTR_ID;
   document.head.appendChild(s);
+  // параметры — как в сниппете владельца из кабинета Метрики
   window.ym(MTR_ID, 'init', {
+    ssr: true,
+    webvisor: true,
     clickmap: true,
-    trackLinks: true,
+    ecommerce: 'dataLayer',
+    referrer: document.referrer,
+    url: location.href,
     accurateTrackBounce: true,
-    webvisor: false, // вебвизор тяжёлый: для счёта людей не нужен
+    trackLinks: true,
   });
   ymGoal('open');
 })();
