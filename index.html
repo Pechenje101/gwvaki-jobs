@@ -280,6 +280,51 @@ const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.i
   ? window.Telegram.WebApp : null;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
+   сколько людей заходит на страницу) ----------
+   Боту нажатия web_app-кнопок НЕ видны: Telegram открывает приложение
+   напрямую, без события боту — считать можно только здесь, на странице.
+   Счётчик — Яндекс.Метрика: бесплатные счётчики без регистрации не годятся
+   (пробы 16.12: abacus — Cloudflare запрещает POST из браузера «Cross-site
+   POST form submissions are forbidden»; getloli — JS-челлендж, картинка не
+   проходит; visitcount.itsvg.in — сервис умер, 404).
+   ВКЛЮЧЕНИЕ (2 минуты): metrika.yandex.ru → Добавить счётчик → вписать
+   8-значный ID в MTR_ID ниже → пуш. Пока MTR_ID = 0 страница не шлёт
+   НИЧЕГО никуда (полный no-op, ни одного внешнего запроса).
+   Цели: open (первая загрузка), search (первый поиск за сессию),
+   open_job (раскрытие карточки), apply_click («Откликнуться»/«пост ↗»).
+   Количество ПОЛЬЗОВАТЕЛЕЙ — штатный отчёт Метрики «Посетители»
+   (уникальность по её anonymous clientId; ни Telegram ID, ни каких-либо
+   личных данных мы не отправляем). Всё в try/catch: аналитика не должна
+   уметь ломать витрину. */
+const MTR_ID = 0; // ← 8-значный ID счётчика Яндекс.Метрики; 0 = выключена
+
+function ymGoal(name) {
+  try {
+    if (MTR_ID && window.ym) window.ym(MTR_ID, 'reachGoal', name);
+  } catch (e) { /* счётчик не отвечает — витрина живёт дальше */ }
+}
+(function loadMetrica() {
+  if (!MTR_ID) return;
+  // официальный паттерн: очередь ym() работает ещё ДО загрузки tag.js,
+  // init и цели встанут в неё и выполнятся при загрузке скрипта
+  window.ym = window.ym || function () {
+    (window.ym.a = window.ym.a || []).push(arguments);
+  };
+  window.ym.l = 1 * new Date();
+  const s = document.createElement('script');
+  s.async = 1;
+  s.src = 'https://mc.yandex.ru/metrika/tag.js';
+  document.head.appendChild(s);
+  window.ym(MTR_ID, 'init', {
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true,
+    webvisor: false, // вебвизор тяжёлый: для счёта людей не нужен
+  });
+  ymGoal('open');
+})();
+
 let DATA = null;          // {jobs, generated_at, channel, sources…}
 let query = '';
 const chips = new Set();  // выбранные быстрые фильтры
@@ -542,9 +587,11 @@ function jobCard(job, toks, i) {
       Откликнуться ${contact.display ? '· ' + esc(contact.display) : 'в Telegram'}</a>` : ''}
   `;
   const toggle = () => {
+    const opening = !el.classList.contains('open');
     el.classList.toggle('open');
-    el.setAttribute('aria-expanded', el.classList.contains('open'));
+    el.setAttribute('aria-expanded', String(opening));
     haptic('light');
+    if (opening) ymGoal('open_job'); // интерес к вакансии — не считаем закрытия
   };
   el.addEventListener('click', (e) => {
     if (e.target.closest('a')) return;      // ссылки работают сами
@@ -664,9 +711,14 @@ function renderSources() {
 
 /* ---------- поиск ---------- */
 let deb = 0;
+let searchCounted = false; // цель search — один раз за сессию, не за каждый символ
 $('#q').addEventListener('input', (e) => {
   query = e.target.value.trim();
   $('#searchBox').classList.toggle('dirty', !!query);
+  if (!searchCounted && query.length >= 3) {
+    searchCounted = true;
+    ymGoal('search');
+  }
   clearTimeout(deb);
   deb = setTimeout(renderList, 160);
 });
@@ -675,6 +727,14 @@ $('#clear').addEventListener('click', () => {
   $('#searchBox').classList.remove('dirty');
   renderList(); $('#q').focus();
 });
+
+/* ---------- отклик: клики по CTA внутри карточек ----------
+   Один делегированный слушатель на документ (карточки перерисовываются,
+   вешать на каждую — потерянные цели при replace). capture: цель ловится
+   даже если браузер сразу уходит на target=_blank. */
+document.addEventListener('click', (e) => {
+  if (e.target.closest('.cta, .cta-big, .golink')) ymGoal('apply_click');
+}, { capture: true });
 
 /* ---------- обновление: возврат в приложение / таймер ---------- */
 document.addEventListener('visibilitychange', () => {
