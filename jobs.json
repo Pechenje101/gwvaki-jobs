@@ -1,7 +1,7 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-16T14:47:12.246991+00:00",
+ "generated_at": "2026-12-16T15:25:38.853691+00:00",
  "window_days": 7,
  "count": 75,
  "sources": {
@@ -21,7 +21,11 @@
    "roi_hunters",
    "fintech_work",
    "workingincrypto",
-   "recrutico_hiring"
+   "recrutico_hiring",
+   "partnerkin_job",
+   "nda_careers",
+   "pro_vacancy",
+   "job_cpa"
   ],
   "chats": [
    "cyprusithr"
