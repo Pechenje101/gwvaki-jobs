@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-16T15:25:38.853691+00:00",
+ "generated_at": "2026-12-16T15:25:52.457276+00:00",
  "window_days": 7,
- "count": 75,
+ "count": 76,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,31 @@
   ]
  },
  "jobs": [
+  {
+   "id": 1624953,
+   "title": "Backend (TypeScript 80% and Rust 20%) Developer (Web3)",
+   "company": "ITM",
+   "salary": "300 000 – 400 000 RUB",
+   "work_format": "remote · russia",
+   "employment_type": "",
+   "grade": "senior",
+   "location": "Россия",
+   "skills": [
+    "typescript",
+    "rust",
+    "node"
+   ],
+   "description": "Backend (TypeScript 80% и Rust 20%) Developer\n\nКомпания:\nITM\n\nТип занятости:\n#full_time\n\nУровень:\n#senior\n\nСтрана:\n#RU\n\nЛокация:\n#remote\n\nЗарплата:\nот 300 000 RUB до 400 000 RUB\n\nПодробное описание вакансии:\n\nНажмите, чтобы развернуть...\n\nПродуктовая IT-компания ITM разрабатывает решения на базе собственной PoA-сети и смарт-контрактов.\n\nОбязанности\n\n- Проектировать продуктовые и серверные решения (TypeScript и Rust)\n\n- Проектировать архитектуру сервисов верификации, подписей и платежей\n\n- Внедрять ZK-схемы для приватных атрибутов\n\n- Разрабатывать интеграции с Ethereum и нашей PoA-сетью\n\n- Работать с гибридным хранилищем: PostgreSQL, ScyllaDB, Redis, MongoDB – каждая БД под свою задачу\n\nТребования\n\n- Опыт работы 6+ лет backend-разработки с реальным production под нагрузкой\n\n- Опыт работы от 1 года с криптографией: подписи, ZK-proofs\n\n- Опыт работы с K8S от 3 лет\n\n- Опыт работы от 2 лет с блокчейном: транзакции, gas, события, взаимодействие со смарт-контрактами\n\n- Опыт работы с GraphQL от 3 лет\n\n- Опыт от 1 года hands-on (самостоятельной, без LLM) разработки на Rust\n\n- Опыт работы от 6 лет hands-on (самостоятельной, без LLM) backend-разработки на Node.js и TypeScript: event loop, streams, memory management\n\nЧто предлагаем\n\n- Оформление по ТК РФ\n\n- Компания аккредитована в «Минцифре»\n\n- 100% оплата больничного\n\n- Оплачиваемый отпуск 28 календарных дней\n\n- Работа в продуктовой компании\n\nДополнительная информация\n\nЗарплата указана на руки. Требуется гражданство только РФ, проверка СБ. Часовой пояс UTC+3. Только fulltime, без совмещения; опыт на фрилансе и в роли технических пипл-менеджеров нерелевантен. Этапы отбора: отбор по резюме и ответам на вопросы, HR-интервью, техническое интервью, real-time coding сессия с расш\n\nКонтакты\n\n- Telegram: …\n\nСтек технологий:\n#typescript #rust #kubernetes #graphql #node #nestjs #postgresql #scylladb #redis #mongodb #ethereum\n\n|",
+   "contact": {
+    "display": "@Tany_Jobs",
+    "url": "https://t.me/Tany_Jobs"
+   },
+   "contact_url": "https://t.me/Tany_Jobs",
+   "post_url": "https://t.me/gwvaki/24",
+   "status": "posted",
+   "posted_at": "2026-12-16T15:25:52+00:00",
+   "source": "hirify_rest"
+  },
   {
    "id": -799837383741791078,
    "title": "Perfomance Marketing Manager;",
