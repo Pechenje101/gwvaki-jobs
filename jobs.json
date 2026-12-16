@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-16T12:04:54.803411+00:00",
+ "generated_at": "2026-12-16T12:14:45.288842+00:00",
  "window_days": 7,
- "count": 63,
+ "count": 64,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -33,6 +33,36 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741790960,
+   "title": "Account Manager",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "AccountManager",
+    "CRM",
+    "iGaming",
+    "SaaS",
+    "remote",
+    "Reactimo",
+    "vacancy",
+    "B2B"
+   ],
+   "description": "Ищем проактивного менеджера с опытом клиентской работы, который понимает, что такое клиентинг и как выстраивать взаимодействие с клиентами.\n\nО продукте: reactimo.io — SaaS-платформа для удержания и реактивации игроков в iGaming.\n\nЧто предстоит делать:\n— Взаимодействовать с клиентами: онбординг, настройка платформы, обучение команд\n— Запускать и вести CRM-кампании\n— Сегментировать аудиторию и адаптировать контент под разные ГЕО\n— Отслеживать метрики и улучшать кампании\n— Настраивать геймификацию: квесты, розыгрыши, мини-приложения\n— Вести календарь кампаний для нескольких клиентов\n\nОбязательно:\n— Опыт в advertising / digital agency, adtech или performance marketing\n— Английский язык от B2\n— Ответственность и желание разбираться в продукте\n\nЧто предложим:\n— Удалённая работа\n— Оклад + бонусы\n— 10 sick days + 20 vacation days в год с полной оплатой\n\nКонтакты: @tanyakatskel\n\n#вакансия #AccountManager #CRM #iGaming #SaaS #remote #Reactimo #vacancy #B2B",
+   "contact": {
+    "display": "@tanyakatskel",
+    "url": "https://t.me/tanyakatskel"
+   },
+   "contact_url": "https://t.me/tanyakatskel",
+   "post_url": "https://t.me/gwvaki/9",
+   "status": "posted",
+   "posted_at": "2026-12-16T12:14:45+00:00",
+   "source": ""
+  },
   {
    "id": 942136478,
    "title": "Head of Payment (FinTech / Payment)",
