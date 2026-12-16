@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-16T14:29:44.127567+00:00",
+ "generated_at": "2026-12-16T14:30:19.048144+00:00",
  "window_days": 7,
- "count": 73,
+ "count": 74,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -33,6 +33,37 @@
   ]
  },
  "jobs": [
+  {
+   "id": 1624293,
+   "title": "Anti-fraud Manager (iGaming)",
+   "company": "",
+   "salary": "800 – 800 USD",
+   "work_format": "remote · global",
+   "employment_type": "",
+   "grade": "junior",
+   "location": "",
+   "skills": [
+    "risk management",
+    "fraud detection",
+    "kyc",
+    "compliance",
+    "aml",
+    "russian",
+    "fraud prevention",
+    "anti fraud",
+    "transaction analysis"
+   ],
+   "description": "📌 Вакансия:\n\nAnti-fraud Manager (iGaming)\n\n📋 Требования:\n\n• Опыт работы Anti-fraud Manager / Risk Manager в iGaming от 1 года;\n\n• Знание инструментов антифрода и риск-менеджмента (антифрод-системы, скоринг, правила);\n\n• Опыт выявления и предотвращения мошенничества (мультиаккаунтинг, бонус-абьюз, chargeback-фрод);\n\n• Понимание процессов KYC / AML и требований комплаенса;\n\n• Навык анализа транзакций и подозрительной активности;\n\n• Работа с метриками фрода и оптимизацией правил (false positive rate, chargeback ratio);\n\n• Опыт работы с рынком Латинской Америки - желательно;\n\n• Знание русского языка обязательно;\n\n💰 Условия:\n\n• Зарплата от 800$, в зависимости от графика.\n\n• График плавающий: 2/3 дня в неделю.\n\n• Удаленный формат работы.\n\n📩 Отклик: …\n\n#vacancy",
+   "contact": {
+    "display": "@elllzabeth1",
+    "url": "https://t.me/elllzabeth1"
+   },
+   "contact_url": "https://t.me/elllzabeth1",
+   "post_url": "https://t.me/gwvaki/22",
+   "status": "posted",
+   "posted_at": "2026-12-16T14:30:19+00:00",
+   "source": "hirify_rest"
+  },
   {
    "id": -799837383741791071,
    "title": "Business Development Manager (Forex & CFD):",
