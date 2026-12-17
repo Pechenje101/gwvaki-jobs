@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-17T11:20:49.984871+00:00",
+ "generated_at": "2026-12-17T11:22:05.113069+00:00",
  "window_days": 7,
- "count": 84,
+ "count": 85,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,32 @@
   ]
  },
  "jobs": [
+  {
+   "id": -199824534562406601,
+   "title": "📌 DevOps Engineer",
+   "company": "FinTech / Crypto",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "devops",
+    "linux",
+    "ci/cd",
+    "docker"
+   ],
+   "description": "Ищем самостоятельного DevOps Engineer в международную FinTech-компанию, работающую в сфере криптовалютных сервисов и платёжной инфраструктуры\n\nОсновные задачи:\nПоддержка и развитие серверной инфраструктуры, администрирование Linux-серверов, настройка CI/CD и автоматизация процессов развёртывания, мониторинг платёжных транзакций и сервисов, управление доступами и внутренними IT-системами, обеспечение стабильности и масштабируемости инфраструктуры\n\n❗️Важно: практический опыт работы с Linux и серверной инфраструктурой, CI/CD, Docker, мониторингом и автоматизацией от 3 лет.\n\n✅Опыт в FinTech / Crypto / Payments / Banking будет преимуществом\n\nУсловия: полностью удалённо (не из РФ), график 5/2, полная занятость, зарплата обсуждается индивидуально. Оформление через ИП в Латвии или выплаты в криптовалюте\n\n✨ Откликнуться: @mariiver",
+   "contact": {
+    "display": "@mariiver",
+    "url": "https://t.me/mariiver"
+   },
+   "contact_url": "https://t.me/mariiver",
+   "post_url": "https://t.me/gwvaki/39",
+   "status": "posted",
+   "posted_at": "2026-12-17T11:22:05+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791132,
    "title": "Ищем Senior UA Specialist / Media Buyer (Meta Ads)",
