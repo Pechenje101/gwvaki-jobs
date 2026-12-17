@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-17T16:36:35.519637+00:00",
+ "generated_at": "2026-12-17T16:36:54.077965+00:00",
  "window_days": 7,
- "count": 88,
+ "count": 89,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,30 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791196,
+   "title": "TikTok Media Buyer",
+   "company": "Gambling",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "remote"
+   ],
+   "description": "Ищем TikTok Media Buyer в продуктовую iGaming-компанию для работы с собственным продуктом.\nУсловия:\nФикс: 600–1200, в зависимости от опыта.\nБонус: 10% от спенда при выполнении KPI.\nОсновные GEO: UK, DE и другие Tier 1.\nНалаженный поток креативов.\nРазвитые Retention и VIP-отделы.\nВозможность выстроить направление TikTok с нуля.\n\nЧто ожидаем:\nОпыт работы с TikTok в Gambling от 1 года.\nАктуальные успешные кейсы.\nНавыки самостоятельного запуска и масштабирования рекламных кампаний.\nУмение работать с аналитикой и оптимизировать трафик.\nДля отклика присылайте резюме, информацию о последних кейсах и зарплатные ожидания.\n\nTelegram: @Iryna_it_recruiter\n#vacancy #remote",
+   "contact": {
+    "display": "@Iryna_it_recruiter",
+    "url": "https://t.me/Iryna_it_recruiter"
+   },
+   "contact_url": "https://t.me/Iryna_it_recruiter",
+   "post_url": "https://t.me/gwvaki/52",
+   "status": "posted",
+   "posted_at": "2026-12-17T16:36:54+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791182,
    "title": "Mobile App Product Owner (Android / iOS)",
