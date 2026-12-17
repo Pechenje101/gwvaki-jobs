@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-17T16:36:54.077965+00:00",
+ "generated_at": "2026-12-17T16:53:15.344583+00:00",
  "window_days": 7,
- "count": 89,
+ "count": 90,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,30 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791198,
+   "title": "Head of Retention & CRM",
+   "company": "iGaming",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "Principal",
+   "location": "",
+   "skills": [
+    "remote",
+    "vacancy"
+   ],
+   "description": "Ищу руководителя CRM и retention для iGaming-маркетплейса, который работает в СНГ и выходит в LATAM.\n\nВаша задача — увеличить повторную активность игроков и маржу после затрат на бонусы. Эффект измеряем относительно контрольной группы по всему маркетплейсу.\nВыстроить путь игрока от активации до реактивации.\n\nУправлять CRM-командой, сегментацией и автоматическими сценариями.\nРазвивать лояльность и бонусные механики, работать с продуктом и поддержкой над причинами оттока.\n\nНужны опыт руководства CRM или retention в iGaming, практический опыт с CRM-кампаниями, когортами и A/B-тестами, а также русский язык.\n\nОтклик и подробности — @Iryna_it_recruiter. Присылайте CV и пожелания по зп.\n#remote #vacancy",
+   "contact": {
+    "display": "@Iryna_it_recruiter",
+    "url": "https://t.me/Iryna_it_recruiter"
+   },
+   "contact_url": "https://t.me/Iryna_it_recruiter",
+   "post_url": "https://t.me/gwvaki/53",
+   "status": "posted",
+   "posted_at": "2026-12-17T16:53:15+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791196,
    "title": "TikTok Media Buyer",
