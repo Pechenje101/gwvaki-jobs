@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-18T11:06:06.681998+00:00",
+ "generated_at": "2026-12-18T11:06:37.220520+00:00",
  "window_days": 7,
- "count": 99,
+ "count": 100,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963556,
+   "title": "IGAMING | B2B SALES / BUSINESS DEVELOPMENT MANAGER",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Remote, Full-time | Компенсация по итогам интервью\n\nПродукт: Собственная B2B-платформа Prediction Markets; White Label-решение для онлайн-казино и Forex-брокеров; кастомизация под бренд клиента; интеграция за 1–2 дня. Аналог Polymarket и Kalshi.\n\nMust Have:\nОт 2 лет опыта в B2B Sales / Business Development;\nОпыт работы в iGaming, Gambling, Forex или FinTech;\nНаличие собственной базы контактов среди казино, операторов, Forex-брокеров или B2B-провайдеров будет преимуществом;\nНавыки самостоятельного поиска и привлечения B2B-клиентов;\nОпыт ведения полного цикла продаж и закрытия сделок;\nНавыки проведения презентаций, демонстраций продукта и переговоров;\nАнглийский B2+;\nГотовность к регулярным командировкам по Европе.\n\nКонтакты для отклика: @tetanec1",
+   "contact": {
+    "display": "@tetanec1",
+    "url": "https://t.me/tetanec1"
+   },
+   "contact_url": "https://t.me/tetanec1",
+   "post_url": "https://t.me/gwvaki/65",
+   "status": "posted",
+   "posted_at": "2026-12-18T11:06:37+00:00",
+   "source": ""
+  },
   {
    "id": -1127097811070879050,
    "title": "Senior Lifecycle / CRM Manager",
