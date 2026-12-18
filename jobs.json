@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-18T15:03:51.170149+00:00",
+ "generated_at": "2026-12-18T15:04:08.941342+00:00",
  "window_days": 7,
- "count": 100,
+ "count": 101,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,31 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008262,
+   "title": "📃Junior Games Content Manager",
+   "company": "RedCore",
+   "salary": "",
+   "work_format": "",
+   "employment_type": "",
+   "grade": "Junior",
+   "location": "",
+   "skills": [
+    "qa",
+    "Project",
+    "Content"
+   ],
+   "description": "Режим работы: не указан\n\n📊 Твои обязанности:\n• управлять игровым контентом: интегрировать, настраивать и позиционировать провайдеров, игры, категории и подборки\n• взаимодействовать с провайдерами и агрегаторами\n• координировать работу с QA, Support, Marketing, Anti-fraud и Design\n• вести базу знаний и документацию по игровому контенту\n\n🦸‍♂️ Что от тебя ждут:\n• опыт в айгейминге от 1 года\n• опыт работы Game Manager, Content Manager или на похожей позиции\n• глубокое понимание iGaming-продуктов и игровых провайдеров: игровые и бонусные механики, лицензии и ограничения\n• опыт работы с CMS или back-office системами\n• опыт работы с B2B-партнерами, навыки переговоров и деловой переписки\n• базовое понимание работы сайтов, API и JSON\n• уверенная работа с большими объемами данных в Excel / Google Sheets, опыт с Jira и Confluence\n• практический опыт автоматизации и внедрения AI-решений\n• английский B1+, русский C1+\n\n✅ Контакт для связи\n\n#Project #Content\n\nПодпишитесь на наш основной канал с iGaming-аналитикой в цифрах — Data Office 🖥️\n✉️ Контакт: @stasy_redcore",
+   "contact": {
+    "display": "@stasy_redcore",
+    "url": "https://t.me/stasy_redcore"
+   },
+   "contact_url": "https://t.me/stasy_redcore",
+   "post_url": "https://t.me/gwvaki/72",
+   "status": "posted",
+   "posted_at": "2026-12-18T15:04:08+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008257,
    "title": "📃Senior Media Buyer",
