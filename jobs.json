@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-18T15:04:28.449486+00:00",
+ "generated_at": "2026-12-18T15:04:41.041038+00:00",
  "window_days": 7,
- "count": 103,
+ "count": 104,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008267,
+   "title": "📃Facebook Media Buyer",
+   "company": "NDA",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "MediaBuying"
+   ],
+   "description": "Режим работы: удаленный\n\n📊 Твои обязанности:\n• запуск и масштабирование кампаний в Facebook Ads\n• поиск связок, генерация идей для креативов и постановка ТЗ дизайнерам\n• тестирование офферов и продуктов (GEO, подходы, воронки)\n• настройка и контроль аналитики\n\n🦸‍♂️ Что от тебя ждут:\n• опыт в арбитраже от 1 года именно в Gambling\n• уверенная работа с Facebook Ads (аккаунты, прогрев, обходы модерации)\n• умение самостоятельно генерировать связки, а не копировать чужие\n• опыт работы с мобильным трафиком: iOS / Android / PWA\n• умение настраивать аналитику и читать метрики (CPI, CR, ROI)\n\n🎗 Условия:\n• компания под NDA\n• full-time\n• вертикаль: Gambling\n• оклад + % от профита — условия обсуждаем индивидуально, без потолка\n• эксклюзивные офферы с анкапами\n• доступ к внутренним инсайтам и рабочим подходам команды\n• свой дизайн-отдел под твои ТЗ — креативы не нужно делать самому\n\n✅ Контакт для связи\n\n#MediaBuying\n\nПодпишитесь на наш основной канал с iGaming-аналитикой в цифрах — Data Office 🖥️\n✉️ Контакт: @aboechka",
+   "contact": {
+    "display": "@aboechka",
+    "url": "https://t.me/aboechka"
+   },
+   "contact_url": "https://t.me/aboechka",
+   "post_url": "https://t.me/gwvaki/75",
+   "status": "posted",
+   "posted_at": "2026-12-18T15:04:41+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008265,
    "title": "📃Senior AI-First Engineer (Node.js)",
