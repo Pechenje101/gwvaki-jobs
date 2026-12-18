@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-18T15:04:18.168387+00:00",
+ "generated_at": "2026-12-18T15:04:28.449486+00:00",
  "window_days": 7,
- "count": 102,
+ "count": 103,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,38 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008265,
+   "title": "📃Senior AI-First Engineer (Node.js)",
+   "company": "NDA",
+   "salary": "6 500 $",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "node.js",
+    "typescript",
+    "nestjs",
+    "postgresql",
+    "mysql",
+    "kafka",
+    "rabbitmq",
+    "redis",
+    "docker",
+    "kubernetes"
+   ],
+   "description": "Режим работы: удаленный\n\n🦸‍♂️ Что от тебя ждут:\n• коммерческий опыт работы с AI-First подходом\n• опыт разработки в среде, где AI-агенты входят во весь цикл разработки (SDLC)\n• создание, настройка и оркестрация AI-агентов\n• опыт работы с Claude Code, Codex, Cursor\n• Agentic Workflows, MCP, Context Engineering\n• опыт работы с Node.js от 6 лет\n• актуальный опыт в iGaming или в платежках от 2 лет\n• опыт разработки Highload и микросервисных систем\n• умение выстраивать полноценную систему разработки вокруг AI-агентов, а не просто писать код с помощью AI\n• стек: Node.js, TypeScript, Fastify, NestJS, PostgreSQL, MySQL, Kafka, RabbitMQ, NATS, Redis, Docker, Kubernetes\n\n🎗 Условия:\n• iGaming-компания ищет инженера, для которого AI — основа процесса разработки\n• конкурентная заработная плата от 5000 / 6500$\n• удаленная работа и гибкий график\n• возможность влиять на архитектуру продукта и развивать AI-First культуру\n• минимум бюрократии и максимум инженерной свободы\n\n✅ Контакт для связи\n\n#Dev\n\nПодпишитесь на наш основной канал с iGaming-аналитикой в цифрах — Data Office 🖥️\n✉️ Контакт: @Valeriya_HR_GGR",
+   "contact": {
+    "display": "@Valeriya_HR_GGR",
+    "url": "https://t.me/Valeriya_HR_GGR"
+   },
+   "contact_url": "https://t.me/Valeriya_HR_GGR",
+   "post_url": "https://t.me/gwvaki/74",
+   "status": "posted",
+   "posted_at": "2026-12-18T15:04:28+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008264,
    "title": "📃Team Lead Technical Support",
