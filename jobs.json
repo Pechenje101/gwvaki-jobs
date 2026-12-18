@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-18T11:00:53.941220+00:00",
+ "generated_at": "2026-12-18T11:06:06.681998+00:00",
  "window_days": 7,
- "count": 98,
+ "count": 99,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -1127097811070879050,
+   "title": "Senior Lifecycle / CRM Manager",
+   "company": "iGaming",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "sql"
+   ],
+   "description": "О компании\nМеждународная iGaming-компания с собственным онлайн-покерным продуктом, активно развивающая направление Player Engagement.\n\nО роли\nИщем Senior Lifecycle / CRM Manager, который будет отвечать за автоматизацию коммуникаций, вовлечение и удержание игроков.\n\nОсновные задачи:\n\n— Разработка и автоматизация Lifecycle-сценариев: onboarding, activation, retention, reactivation.\n— Сегментация аудитории и настройка триггерных коммуникаций.\n— Развитие CRM-каналов: Telegram, Push, Inbox, SMS, Email.\n— Сопровождение миграции игроков на новую платформу и запуск промокампаний.\n— A/B-тестирование и анализ эффективности CRM-кампаний.\n\nТребования:\n\n— От 3 лет опыта в CRM / Lifecycle / Retention в iGaming.\n— Опыт работы со Smartico, Optimove, Fast Track, Braze или аналогичными платформами.\n— Навыки самостоятельного построения автоматизированных CRM-цепочек.\n— Понимание Retention-метрик и экономики CRM-кампаний.\n— Грамотный письменный русский язык.\n\nБудет плюсом: опыт в онлайн-покере, запуск CRM с нуля, миграция между платформами и знание SQL.\n\nКомпания предлагает:\n\n— Удалённую работу из любой страны, кроме РФ.\n— Возможность работы из офисов в Батуми или Валенсии.\n— Помощь с релокацией в Грузию или Испанию.\n— Индивидуально обсуждаемое вознаграждение.\n— Карьерный рост до CRM Lead.\n\nОткликнуться: https://t.me/Ksju_R",
+   "contact": {
+    "display": "@Ksju_R",
+    "url": "https://t.me/Ksju_R"
+   },
+   "contact_url": "https://t.me/Ksju_R",
+   "post_url": "https://t.me/gwvaki/64",
+   "status": "posted",
+   "posted_at": "2026-12-18T11:06:06+00:00",
+   "source": ""
+  },
   {
    "id": -417104848618521903,
    "title": "🔥 Media Buyer",
