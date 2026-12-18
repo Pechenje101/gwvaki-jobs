@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-18T13:38:56.601423+00:00",
+ "generated_at": "2026-12-18T13:39:14.631033+00:00",
  "window_days": 7,
- "count": 101,
+ "count": 102,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,31 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963558,
+   "title": "IGAMING",
+   "company": "MIDDLE+ / SENIOR DATA ENGINEER",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "sql",
+    "kafka",
+    "kubernetes"
+   ],
+   "description": "Remote, Full-time; рассматривают кандидатов за пределами РФ; пересечение с командой от 4 часов в день | Компенсация по итогам интервью\n\nПродукт: Analytix - аналитическая компания в сфере iGaming; международные проекты; развитие собственной центральной платформы данных DataHub.\n\nMust Have:\nот 3 лет опыта в Data Engineering;\nуверенный SQL;\nproduction-опыт с ClickHouse, dbt и Kafka;\nпонимание Flink или Iceberg;\nопыт разработки ETL/ELT-пайплайнов.\nБудет плюсом: опыт в iGaming;\nKubernetes, Spark, Debezium, dlt;\nопыт миграции data-платформ.\n\nКонтакты для отклика: @analytix_hr +СV и коротко расскажите о релевантном опыте",
+   "contact": {
+    "display": "@analytix_hr",
+    "url": "https://t.me/analytix_hr"
+   },
+   "contact_url": "https://t.me/analytix_hr",
+   "post_url": "https://t.me/gwvaki/70",
+   "status": "posted",
+   "posted_at": "2026-12-18T13:39:14+00:00",
+   "source": ""
+  },
   {
    "id": -189494341499097690,
    "title": "BETTING TRADER",
