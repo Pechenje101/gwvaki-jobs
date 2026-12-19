@@ -464,19 +464,47 @@ function monogram(job, title, company) {
   const h = [...src].reduce((a, c) => a + c.codePointAt(0), 7);
   return { ch: ch.toUpperCase(), grad: MONO[h % MONO.length] };
 }
-/* хаптика — на каждое Пользовательское действие (тап, свитч фильтра,
+/* хаптика — на каждое пользовательское действие (тап, свитч фильтра,
    раскрытие карточки), фоновые события (авто-обновление ленты, ошибка
    загрузки без действия юзера) молчат: телефон не вибрирует сам по себе.
    'light'/'medium' → impactOccurred, 'success'/'error'/'warning' →
    notificationOccurred, остальное ('select') → selectionChanged.
-   try/catch: вне Telegram и на старых клиентах хаптики просто нет. */
+   Нативная отдача — Bot API 6.1+ и best-effort: SDK не возвращает ни
+   успеха, ни ошибки, старые клиенты молча игнорируют postEvent, а на
+   части Android-устройств impact/selection молчат даже на свежих
+   (Telegram-Mini-Apps/issues#28, закрыт как device-specific). Поэтому
+   если нативного пути нет (вне Telegram, SDK старше 6.1) — фолбэк в
+   navigator.vibrate: Android-браузер и WebView вибрируют, iOS его не
+   реализует (undefined) — тихо пропускаем. Жалоба владельца 19.12
+   «жму „Откликнуться“ — отдачи нет» закрывается связью двух правок:
+   эта + перевод CTA-хаптики на pointerdown (см. блок про отклик).
+   try/catch: хаптика не умеет ломать витрину. */
+function hapticNativeOk() {
+  if (!tg || !tg.HapticFeedback) return false;
+  try {
+    // isVersionAtLeast появился тем же Bot API 6.1; если метода нет —
+    // SDK старый, нативной отдачи ждать нечего
+    return typeof tg.isVersionAtLeast === 'function' ? tg.isVersionAtLeast('6.1') : true;
+  } catch (e) { return false; }
+}
+function webVibrate(pattern) {
+  try {
+    return typeof navigator.vibrate === 'function' && navigator.vibrate(pattern) === true;
+  } catch (e) { return false; }
+}
 function haptic(kind) {
   try {
-    const h = tg && tg.HapticFeedback;
-    if (!h) return;
-    if (kind === 'light' || kind === 'medium' || kind === 'heavy') h.impactOccurred(kind);
-    else if (kind === 'success' || kind === 'error' || kind === 'warning') h.notificationOccurred(kind);
-    else h.selectionChanged();
+    if (hapticNativeOk()) {
+      const h = tg.HapticFeedback;
+      if (kind === 'light' || kind === 'medium' || kind === 'heavy') { h.impactOccurred(kind); return; }
+      if (kind === 'success' || kind === 'error' || kind === 'warning') { h.notificationOccurred(kind); return; }
+      h.selectionChanged();
+      return;
+    }
+    if (kind === 'success') webVibrate([14, 40, 20]);   // тик-тик: «готово»
+    else if (kind === 'error') webVibrate([30, 60, 30]);
+    else if (kind === 'medium') webVibrate(25);
+    else webVibrate(12);                                // light / select
   } catch (e) { /* нет хаптики — не беда */ }
 }
 
@@ -864,12 +892,19 @@ $('#clear').addEventListener('click', () => {
 /* ---------- отклик: клики по CTA внутри карточек ----------
    Один делегированный слушатель на документ (карточки перерисовываются,
    вешать на каждую — потерянные цели при replace). capture: цель ловится
-   даже если браузер сразу уходит на target=_blank. */
+   даже если браузер сразу уходит на target=_blank.
+   Хаптика — на pointerdown, а не на click: CTA уводит из приложения
+   (target=_blank), и на части клиентов click приходит уже после того,
+   как WebView начал навигацию — вибро терялось (жалоба владельца 19.12:
+   «жму „Откликнуться“ — отдачи нет»). pointerdown срабатывает в момент
+   касания, раньше любой навигации, и совпадает с тактильным ощущением
+   нативных кнопок (вибро при нажатии, а не при отпуске).
+   Цель метрики остаётся на click — считаем только реальные переходы. */
+document.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('.cta, .cta-big, .golink')) haptic('success');
+}, { capture: true });
 document.addEventListener('click', (e) => {
-  if (e.target.closest('.cta, .cta-big, .golink')) {
-    haptic('success');          // отклик/переход — подтвердить вибро-тиком
-    ymGoal('apply_click');
-  }
+  if (e.target.closest('.cta, .cta-big, .golink')) ymGoal('apply_click');
 }, { capture: true });
 
 /* источники в футере: раскрытие/сворачивание — тик, как у аккордеона карточек */
