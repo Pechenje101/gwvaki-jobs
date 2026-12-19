@@ -120,13 +120,23 @@ body{
   box-shadow:var(--shadow-card); padding:17px 17px 15px; cursor:pointer; position:relative;
   opacity:0; transform:translateY(14px) scale(.985);
   animation:rise .5s var(--ease-spring) forwards; animation-delay:calc(min(var(--i,0),14) * 38ms);
-  transition:background .25s, border-color .25s}
+  transition:background .25s, border-color .25s;
+  /* 120Hz: заэкранные карточки не лэйаутятся и не красятся — при 105
+     вакансиях скролл держит частоту экрана; auto = запоминает реальную
+     высоту, 210px — оценка до первого рендера (скроллбар не прыгает) */
+  content-visibility:auto; contain-intrinsic-size:auto 210px}
 @keyframes rise{to{opacity:1; transform:none}}
 .job:hover{background:var(--card-hi); border-color:var(--card-br)}
 .job.closed{opacity:.55}
 .job.closed:hover{opacity:.75}
-.job.flash{animation:rise .5s var(--ease-spring) forwards, pulse 1.6s ease 0s}
-@keyframes pulse{0%,100%{background:var(--card)} 35%{background:var(--chip-on); border-color:rgba(48,213,168,.45)}}
+/* мигание новых: раньше анимировали background/border-color — репейнт
+   всей карточки каждый кадр (на 120Hz — до 120 раз/с); теперь полупрозрачная
+   плашка поверх, анимируется только opacity — её тянет композитор */
+.job.flash{animation:rise .5s var(--ease-spring) forwards}
+.job.flash::after{content:""; position:absolute; inset:0; border-radius:inherit;
+  background:var(--chip-on); border:1px solid rgba(48,213,168,.45);
+  opacity:0; animation:flashfade 1.6s ease 0s; pointer-events:none}
+@keyframes flashfade{35%{opacity:1}}
 .jhead{display:flex; gap:13px; align-items:flex-start}
 .jico{width:46px; height:46px; border-radius:14px; flex:none; display:grid; place-items:center;
   font-weight:700; font-size:19px; color:#fff; letter-spacing:0; margin-top:2px}
@@ -360,13 +370,19 @@ const FALLBACK_SOURCES = {
   } catch (e) { /* вне Telegram — штатно */ }
 })();
 
-/* ---------- фон: кости и чипы, медленный дрейф ---------- */
+/* ---------- фон: кости и чипы, медленный дрейф ----------
+   120Hz-ядро: скорости заданы В СЕКУНДУ (доля экрана/с, рад/с), интегрируются
+   по delta-time из rAF — на 60/90/120/144Hz дрейф одинаковый (раньше был
+   «за кадр» и на быстрых экранах улетал вдвое-втрое быстрее). Каждая фигура
+   один раз отрисована в спрайт-offscreen-canvas: кадр сводится к drawImage
+   с поворотом, рисование путей (roundRect/arc/setLineDash) ×N фигур ×120
+   раз в секунду исчезает совсем. */
 (function bg() {
   const cv = $('#bg'), ctx = cv.getContext && cv.getContext('2d');
   // старые вёбкиты без roundRect (Safari < 16) кинули бы исключение на
-  // каждом кадре анимации — фон не критичен, витрине хватит градиентов
+  // спрайтах — фон не критичен, витрине хватит градиентов
   if (!ctx || !ctx.roundRect) return;
-  let W, H, dpr, shapes = [], raf = 0;
+  let W, H, dpr, shapes = [], raf = 0, last = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const PIPS = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
 
@@ -377,49 +393,68 @@ const FALLBACK_SOURCES = {
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  function spawn(n) {
-    shapes = Array.from({length: n}, () => ({
-      x: rnd(0, 1), y: rnd(0, 1.15),            // доли экрана
-      s: rnd(34, 96), rot: rnd(0, Math.PI * 2), vr: rnd(-.12, .12) / 60,
-      dx: rnd(-.06, .06) / 100, dy: rnd(-.045, .03) / 100,
-      a: rnd(.05, .11), die: Math.random() < .62, face: 1 + (Math.random() * 6 | 0),
-      hue: Math.random() < .5 ? '124,92,255' : '48,213,168',
-    }));
-  }
-  function die(s) { // контурная кость с точками — минимализм, без заливки
+  function drawDie(c, s) { // контурная кость с точками — минимализм, без заливки
     const r = s.s * .22;
-    ctx.beginPath();
-    ctx.roundRect(-s.s / 2, -s.s / 2, s.s, s.s, r);
-    ctx.stroke();
+    c.beginPath();
+    c.roundRect(-s.s / 2, -s.s / 2, s.s, s.s, r);
+    c.stroke();
     const p = s.s * .16, q = s.s / 2 - p;
-    ctx.beginPath();
+    c.beginPath();
     for (const i of (PIPS[s.face] || PIPS[5])) {
       const px = (i % 3 - 1) * q, py = ((i / 3 | 0) - 1) * q;
-      ctx.moveTo(px + p, py); ctx.arc(px, py, p, 0, Math.PI * 2);
+      c.moveTo(px + p, py); c.arc(px, py, p, 0, Math.PI * 2);
     }
-    ctx.fill();
+    c.fill();
   }
-  function chip(s) { // покерный чип: кольцо + пунктирная кайма
-    ctx.beginPath(); ctx.arc(0, 0, s.s / 2, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, 0, s.s * .58, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([s.s * .1, s.s * .14]);
-    ctx.beginPath(); ctx.arc(0, 0, s.s * .79, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([]);
+  function drawChip(c, s) { // покерный чип: кольцо + пунктирная кайма
+    c.beginPath(); c.arc(0, 0, s.s / 2, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(0, 0, s.s * .58, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([s.s * .1, s.s * .14]);
+    c.beginPath(); c.arc(0, 0, s.s * .79, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
   }
-  function frame() {
+  function sprite(s) {  // фигура → offscreen-спрайт; в кадре только drawImage
+    const pad = Math.ceil(Math.max(1.1, s.s * .028)) + 2;
+    const size = Math.ceil(s.s) + pad * 2;
+    const c = document.createElement('canvas');
+    c.width = size * dpr; c.height = size * dpr;
+    const g = c.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, size / 2, size / 2);
+    g.lineWidth = Math.max(1.1, s.s * .028);
+    g.strokeStyle = `rgba(${s.hue},${s.a * 1.6})`;
+    g.fillStyle = `rgba(255,255,255,${s.a * .95})`;
+    (s.die ? drawDie : drawChip)(g, s);
+    return { c, size };
+  }
+  function spawn(n) {
+    shapes = Array.from({length: n}, () => {
+      const s = {
+        x: rnd(0, 1), y: rnd(0, 1.15),            // доли экрана
+        s: rnd(34, 96), rot: rnd(0, Math.PI * 2),
+        // в СЕКУНДУ: |dx| ≤ .036 ширины/с ≈ прежний темп на 60fps
+        vr: rnd(-.12, .12),                        // рад/с
+        dx: rnd(-.036, .036), dy: rnd(-.027, .018),
+        a: rnd(.05, .11), die: Math.random() < .62, face: 1 + (Math.random() * 6 | 0),
+        hue: Math.random() < .5 ? '124,92,255' : '48,213,168',
+      };
+      s.spr = sprite(s);
+      return s;
+    });
+  }
+  function frame(t) {
+    const dt = Math.min((t - last) / 1000, .05);  // clamp: вкладка вернулась из фона
+    last = t;
     ctx.clearRect(0, 0, W, H);
     const par = (scrollY || 0) * .22;           // лёгкий параллакс при скролле
     for (const s of shapes) {
-      s.x += s.dx; s.y += s.dy; s.rot += s.vr;
+      s.x += s.dx * dt; s.y += s.dy * dt; s.rot += s.vr * dt;
       if (s.x < -.15) s.x = 1.15; if (s.x > 1.15) s.x = -.15;
       if (s.y < -.15) s.y = 1.15; if (s.y > 1.15) s.y = -.15;
-      const x = s.x * W, y = s.y * H - par;
+      const sz = s.spr.size;
       ctx.save();
-      ctx.translate(x, y); ctx.rotate(s.rot);
-      ctx.lineWidth = Math.max(1.1, s.s * .028);
-      ctx.strokeStyle = `rgba(${s.hue},${s.a * 1.6})`;
-      ctx.fillStyle = `rgba(255,255,255,${s.a * .95})`;
-      (s.die ? die : chip)(s);
+      ctx.translate(s.x * W, s.y * H - par);
+      ctx.rotate(s.rot);
+      ctx.drawImage(s.spr.c, -sz / 2, -sz / 2, sz, sz);
       ctx.restore();
     }
     if (!reduceMotion) raf = requestAnimationFrame(frame);
@@ -428,12 +463,13 @@ const FALLBACK_SOURCES = {
     resize();
     spawn(W < 480 ? 9 : 13);
     cancelAnimationFrame(raf);
-    frame();
+    last = performance.now();
+    frame(last);   // один кадр сразу; сам планирует следующие, если анимация включена
   }
   addEventListener('resize', start, {passive: true});
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancelAnimationFrame(raf);
-    else if (!reduceMotion) raf = requestAnimationFrame(frame);
+    else if (!reduceMotion) { last = performance.now(); raf = requestAnimationFrame(frame); }
   });
   start();
 })();
@@ -927,6 +963,33 @@ addEventListener('resize', () => {
     if (renderIdx && DATA) renderList();
   }, 250);
 }, {passive: true});
+
+/* ---------- измеритель частоты экрана: ?fps=1 ----------
+   Плавность на быстрых экранах проверяем вживую: бейдж меряет реальную
+   частоту кадров по rAF (окно полсекунды, помнит пик). В Telegram к URL
+   мини-аппа параметр не добавить, поэтому проверять в мобильном браузере:
+   https://pechenje101.github.io/gwvaki-jobs/?fps=1 — на ProMotion/120Hz
+   увидите ~120, на обычных ~60. rAF в скрытой вкладке стоит — бейдж не жрёт батарею. */
+if (new URLSearchParams(location.search).has('fps')) {
+  const b = document.createElement('div');
+  b.setAttribute('aria-hidden', 'true');
+  b.style.cssText = 'position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));'
+    + 'z-index:99;font:700 12px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;'
+    + 'color:#f2f5fa;background:rgba(10,14,23,.85);border:1px solid rgba(255,255,255,.16);'
+    + 'border-radius:9px;padding:4px 10px;pointer-events:none;letter-spacing:0;white-space:nowrap';
+  document.body.appendChild(b);
+  let n = 0, t0 = performance.now(), peak = 0;
+  (function tick(t) {
+    n++;
+    if (t - t0 >= 500) {
+      const hz = Math.round(n * 1000 / (t - t0));
+      if (hz > peak) peak = hz;
+      b.textContent = hz + ' Hz · пик ' + peak;
+      n = 0; t0 = t;
+    }
+    requestAnimationFrame(tick);
+  })(performance.now());
+}
 
 renderSources();   // сразу с фолбэком; loadJobs перепишет из jobs.json
 loadJobs();
