@@ -362,7 +362,10 @@ const FALLBACK_SOURCES = {
 
 /* ---------- фон: кости и чипы, медленный дрейф ---------- */
 (function bg() {
-  const cv = $('#bg'), ctx = cv.getContext('2d');
+  const cv = $('#bg'), ctx = cv.getContext && cv.getContext('2d');
+  // старые вёбкиты без roundRect (Safari < 16) кинули бы исключение на
+  // каждом кадре анимации — фон не критичен, витрине хватит градиентов
+  if (!ctx || !ctx.roundRect) return;
   let W, H, dpr, shapes = [], raf = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const PIPS = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
@@ -455,8 +458,8 @@ function timeAgo(iso) {
   return d === 1 ? 'вчера' : `${d} ${plural(d,'день','дня','дней')} назад`;
 }
 const MONO = ['#7c5cff,#30d5a8','#2f8fff,#7c5cff','#30d5a8,#2fb98a','#8f6cf0,#2f8fff'];
-function monogram(job) {
-  const src = (job.company || job.title || 'G') + 'GW';
+function monogram(job, title, company) {
+  const src = (company || title || job.title || 'G') + 'GW';
   const ch = [...src].find((c) => /\p{L}|\d/u.test(c)) || 'G';
   const h = [...src].reduce((a, c) => a + c.codePointAt(0), 7);
   return { ch: ch.toUpperCase(), grad: MONO[h % MONO.length] };
@@ -470,6 +473,89 @@ function haptic(kind) {
   } catch (e) { /* нет хаптики — не беда */ }
 }
 
+/* ---------- нормализация заголовков (правка 19.12) ----------
+   jobs.json пишет парсер, а каналы-источники тащат в title эмодзи-маркеры
+   («📃Senior Media Buyer»), хэштег-хвосты, подводки («Ищем…», «Вакансия…»)
+   и отраслевые штампы («IGAMING» вместо должности — должность уезжает в
+   company или в первую строку описания; жалоба владельца 19.12). Бот теперь
+   чистит это в экспорте, но витрина обязана выглядеть честно и на уже
+   выгруженных данных — это зеркало python clean_title/repair_stamp_title. */
+const EDGE_LEAD = /^[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D \t|•●○▪▫◾◆◇▸▶→»«—–·:,.!*_~;?\\-]+/u;
+const EDGE_TAIL = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0F\u200D \t|•●○▪▫◾◆◇▸▶→»«—–·:,.!*_~;?\\-]+$/u;
+/* NB: \b в JS не знает кириллицы (граница слова считается по ASCII-\w),
+   поэтому граница после подводки — юникодная (?![\p{L}\p{N}]) */
+const LEAD_WORDS = /^(?:ищу|ищем|ищет|искать|вакансия|вакансии|вакансію|требуется|требуются|нужен|нужна|нужно|срочно|в\s+команду|в\s+штат|vacancy|vacancies)(?![\p{L}\p{N}])[\s:—–-]*/iu;
+const GENERIC_TAGS = new Set(['вакансия','вакансії','работа','требуется','ищем','hiring',
+  'job','jobs','remote','удаленка','удалёнка','удаленно','удалённо','career','careers',
+  'срочно','urgent','urgently','hot','open','opening','fulltime','full_time','parttime',
+  'part_time','резюме','cv']);
+const ROLE_RE = /(engineer|developer|manager|analyst|designer|architect|specialist|administrator|coordinator|consultant|recruiter|marketer|trader|officer|buyer|writer|copywriter|editor|producer|director|owner|partner|accountant|support|qa|devops|sre|seo|cto|ceo|cmo|cfo|hr|senior|middle|junior|lead|head|intern|trainee|инженер|разработчик|менеджер|аналитик|дизайнер|специалист|администратор|координатор|консультант|рекрутер|маркетолог|трейдер|директор|руководитель|начальник|стаж[её]р|бухгалтер|агент|помощник|должность|позиция|вакансия)/i;
+const STAMPS = new Set(['igaming','i-gaming','betting','gambling','casino','gaming',
+  'crypto','cryptocurrency','web3','forex','fintech','affiliate','affiliates',
+  'cpa','lottery']);
+const isStampStr = (t) => !!t && STAMPS.has(t.toLowerCase());
+
+function cleanTitle(raw) {
+  let t = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  if (!t) return '';
+  t = t.replace(/^\d+[\s.,:№|—–-]*(?=#\S)/, '');       // счётчик «2696 #Вакансия…»
+  const words = t.split(' ').filter(Boolean);
+  if (words.length && words[0][0] === '#' && words.every((w) => w[0] === '#')) {
+    const specific = words.map((w) => w.replace(/^#+/, ''))
+      .filter((w) => !GENERIC_TAGS.has(w.toLowerCase()));
+    return specific[0] || '';
+  }
+  t = t.replace(/(?:\s*#[^\s#]+)+\s*$/, '');           // хэштег-хвосты источника
+  t = t.replace(/^(?:должность|позиция|вакансия|title|position|role)\s*[:：]\s*/i, '');
+  let prev = null;
+  while (prev !== t) {
+    prev = t;
+    t = t.replace(LEAD_WORDS, '').replace(EDGE_LEAD, '').replace(EDGE_TAIL, '').trim();
+  }
+  if (t && !/[a-zа-яё]/i.test(t) && /\d/.test(t)) return '';  // «2696» — не название
+  return t;
+}
+
+/* заголовок для показа: штамп («IGAMING») заменяем должностью из company
+   или из первой содержательной строки описания; кэш — нормализация не
+   гоняется заново на каждый клавиш поиска */
+const titleMemo = new WeakMap();
+function displayTitle(job) {
+  if (!job || typeof job !== 'object') return 'Вакансия';
+  if (titleMemo.has(job)) return titleMemo.get(job);
+  let out = cleanTitle(job.title);
+  if (isStampStr(out)) {
+    const c = cleanTitle(job.company);
+    if (c && ROLE_RE.test(c)) out = c;
+    else {
+      const lines = String(job.description || '').split('\n').map((s) => s.trim());
+      for (let i = 0; i < Math.min(5, lines.length); i++) {
+        const ln = cleanTitle(lines[i]);
+        if (!ln || isStampStr(ln)) continue;
+        if (ROLE_RE.test(ln) && ln.length <= 90 && !/[.!?]\s/.test(ln.slice(0, -1))) {
+          out = ln;
+          break;
+        }
+      }
+    }
+  }
+  const res = out || 'Вакансия';
+  titleMemo.set(job, res);
+  return res;
+}
+
+/* компания для показа: после ремонта штампа должность не дублируется
+   в подстроке под заголовком */
+function displayCompany(job, title) {
+  const c = String(job.company ?? '').replace(/\s+/g, ' ').trim();
+  if (!c) return '';
+  return c.toLowerCase() === String(title ?? '').toLowerCase() ? '' : c;
+}
+
+/* отклик/пост: пропускаем только http(s)- и tg-ссылки — мусорное значение
+   поля из выгрузки не должно превращаться в href */
+const safeUrl = (u) => { const s = String(u ?? ''); return /^(https?:|tg:)/i.test(s) ? s : ''; };
+
 /* ---------- поиск: токены с весами (title×3, company/skills×2, текст×1) ---------- */
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[ё]/g, 'е');
 function tokens(s) {
@@ -477,7 +563,7 @@ function tokens(s) {
 }
 function scoreJob(job, toks) {
   const hay = {
-    title: norm(job.title), company: norm(job.company),
+    title: norm(displayTitle(job)), company: norm(job.company),
     skills: norm((job.skills || []).join(' ')), desc: norm(job.description),
     misc: norm([job.location, job.work_format, job.salary, job.grade, job.employment_type].join(' ')),
   };
@@ -511,7 +597,7 @@ function computeChips(jobs) {
   const freq = new Map();
   for (const j of jobs) {
     const words = new Set([
-      ...tokens(j.title), ...tokens((j.skills || []).join(' ')),
+      ...tokens(displayTitle(j)), ...tokens((j.skills || []).join(' ')),
       ...(j.work_format ? [norm(j.work_format)] : []),
       ...(j.location ? [norm(j.location)] : []),
     ]);
@@ -547,11 +633,14 @@ function markHits(text, toks) {
 
 /* ---------- карточка ---------- */
 function jobCard(job, toks, i) {
-  const { ch, grad } = monogram(job);
+  const title = displayTitle(job);
+  const company = displayCompany(job, title);
+  const { ch, grad } = monogram(job, title, company);
   const contact = job.contact || {};
   const closed = job.status === 'closed';
   const skills = (job.skills || []).slice(0, 4);
-  const ctaUrl = job.contact_url || job.post_url || 'https://t.me/gwvaki';
+  const ctaUrl = safeUrl(job.contact_url) || safeUrl(job.post_url) || 'https://t.me/gwvaki';
+  const postUrl = safeUrl(job.post_url);
   const loc = job.location || job.work_format;
   const el = document.createElement('article');
   el.className = 'job' + (closed ? ' closed' : '');
@@ -565,9 +654,9 @@ function jobCard(job, toks, i) {
     <div class="jhead">
       <div class="jico" style="background:linear-gradient(135deg,${grad})">${esc(ch)}</div>
       <div class="jbody">
-        <h3 class="jtitle">${markHits(job.title, toks)}</h3>
+        <h3 class="jtitle">${markHits(title, toks)}</h3>
         <div class="jmeta">
-          ${job.company ? `<span>${markHits(job.company, toks)}</span><i class="dot"></i>` : ''}
+          ${company ? `<span>${markHits(company, toks)}</span><i class="dot"></i>` : ''}
           ${loc ? `<span>${esc(loc)}</span>` : ''}
           ${job.salary ? `<span class="jsal">${esc(job.salary)}</span>` : ''}
         </div>
@@ -580,9 +669,9 @@ function jobCard(job, toks, i) {
     </div>
     <div class="jfoot">
       <span class="when">${timeAgo(job.posted_at)}</span>
-      ${job.post_url ? `<a class="golink" href="${esc(job.post_url)}" target="_blank" rel="noopener">пост ↗</a>` : ''}
+      ${postUrl ? `<a class="golink" href="${esc(postUrl)}" target="_blank" rel="noopener">пост ↗</a>` : ''}
       ${closed
-        ? `<a class="cta" style="background:var(--chip);color:var(--text-2);box-shadow:none" href="${esc(job.post_url || ctaUrl)}" target="_blank" rel="noopener">Смотреть пост</a>`
+        ? `<a class="cta" style="background:var(--chip);color:var(--text-2);box-shadow:none" href="${esc(postUrl || ctaUrl)}" target="_blank" rel="noopener">Смотреть пост</a>`
         : `<a class="cta" href="${esc(ctaUrl)}" target="_blank" rel="noopener">Откликнуться ↗</a>`}
     </div>
     ${!closed ? `<a class="cta-big" href="${esc(ctaUrl)}" target="_blank" rel="noopener">
@@ -610,44 +699,62 @@ function jobCard(job, toks, i) {
 /* ---------- лента ---------- */
 function renderList() {
   const box = $('#results'), meta = $('#meta');
-  const jobs = DATA ? DATA.jobs : [];
-  const toks = [...tokens(query), ...[...chips].flatMap((c) => tokens(c))];
-  const list = filterJobs(jobs);
+  try {
+    const jobs = (DATA && Array.isArray(DATA.jobs)) ? DATA.jobs : [];
+    const toks = [...tokens(query), ...[...chips].flatMap((c) => tokens(c))];
+    const list = filterJobs(jobs);
 
-  const fresh = jobs.map((j) => j.id).join(',');
-  const isNewData = lastJobIds !== null && fresh !== lastJobIds;
+    const fresh = jobs.map((j) => j.id).join(',');
+    const isNewData = lastJobIds !== null && fresh !== lastJobIds;
 
-  if (!DATA) {                               // скелетоны до первого ответа
+    if (!DATA) {                               // скелетоны до первого ответа
+      box.textContent = '';
+      for (let i = 0; i < 4; i++) box.appendChild(Object.assign(document.createElement('div'), {className: 'skel'}));
+      meta.textContent = 'Загружаем вакансии…';
+      return;
+    }
     box.textContent = '';
-    for (let i = 0; i < 4; i++) box.appendChild(Object.assign(document.createElement('div'), {className: 'skel'}));
-    meta.textContent = 'Загружаем вакансии…';
-    return;
-  }
-  box.textContent = '';
-  if (!list.length) {
-    const hasFilter = !!(query || chips.size);
+    if (!list.length) {
+      const hasFilter = !!(query || chips.size);
+      const div = document.createElement('div');
+      div.className = 'empty';
+      div.innerHTML = hasFilter
+        ? `<div class="e-ico">🎲</div><b>Ничего не нашлось</b>Попробуйте другое слово или сбросьте фильтры — вакансии приходят каждый день.`
+        : `<div class="e-ico">🎲</div><b>Пока пусто</b>Вакансии появятся сразу после следующей публикации в канале.`;
+      box.appendChild(div);
+    } else {
+      const frag = document.createDocumentFragment();
+      list.forEach((j, i) => {
+        try {
+          frag.appendChild(jobCard(j, toks, i));
+        } catch (e) {          // одна битая карточка не роняет всю ленту
+          console.warn('карточка пропущена:', e);
+        }
+      });
+      box.appendChild(frag);
+      renderIdx = list.length;
+    }
+    meta.textContent = query || chips.size
+      ? `${list.length} ${plural(list.length,'результат','результата','результатов')} по запросу${query ? ` «${query}»` : ''}`
+      : `${list.length} ${plural(list.length,'вакансия','вакансии','вакансий')} · обновлено ${timeAgo(DATA.generated_at) || 'только что'}`;
+    $('#brandCount').innerHTML = `<b>${jobs.length}</b> за 7 дней`;
+    if (isNewData) {                           // лента ожила: мигнём новыми
+      box.querySelectorAll('.job').forEach((el, i) => {
+        if (i < 3) el.classList.add('flash');
+      });
+    }
+    lastJobIds = fresh;
+  } catch (e) {
+    // непредвиденное (экзотика в данных) не оставляет читателя с пустым
+    // экраном — честная заглушка вместо мёртвой страницы
+    console.warn('рендер ленты:', e);
+    box.textContent = '';
     const div = document.createElement('div');
     div.className = 'empty';
-    div.innerHTML = hasFilter
-      ? `<div class="e-ico">🎲</div><b>Ничего не нашлось</b>Попробуйте другое слово или сбросьте фильтры — вакансии приходят каждый день.`
-      : `<div class="e-ico">🎲</div><b>Пока пусто</b>Вакансии появятся сразу после следующей публикации в канале.`;
+    div.innerHTML = `<div class="e-ico">🎲</div><b>Что-то пошло не так</b>Данные обновятся сами при следующей публикации — обновите страницу.`;
     box.appendChild(div);
-  } else {
-    const frag = document.createDocumentFragment();
-    list.forEach((j, i) => frag.appendChild(jobCard(j, toks, i)));
-    box.appendChild(frag);
-    renderIdx = list.length;
+    meta.textContent = '';
   }
-  meta.textContent = query || chips.size
-    ? `${list.length} ${plural(list.length,'результат','результата','результатов')} по запросу${query ? ` «${query}»` : ''}`
-    : `${list.length} ${plural(list.length,'вакансия','вакансии','вакансий')} · обновлено ${timeAgo(DATA.generated_at) || 'только что'}`;
-  $('#brandCount').innerHTML = `<b>${jobs.length}</b> за 7 дней`;
-  if (isNewData) {                           // лента ожила: мигнём новыми
-    box.querySelectorAll('.job').forEach((el, i) => {
-      if (i < 3) el.classList.add('flash');
-    });
-  }
-  lastJobIds = fresh;
 }
 
 /* ---------- загрузка данных ---------- */
@@ -656,9 +763,16 @@ async function loadJobs({ silent } = {}) {
     const r = await fetch('jobs.json', { cache: 'no-store' });
     if (!r.ok) throw new Error(r.status);
     const d = await r.json();
+    // валидация выгрузки: битый/неполный jobs.json (не dict, без списка
+    // jobs, с мусорными записями) не должен ронять ленту — считаем это
+    // сетевой ошибкой: старые данные остаются, таймер повторит попытку
+    if (!d || typeof d !== 'object' || !Array.isArray(d.jobs)) {
+      throw new Error('jobs.json: неожиданный формат');
+    }
+    d.jobs = d.jobs.filter((j) => j && typeof j === 'object');
     const first = DATA === null;
     DATA = d;
-    if (first || !chips.size) renderChips(computeChips(d.jobs || []));
+    if (first || !chips.size) renderChips(computeChips(d.jobs));
     renderSources();
     renderList();
   } catch (e) {
@@ -745,7 +859,18 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) loadJobs({ silent: true });
 });
 setInterval(() => { if (!document.hidden) loadJobs({ silent: true }); }, 5 * 60 * 1000);
-addEventListener('resize', () => { if (renderIdx && DATA) renderList(); }, {passive: true});
+// мобильные браузеры палят resize при скрытии адресной строки (меняется
+// высота) — раньше каждый скролл перерисовывал ленту заново; теперь
+// перерисовка только при реальном изменении ШИРИНЫ, с дебаунсом
+let rzW = innerWidth, rzT = 0;
+addEventListener('resize', () => {
+  if (innerWidth === rzW) return;
+  clearTimeout(rzT);
+  rzT = setTimeout(() => {
+    rzW = innerWidth;
+    if (renderIdx && DATA) renderList();
+  }, 250);
+}, {passive: true});
 
 renderSources();   // сразу с фолбэком; loadJobs перепишет из jobs.json
 loadJobs();
