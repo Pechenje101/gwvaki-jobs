@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-19T11:43:49.502604+00:00",
+ "generated_at": "2026-12-19T11:56:47.621685+00:00",
  "window_days": 7,
- "count": 102,
+ "count": 103,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,34 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791315,
+   "title": "Ищем Business Development Manager (B2B Sales / Hunter) в меж",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Contract",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "b2bsales",
+    "bdm",
+    "bizdev",
+    "sales",
+    "remote",
+    "vacancy"
+   ],
+   "description": "Ищем Business Development Manager (B2B Sales / Hunter) в международное IT-рекрутинговое агентство🚀\n\nМы работаем с продуктовыми IT-компаниями, FinTech, Payments и iGaming B2B. Сейчас усиливаем команду продаж и ищем системного, голодного до результата хантера, который умеет и любит строить воронку с нуля.\n\nФормат: Remote по ЕС.\n\nЧто делать:\n• Искать и привлекать новых B2B-клиентов (холодный аутрич в LinkedIn, email, нетворкинг)\n• Вести полный цикл сделки до подписания контракта (переговоры с C-level и фаундерами)\n• Работать с CRM и воронкой\n• Ездить на профильные международные конференции\n\nКого ищем:\n• Успешный опыт B2B-продаж (full-cycle hunter) в IT-рекрутинге, аутсорсе, SaaS, FinTech / Payments или iGaming B2B (компании масштаба 50–500 человек)\n• Владение стеком: LinkedIn Sales Navigator, HubSpot / Salesforce, плюс будет плюсом Apollo / Clay и знание SPIN / SNAP\n• Языки: украинский (обязательно), русский, английский от B2+\n• Локация в ЕС и возможность свободно выезжать в командировки\nНе рассматриваем опыт в аффилиатке / партнёрках, колл-центрах, банках и фрилансе.\n\nЧто предлагаем:\n• Фикс (обсудим по опыту) + квартальный бонус\n• Полная оплата конференций и командировок\n• Техника, оплачиваемые отпуска, минимум бюрократии.\n\nДля деталей и отклика: @Diana_Hantix 🙌\n\n#вакансия #b2bsales #bdm #bizdev #sales #remote #vacancy",
+   "contact": {
+    "display": "@Diana_Hantix",
+    "url": "https://t.me/Diana_Hantix"
+   },
+   "contact_url": "https://t.me/Diana_Hantix",
+   "post_url": "https://t.me/gwvaki/80",
+   "status": "posted",
+   "posted_at": "2026-12-19T11:56:47+00:00",
+   "source": ""
+  },
   {
    "id": 1646214,
    "title": "Media Buyer (Bing Ads / Taboola, Tier-1)",
