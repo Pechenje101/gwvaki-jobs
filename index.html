@@ -507,10 +507,14 @@ function cleanTitle(raw) {
   }
   t = t.replace(/(?:\s*#[^\s#]+)+\s*$/, '');           // хэштег-хвосты источника
   t = t.replace(/^(?:должность|позиция|вакансия|title|position|role)\s*[:：]\s*/i, '');
+  // хвост-огрызок после обрезки длинной строки: «…Hunter) в» — настоящее
+  // название на предлоге не кончается (висят и вперемешку с хэштегами)
+  const TAIL_NOISE_RE = /(?:\s+(?:#[^\s#]+|в|и|с|со|на|от|до|для|при|или|об|без|to|of|and|in|for|or|on|at|a|the|with)(?![\p{L}\p{N}]))+\s*$/iu;
   let prev = null;
   while (prev !== t) {
     prev = t;
-    t = t.replace(LEAD_WORDS, '').replace(EDGE_LEAD, '').replace(EDGE_TAIL, '').trim();
+    t = t.replace(LEAD_WORDS, '').replace(EDGE_LEAD, '')
+         .replace(EDGE_TAIL, '').replace(TAIL_NOISE_RE, '').trim();
   }
   if (t && !/[a-zа-яё]/i.test(t) && /\d/.test(t)) return '';  // «2696» — не название
   return t;
