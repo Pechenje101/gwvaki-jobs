@@ -379,7 +379,11 @@ const FALLBACK_SOURCES = {
    масштабируем скорость (60Hz → ×1, 90Hz → ×1.5, 120Hz → ×2, потолок
    ×2.5). Каждая фигура один раз отрисована в спрайт-offscreen-canvas:
    кадр сводится к drawImage с поворотом, рисование путей (roundRect/
-   arc/setLineDash) ×N фигур ×120 раз в секунду исчезает совсем. */
+   arc/setLineDash) ×N фигур ×120 раз в секунду исчезает совсем.
+   Фигуры живут всю сессию: resize (адресная строка, клавиатура,
+   сворачивание/возврат приложения) не пересоздаёт их — дрейф непрерывен;
+   спрайт центрируется в девайс-пикселях (центр size/2 при dpr>1
+   уводил рисунок в угол холста и резал его). */
 (function bg() {
   const cv = $('#bg'), ctx = cv.getContext && cv.getContext('2d');
   // старые вёбкиты без roundRect (Safari < 16) кинули бы исключение на
@@ -425,9 +429,14 @@ const FALLBACK_SOURCES = {
     const R = (s.die ? Math.SQRT1_2 * s.s : .79 * s.s) + lw;
     const size = Math.ceil(R * 2) + 2;
     const c = document.createElement('canvas');
-    c.width = size * dpr; c.height = size * dpr;
+    c.width = c.height = Math.ceil(size * dpr);
     const g = c.getContext('2d');
-    g.setTransform(dpr, 0, 0, dpr, size / 2, size / 2);
+    // центр спрайта задаётся в ДЕВАЙС-пикселях: e/f в setTransform кладутся
+    // в матрицу напрямую, БЕЗ масштабирования. size/2 — логическая величина:
+    // при dpr=1 она совпадает с центром (в headless-тестах бага не видно),
+    // при dpr≥2 рисунок уезжает в левый верхний угол и режется о край —
+    // «фигуры всё ещё обрезанные» на любом телефоне (жалоба 19.12, фото)
+    g.setTransform(dpr, 0, 0, dpr, c.width / 2, c.height / 2);
     g.lineWidth = lw;
     g.strokeStyle = `rgba(${s.hue},${s.a * 1.6})`;
     g.fillStyle = `rgba(255,255,255,${s.a * .95})`;
@@ -488,7 +497,16 @@ const FALLBACK_SOURCES = {
     last = performance.now();
     frame(last);   // один кадр сразу; сам планирует следующие, если анимация включена
   }
-  addEventListener('resize', start, {passive: true});
+  // ресайз НЕ пересоздаёт фигуры: мобильный WebView палит resize на каждый
+  // чих — адресная строка, клавиатура, сворачивание и возврат приложения.
+  // Раньше каждый такой эпизод делал spawn() — все фигуры телепортировались
+  // на новые случайные места («скачут хаотично» после сворачивания вместо
+  // плавного дрейфа). Позиции хранятся долями экрана и сами масштабируются
+  // под новый размер; пересоздаётся только холст
+  addEventListener('resize', () => {
+    resize();
+    if (reduceMotion) { last = performance.now(); frame(last); }  // статичный кадр обновить
+  }, {passive: true});
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancelAnimationFrame(raf);
     else if (!reduceMotion) { last = performance.now(); raf = requestAnimationFrame(frame); }
