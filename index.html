@@ -371,12 +371,15 @@ const FALLBACK_SOURCES = {
 })();
 
 /* ---------- фон: кости и чипы, медленный дрейф ----------
-   120Hz-ядро: скорости заданы В СЕКУНДУ (доля экрана/с, рад/с), интегрируются
-   по delta-time из rAF — на 60/90/120/144Hz дрейф одинаковый (раньше был
-   «за кадр» и на быстрых экранах улетал вдвое-втрое быстрее). Каждая фигура
-   один раз отрисована в спрайт-offscreen-canvas: кадр сводится к drawImage
-   с поворотом, рисование путей (roundRect/arc/setLineDash) ×N фигур ×120
-   раз в секунду исчезает совсем. */
+   120Hz-ядро: скорости заданы В СЕКУНДУ (доля экрана/с, рад/с) и
+   интегрируются по delta-time из rAF — на любой частоте кадров движение
+   ровное, без рывков (старый код двигал «за кадр» и на 120Hz дёргался).
+   ТЕМП — как у старой версии на каждом экране: владелец привык к дрейфу
+   на своём телефоне, поэтому первые ~24 кадра меряем частоту экрана и
+   масштабируем скорость (60Hz → ×1, 90Hz → ×1.5, 120Hz → ×2, потолок
+   ×2.5). Каждая фигура один раз отрисована в спрайт-offscreen-canvas:
+   кадр сводится к drawImage с поворотом, рисование путей (roundRect/
+   arc/setLineDash) ×N фигур ×120 раз в секунду исчезает совсем. */
 (function bg() {
   const cv = $('#bg'), ctx = cv.getContext && cv.getContext('2d');
   // старые вёбкиты без roundRect (Safari < 16) кинули бы исключение на
@@ -414,13 +417,18 @@ const FALLBACK_SOURCES = {
     c.setLineDash([]);
   }
   function sprite(s) {  // фигура → offscreen-спрайт; в кадре только drawImage
-    const pad = Math.ceil(Math.max(1.1, s.s * .028)) + 2;
-    const size = Math.ceil(s.s) + pad * 2;
+    const lw = Math.max(1.1, s.s * .028);
+    // размер спрайта — от РАДИУСА ОПИСАННОЙ ОКРУЖНОСТИ рисунка, а не от s.s:
+    // у чипа пунктирная кайма уходит до .79·s от центра, у кости повёрнутые
+    // углы — до √2/2·s; первая версия считала по s.s и обрезала фигуры
+    // (жалоба владельца 19.12). +lw — выход штриха за геометрию.
+    const R = (s.die ? Math.SQRT1_2 * s.s : .79 * s.s) + lw;
+    const size = Math.ceil(R * 2) + 2;
     const c = document.createElement('canvas');
     c.width = size * dpr; c.height = size * dpr;
     const g = c.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, size / 2, size / 2);
-    g.lineWidth = Math.max(1.1, s.s * .028);
+    g.lineWidth = lw;
     g.strokeStyle = `rgba(${s.hue},${s.a * 1.6})`;
     g.fillStyle = `rgba(255,255,255,${s.a * .95})`;
     (s.die ? drawDie : drawChip)(g, s);
@@ -441,13 +449,27 @@ const FALLBACK_SOURCES = {
       return s;
     });
   }
+  // калибровка темпа: первые 24 кадра меряем частоту экрана (см. шапку
+  // блока) — на 60Hz масштаб 1, на 120Hz ×2: дрейф как в старой версии
+  let hzScale = 1;
+  const hzDeltas = [];
   function frame(t) {
-    const dt = Math.min((t - last) / 1000, .05);  // clamp: вкладка вернулась из фона
+    // Math.max(0,…): rAF-метки бывают чуть «в прошлом» относительно
+    // performance.now() (разные таймлайны после сна вкладки) — без
+    // гварда фигуры дёргались бы назад; .05 — возврат из фона без скачка
+    const dt = Math.max(0, Math.min((t - last) / 1000, .05));
+    if (t > last && hzDeltas.length < 24) {
+      hzDeltas.push(t - last);
+      if (hzDeltas.length === 24) {
+        const avg = hzDeltas.reduce((a, b) => a + b, 0) / 24;   // мс/кадр
+        hzScale = Math.min(2.5, Math.max(1, 1000 / avg / 60));
+      }
+    }
     last = t;
     ctx.clearRect(0, 0, W, H);
     const par = (scrollY || 0) * .22;           // лёгкий параллакс при скролле
     for (const s of shapes) {
-      s.x += s.dx * dt; s.y += s.dy * dt; s.rot += s.vr * dt;
+      s.x += s.dx * dt * hzScale; s.y += s.dy * dt * hzScale; s.rot += s.vr * dt * hzScale;
       if (s.x < -.15) s.x = 1.15; if (s.x > 1.15) s.x = -.15;
       if (s.y < -.15) s.y = 1.15; if (s.y > 1.15) s.y = -.15;
       const sz = s.spr.size;
