@@ -1,7 +1,7 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-20T10:37:41.717606+00:00",
+ "generated_at": "2026-12-20T13:29:05.196912+00:00",
  "window_days": 7,
  "count": 106,
  "sources": {
@@ -37,6 +37,38 @@
   ]
  },
  "jobs": [
+  {
+   "id": -902963318694609036,
+   "title": "HIRING NOW ⚫️ Senior DevSecOps Engineer",
+   "company": "",
+   "salary": "2 700 $",
+   "work_format": "Hybrid",
+   "employment_type": "Full-time",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "DevSecOps",
+    "Kubernetes",
+    "GitLab",
+    "Crypto",
+    "Trading",
+    "ci/cd",
+    "linux",
+    "devops",
+    "docker",
+    "bash"
+   ],
+   "description": "$2,700 – $3,300 | Minsk | On-site or hybrid | Full-time\n\n#DevSecOps #Kubernetes #GitLab #Crypto #Trading\n\nOmega Solutions is hiring an engineer to secure its infrastructure and software delivery pipelines. Commercial experience in crypto or trading is required.\n\n✦ Key Responsibilities\n— Secure GitLab CI/CD pipelines from build to deployment.\n— Automate checks for code, dependencies, containers and infrastructure.\n— Protect Linux servers, Kubernetes clusters, web apps and APIs.\n— Manage access, secrets and certificates.\n— Investigate incidents and work with developers to fix vulnerabilities.\n\n✦ Requirements\n— 5+ years in DevOps, infrastructure engineering or IT security.\n— Hands-on DevSecOps experience in a crypto or trading environment.\n— Linux, Docker, Kubernetes, Helm and GitOps.\n— Experience with SAST, DAST, SCA and container scanning.\n— Network security, OWASP, IAM and secrets management.\n— Bash and Python or Go, plus Ansible and Terraform.\n\n✦ Nice to Have\n— Vault, Argo CD, Harbor, Trivy, Semgrep, SIEM or technical audit experience.\n\nIMPORTANT:\n\nForward the job posting when applying.\n\n📩 Contact: @TatiSolar\n\n🫡 ✦ @holder_job_devs",
+   "contact": {
+    "display": "@TatiSolar",
+    "url": "https://t.me/TatiSolar"
+   },
+   "contact_url": "https://t.me/TatiSolar",
+   "post_url": "https://t.me/gwvaki/89",
+   "status": "posted",
+   "posted_at": "2026-12-20T13:29:05+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791340,
    "title": "Lagrange Labs / Community Manager (Middle / Senior)",
@@ -2639,27 +2671,6 @@
    "post_url": "https://t.me/Gambleworkvac/234",
    "status": "posted",
    "posted_at": "2026-12-14T10:22:54+00:00",
-   "source": ""
-  },
-  {
-   "id": -549191089576215788,
-   "title": "Media Buyer FB (iGaming)",
-   "company": "",
-   "salary": "1 000 $",
-   "work_format": "",
-   "employment_type": "",
-   "grade": "",
-   "location": "",
-   "skills": [],
-   "description": "‼️БЕЗ ОПЫТА НЕ РАССМАТРИВАЕМ\n\nУ нас есть всё, чтобы лить в плюс: ставки выше рынка, рабочие связки и безлимитные бюджеты 🔥\n\nУсловия:\n• Основные гео — Tier1/Tier3;\n• Вся техничка и расходы на нас - тебе не нужно ни о чем париться, фокус только на заливе;\n• Отсутствие микроменеджмента и тотального контроля - работай в комфортном режиме;\n• Конкурентный уровень дохода (жирный % от тотал профита)\n\nКого ищем:\n- От 1 года активного опыта в медиабаинге;\n- Обязательный опыт в iGaming и кейсы за последние 3-5 месяцев;\n- Опыт с Facebook Ads, GEO Tier 1–3;\n- Опыт работы с бюджетами от $1 000 в день;\n- Уверенное владение Keitaro, AdsPower и spy-сервисами;\n- Опыт работы с фарм/авторег аккаунтами;\n- Самостоятельность, инициативность и ориентация на результат\n\nПиши @hr_slx",
-   "contact": {
-    "display": "@hr_slx",
-    "url": "https://t.me/hr_slx"
-   },
-   "contact_url": "https://t.me/hr_slx",
-   "post_url": "https://t.me/Gambleworkvac/233",
-   "status": "posted",
-   "posted_at": "2026-12-13T13:17:51+00:00",
    "source": ""
   }
  ]
