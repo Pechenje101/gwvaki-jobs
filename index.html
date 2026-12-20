@@ -272,7 +272,7 @@ footer a:hover{color:var(--text)}
       <div class="src-note">Парсим анонимно и дедуп между источниками; публикуем в <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a> после модерации владельца.</div>
       <div class="src-body" id="srcBody"></div>
     </details>
-    Каталог обновляется автоматически после каждой публикации · окно 7 дней.
+    Каталог обновляется автоматически после каждой публикации · окно 7 дней.<span id="ver"></span>
   </footer>
 </div>
 
@@ -289,6 +289,14 @@ const $ = (s) => document.querySelector(s);
 const tg = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== undefined
   ? window.Telegram.WebApp : null;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- маркер сборки ----------
+   Кэш Telegram WebView живёт своей жизнью (страница до правки может
+   остаться в памяти на часы). Маркер в подвале снимает гадание: нет
+   «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
+   который меняет поведение. */
+const APP_VER = '1.3';
+$('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
    сколько людей заходит на страницу) ----------
