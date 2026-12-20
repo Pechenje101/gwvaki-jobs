@@ -695,32 +695,65 @@ function scoreJob(job, toks) {
 }
 function filterJobs(jobs) {
   const qToks = tokens(query);
-  const cToks = [...chips].flatMap((c) => tokens(c));
-  const all = [...qToks, ...cToks];
-  if (!all.length) return jobs;
-  return jobs
-    .map((j) => ({ j, s: scoreJob(j, all) }))
-    .filter((x) => x.s > 0)
+  // чип = категория: её паттерн из CATS (лейблы живут в Set — по ним
+  // находим регэксп; запрос остаётся токенами как раньше)
+  const rxs = [...chips].map((w) => CATS.find((c) => c[0] === w)).filter(Boolean).map((c) => c[1]);
+  if (!qToks.length && !rxs.length) return jobs;
+  const out = [];
+  for (const j of jobs) {
+    const s = scoreJob(j, qToks);          // запрос — как раньше, AND по токенам
+    if (!s) continue;
+    const hay = catHay(j);
+    let cats = 0, ok = true;
+    for (const rx of rxs) {                // AND между выбранными категориями
+      if (rx.test(hay)) cats++; else { ok = false; break; }
+    }
+    if (!ok) continue;
+    out.push({ j, s: s + cats * 2 });      // попадание в категорию поднимает карточку
+  }
+  return out
     .sort((a, b) => b.s - a.s || (b.j.posted_at > a.j.posted_at ? 1 : -1))
     .map((x) => x.j);
 }
 
-/* ---------- быстрые фильтры: топ-слова реальных данных ---------- */
-const CHIP_STOP = new Set(['и','в','на','с','для','the','and','of','a','to','по','из','за','от',
-  'remot','vacancy','vacancies','job','jobs','вакансия','вакансии','работа','ищем','нужен']);
+/* ---------- быстрые фильтры: категории ролей, топ по частоте ----------
+   Вместо топ-слов из заголовков (туда лезли «manager», «senior», «remote»)
+   — курируемый словарь категорий с двуязычными паттернами. В чипы
+   поднимаются топ-9 по реальной частоте в текущей выгрузке: окно 7 дней
+   живёт своей жизнью, и состав чипов обновляется сам. Категория — это
+   РОЛЬ: матчим заголовок, скиллы и компанию, НЕ описание — иначе
+   «выплаты 2 раза в месяц» делали бы Payments из половины ленты. Один и
+   тот же паттерн считает частоту и фильтрует по тапу: чип «Buyer» ловит
+   и media buyer, и «медиабайера», и арбитраж. \b…\b для коротких
+   латинских корней (ui/ux/bi/hr/qa/sales) — иначе «ui» живёт в «build» */
+const CATS = [
+  ['Affiliate',  /affiliate|аффил|партнерск|cpa/i],
+  ['Buyer',      /buyer|байер|медиаба|арбитраж|traffic|трафик/i],
+  ['CRM',        /crm|retention|ретенш|удержан/i],
+  ['Dev',        /develop|программ|back.?end|front.?end|full.?stack|devops|engineer|инженер|разработчик/i],
+  ['Analytics',  /analytic|аналитик|analyst|\bbi\b|data|sql|исследован/i],
+  ['Marketing',  /marketing|маркетинг|маркетер|performance|smm/i],
+  ['Product',    /product|продукт|project.?manager|проектн/i],
+  ['Payments',   /payment|платеж|казнач|treasury|выплат/i],
+  ['Sales',      /\bsales\b|продаж/i],
+  ['Design',     /design|дизайн|\bui\b|\bux\b|graphic|графич|brand|бренд|creative|креатив/i],
+  ['HR',         /\bhr\b|recruit|рекруит|рекрутер|персонал|кадр/i],
+  ['Compliance', /compliance|aml|kyc|комплаенс|risk|риск|legal|юрис/i],
+  ['Account',    /account|аккаунт/i],
+  ['Support',    /support|саппорт|поддержк|helpdesk/i],
+  ['Content',    /copywrit|копирайт|content|контент|writer|автор|редактор|editor/i],
+];
+function catHay(j) {   // где ищем категорию роли
+  return norm([displayTitle(j), j.company, (j.skills || []).join(' ')].join(' '));
+}
 function computeChips(jobs) {
-  const freq = new Map();
-  for (const j of jobs) {
-    const words = new Set([
-      ...tokens(displayTitle(j)), ...tokens((j.skills || []).join(' ')),
-      ...(j.work_format ? [norm(j.work_format)] : []),
-      ...(j.location ? [norm(j.location)] : []),
-    ]);
-    for (const w of words) if (w.length >= 3 && !CHIP_STOP.has(w)) freq.set(w, (freq.get(w) || 0) + 1);
-  }
-  return [...freq.entries()]
-    .sort((a, b) => b[1] - a[1]).slice(0, 9)
-    .map(([w]) => w[0].toUpperCase() + w.slice(1));
+  const hays = jobs.map(catHay);
+  return CATS
+    .map(([label, rx]) => [label, hays.reduce((n, h) => n + (rx.test(h) ? 1 : 0), 0)])
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1])   // сортировка стабильна: ничья — в порядке словаря
+    .slice(0, 9)
+    .map(([label]) => label);
 }
 function renderChips(words) {
   const box = $('#chips');
