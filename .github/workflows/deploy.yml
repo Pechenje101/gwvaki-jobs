@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -55,3 +55,20 @@ jobs:
 
       - id: deploy
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+        # Pages API изредка отвечает «Deployment failed, try again later»
+        # без ошибки в данных — прогон e3345f5 20.12 упал именно так, и
+        # свежая вакансия час не доезжала до прода. Первый шаг не роняет
+        # джобу: ждём минуту и пробуем ещё раз, падаем только если не
+        # получилось дважды
+      - name: Пауза перед повтором
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - name: Деплой не удался (обе попытки)
+        if: steps.deploy.outcome == 'failure' && steps.deploy2.outcome != 'success'
+        run: |
+          echo "deploy-pages не прошёл дважды — данные в порядке, это сбой Pages"
+          exit 1
