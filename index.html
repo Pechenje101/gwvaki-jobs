@@ -295,7 +295,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    остаться в памяти на часы). Маркер в подвале снимает гадание: нет
    «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
    который меняет поведение. */
-const APP_VER = '1.3';
+const APP_VER = '1.4';
 $('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
@@ -728,20 +728,23 @@ function filterJobs(jobs) {
    Вместо топ-слов из заголовков (туда лезли «manager», «senior», «remote»)
    — курируемый словарь категорий с двуязычными паттернами. В чипы
    поднимаются топ-9 по реальной частоте в текущей выгрузке: окно 7 дней
-   живёт своей жизнью, и состав чипов обновляется сам. Категория — это
-   РОЛЬ: матчим заголовок, скиллы и компанию, НЕ описание — иначе
-   «выплаты 2 раза в месяц» делали бы Payments из половины ленты. Один и
-   тот же паттерн считает частоту и фильтрует по тапу: чип «Buyer» ловит
-   и media buyer, и «медиабайера», и арбитраж. \b…\b для коротких
-   латинских корней (ui/ux/bi/hr/qa/sales) — иначе «ui» живёт в «build» */
+   живёт своей жизнью, и состав чипов обновляется сам. Один и тот же
+   паттерн считает частоту и фильтрует по тапу: чип «Buyer» ловит
+   и media buyer, и «медиабайера», и арбитраж.
+   Матч — ТОЛЬКО по заголовку карточки (правка 20.12 №3 по жалобе
+   владельца: в Analytics попадали CRM-менеджеры — скилл «analytics»,
+   «postgresql»/«mysql» давали «sql»; тело/скиллы/компания выключены
+   из матчера). \b…\b обязателен для корней, живущих внутри чужих слов:
+   «ui» в «build», а без границы — «develop» ловит «Business
+   Development» (продажи!), «product» — «Production» */
 const CATS = [
   ['Affiliate',  /affiliate|аффил|партнерск|cpa/i],
   ['Buyer',      /buyer|байер|медиаба|арбитраж|traffic|трафик/i],
   ['CRM',        /crm|retention|ретенш|удержан/i],
-  ['Dev',        /develop|программ|back.?end|front.?end|full.?stack|devops|engineer|инженер|разработчик/i],
-  ['Analytics',  /analytic|аналитик|analyst|\bbi\b|data|sql|исследован/i],
+  ['Dev',        /\bdev(eloper)?\b|\bengineer\b|devops|программ|back.?end|front.?end|full.?stack|инженер|разработчик/i],
+  ['Analytics',  /analytic|аналитик|analyst|\bbi\b|\bdata\b|\bsql\b|исследован/i],
   ['Marketing',  /marketing|маркетинг|маркетер|performance|smm/i],
-  ['Product',    /product|продукт|project.?manager|проектн/i],
+  ['Product',    /\bproduct\b|продуктов|продакт|продукт[- ]?менеджер|продукт[- ]?овнер|project.?manager|проектн/i],
   ['Payments',   /payment|платеж|казнач|treasury|выплат/i],
   ['Sales',      /\bsales\b|продаж/i],
   ['Design',     /design|дизайн|\bui\b|\bux\b|graphic|графич|brand|бренд|creative|креатив/i],
@@ -751,8 +754,8 @@ const CATS = [
   ['Support',    /support|саппорт|поддержк|helpdesk/i],
   ['Content',    /copywrit|копирайт|content|контент|writer|автор|редактор|editor/i],
 ];
-function catHay(j) {   // где ищем категорию роли
-  return norm([displayTitle(j), j.company, (j.skills || []).join(' ')].join(' '));
+function catHay(j) {   // категорию решает ТОЛЬКО заголовок карточки —
+  return norm(displayTitle(j));   // что видит читатель, то и фильтруется
 }
 function computeChips(jobs) {
   // популярность меряем по ЖИВЫМ вакансиям: закрытые (status=closed)
