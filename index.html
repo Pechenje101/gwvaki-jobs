@@ -705,7 +705,7 @@ function filterJobs(jobs) {
     if (!s) continue;
     const hay = catHay(j);
     let cats = 0, ok = true;
-    for (const rx of rxs) {                // AND между выбранными категориями
+    for (const rx of rxs) {                // чип один (радио); цикл — страховка
       if (rx.test(hay)) cats++; else { ok = false; break; }
     }
     if (!ok) continue;
@@ -747,7 +747,9 @@ function catHay(j) {   // где ищем категорию роли
   return norm([displayTitle(j), j.company, (j.skills || []).join(' ')].join(' '));
 }
 function computeChips(jobs) {
-  const hays = jobs.map(catHay);
+  // популярность меряем по ЖИВЫМ вакансиям: закрытые (status=closed)
+  // категорию не качают — чипы следуют за числом реально открытых ролей
+  const hays = jobs.filter((j) => j.status !== 'closed').map(catHay);
   return CATS
     .map(([label, rx]) => [label, hays.reduce((n, h) => n + (rx.test(h) ? 1 : 0), 0)])
     .filter(([, n]) => n > 0)
@@ -763,8 +765,12 @@ function renderChips(words) {
     b.className = 'chip' + (chips.has(w) ? ' on' : '');
     b.type = 'button'; b.textContent = w;
     b.addEventListener('click', () => {
-      chips.has(w) ? chips.delete(w) : chips.add(w);
-      b.classList.toggle('on');
+      // радиоповедение (правка 20.12 по заявке владельца): активна максимум
+      // одна категория — тап по соседней переключает, повторный тап снимает
+      const was = chips.has(w);
+      chips.clear();
+      if (!was) chips.add(w);
+      for (const el of box.children) el.classList.toggle('on', chips.has(el.textContent));
       haptic('select');
       renderList();
     });
@@ -918,9 +924,15 @@ async function loadJobs({ silent } = {}) {
       throw new Error('jobs.json: неожиданный формат');
     }
     d.jobs = d.jobs.filter((j) => j && typeof j === 'object');
-    const first = DATA === null;
     DATA = d;
-    if (first || !chips.size) renderChips(computeChips(d.jobs));
+    // чипы пересчитываются на КАЖДОМ обновлении данных (не только когда
+    // ничего не выбрано): состав и порядок следуют за популярностью
+    // направлений в живой выгрузке. Выбранная категория переживает
+    // обновление, пока остаётся в топе; выпала — сбрасывается, чтобы
+    // не остаться невидимым фильтром
+    const catLabels = computeChips(d.jobs);
+    if ([...chips].some((w) => !catLabels.includes(w))) chips.clear();
+    renderChips(catLabels);
     renderSources();
     renderList();
   } catch (e) {
