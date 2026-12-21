@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T10:12:49.487550+00:00",
+ "generated_at": "2026-12-21T10:12:54.501059+00:00",
  "window_days": 7,
- "count": 114,
+ "count": 115,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,30 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963559,
+   "title": "MIDDLE+ / SENIOR DATA ENGINEER",
+   "company": "",
+   "salary": "",
+   "work_format": "Onsite",
+   "employment_type": "Full-time",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "python",
+    "sql"
+   ],
+   "description": "Кипр, Офис, Full-time; Релокация | Компенсация по итогам интервью\n\nПродукт: Международная продуктовая iGaming-компания; продукты в сфере аналитики платежей; развитие направления Data Engineering.\n\nMust Have:\nот 3 лет опыта в Data Engineering;\nуверенное владение Python и глубокие знания SQL;\nпрактический опыт работы с ClickHouse и Airflow;\nопыт построения аналитических витрин и работы с бизнес-метриками;\nБудет плюсом: опыт работы с Apache Spark, pandas, numpy, polars, AI/LLM;\nопыт в iGaming (необязателен).\n\nКонтакты для отклика: @MaryKM_Recruiter",
+   "contact": {
+    "display": "@MaryKM_Recruiter",
+    "url": "https://t.me/MaryKM_Recruiter"
+   },
+   "contact_url": "https://t.me/MaryKM_Recruiter",
+   "post_url": "https://t.me/gwvaki/100",
+   "status": "posted",
+   "posted_at": "2026-12-21T10:12:54+00:00",
+   "source": ""
+  },
   {
    "id": -12905610609691881,
    "title": "Ментор-трейдер / Trading Strategist",
