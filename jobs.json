@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T16:51:25.360643+00:00",
+ "generated_at": "2026-12-21T16:51:35.046294+00:00",
  "window_days": 7,
- "count": 116,
+ "count": 117,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,38 @@
   ]
  },
  "jobs": [
+  {
+   "id": -936699517200237858,
+   "title": "Full-Stack Developer + UI/UX Designer (iGaming)",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "резюме",
+    "figma",
+    "igaming",
+    "gambling",
+    "casino",
+    "sportsbook",
+    "fullstack",
+    "developer",
+    "frontend",
+    "backend"
+   ],
+   "description": "Опыт:\n• Telegram Casino / Mini Apps.\n• Online Casino и CS2 Gambling.\n• Frontend & Backend Development.\n• Case Opening, Crash, Upgrade.\n• Игровые механики и API-интеграции.\n• Платёжные системы.\n• Admin Panels и пользовательские кабинеты.\n• Разработка продукта под ключ.\n\nUI/UX Design:\n• Casino и Gambling интерфейсы.\n• CS2 Case Opening.\n• Игровые механики и интерфейсы.\n• Mobile-first дизайн.\n• Figma, прототипирование, Design Systems.\n\nРассматриваю:\n• Проектное сотрудничество или долгосрочную работу с iGaming-компаниями, онлайн-казино, sportsbook и CS2 gambling-проектами.\n• Могу подключиться к существующей команде как Full-Stack Developer или UI/UX Designer либо реализовать полный цикл разработки — от дизайна до готового продукта.\n\nGeo / Work format: Ukraine / Remote, Worldwide\nProject-based / Contract / Full-time\n\nPortfolio\nCS2 Gambling\n\n👉 @tymofeevn\n\n#igaming #gambling #casino #sportsbook #fullstack #developer #frontend #backend #uiux #productdesign #cs2 #caseopening #telegramminiapps",
+   "contact": {
+    "display": "@tymofeevn",
+    "url": "https://t.me/tymofeevn"
+   },
+   "contact_url": "https://t.me/tymofeevn",
+   "post_url": "https://t.me/gwvaki/116",
+   "status": "posted",
+   "posted_at": "2026-12-21T16:51:35+00:00",
+   "source": ""
+  },
   {
    "id": -936699517200237857,
    "title": "Авторов видеоканалов и Тимлидов",
