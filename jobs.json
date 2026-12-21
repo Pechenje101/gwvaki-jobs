@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T16:28:23.563847+00:00",
+ "generated_at": "2026-12-21T16:28:30.325285+00:00",
  "window_days": 7,
- "count": 112,
+ "count": 113,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008270,
+   "title": "Senior Business Development Manager",
+   "company": "NDA",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "BizDev"
+   ],
+   "description": "Режим работы: удаленный\n\n📊 Твои обязанности:\n• продавать казино-операторам СНГ\n• привлекать игроков через стримеров и платформу\n• вести личные B2B-продажи в iGaming\n• развивать базу контактов среди казино-сеток СНГ и выходить на собственников и коммерческих директоров\n\n🦸‍♂️ Что от тебя ждут:\n• шенген или ВНЖ ЕС\n• личная база среди казино-сеток СНГ с выходом на собственников и коммерческих директоров\n• опыт личных B2B-продаж в iGaming\n• русский язык обязателен\n\n🎗 Условия:\n• компания в сфере iGaming: продажи казино-операторам СНГ, привлечение игроков через стримеров и платформу\n• география: СНГ, Европа\n• оклад + процент от сделок\n• рост до Sales Lead\n• работа с основателем\n• конференции SiGMA, ICE, SBC\n\n✅ Контакт для связи\n\n#BizDev\n\nПодпишитесь на наш второй канал с вакансиями — FinTech Office🖥️\n✉️ Контакт: @kivvkor",
+   "contact": {
+    "display": "@kivvkor",
+    "url": "https://t.me/kivvkor"
+   },
+   "contact_url": "https://t.me/kivvkor",
+   "post_url": "https://t.me/gwvaki/112",
+   "status": "posted",
+   "posted_at": "2026-12-21T16:28:30+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008269,
    "title": "HR People Partner",
