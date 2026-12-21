@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T10:11:39.622779+00:00",
+ "generated_at": "2026-12-21T10:11:47.862082+00:00",
  "window_days": 7,
- "count": 112,
+ "count": 113,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,37 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791380,
+   "title": "Payment Operations Manager / PSP Manager / Account Manager",
+   "company": "",
+   "salary": "1 500 $",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "l2",
+    "payments",
+    "psp",
+    "paymentoperations",
+    "accountmanager",
+    "fintech",
+    "igaming",
+    "remote",
+    "opentowork"
+   ],
+   "description": "Самара (UTC+4) · Удалённо\n\nЧто умею:\nВ платежах с 2026 года: iGaming / high-risk, PSP-side. 1 год в платежах + почти 2 года в клиентской поддержке\n\nPayments Manager в iGaming (2026 — н.в.)\n• Управляю роутингом и распределением трафика между 10+ PSP и банками, оперативно переключаю провайдеров при просадках\n• Мониторю депозиты и выплаты в реальном времени (Grafana, Back Office), работаю на целевой Approval Rate\n• Анализирую Approval / Conversion / Cancel / Chargeback Rate и Decline Reasons, согласую с PSP меры по снижению отказов\n• Диагностирую платёжные инциденты, координирую решение с Tech, Finance, L1/L2 Support и мерчантами\n• Онбордю P2P-трейдеров и агентов: условия, аккаунты, реквизиты, тестовые транзакции\n• Веду балансы, лимиты, диспуты и зависшие транзакции, готовлю KPI-отчётность в Excel / Google Sheets\n\nДополнительно:\n• Инструменты: Grafana, Excel, Google Sheets, Jira, Confluence, CRM, Merchant Dashboard\n• Английский - B2, русский - родной\n\nЧто ищу:\nPayment Operations Manager / PSP Operations / Payments Manager, а также Account Manager в PSP, FinTech или iGaming.\nИнтересны задачи по Approval Rate, работе с PSP и мерчантами, онбордингу трейдеров/платежек.\n\nОжидания: $1500 +- обсуждаемо\n\nРезюме: hh / PDF по запросу, пишите даже если просто надо CV вам в базу\nTelegram: @hasagi7\n\n#payments #psp #paymentoperations #accountmanager #fintech #igaming #remote #opentowork #CV",
+   "contact": {
+    "display": "@hasagi7",
+    "url": "https://t.me/hasagi7"
+   },
+   "contact_url": "https://t.me/hasagi7",
+   "post_url": "https://t.me/gwvaki/97",
+   "status": "posted",
+   "posted_at": "2026-12-21T10:11:47+00:00",
+   "source": ""
+  },
   {
    "id": -936699517200237856,
    "title": "Media Buyer FB / TikTok",
