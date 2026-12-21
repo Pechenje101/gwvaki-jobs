@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T10:12:54.501059+00:00",
+ "generated_at": "2026-12-21T10:13:04.121935+00:00",
  "window_days": 7,
- "count": 115,
+ "count": 116,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963560,
+   "title": "MIDDLE / SENIOR MARKETING MANAGER",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Senior",
+   "location": "",
+   "skills": [],
+   "description": "Remote, Full-time; часовой пояс GMT+2 (Кипр) | Компенсация по итогам интервью\n\nПродукт: Международный iGaming-проект; развитие узнаваемости бренда на целевых рынках; работа с международными GEO, в частности Tier 3.\n\nMust Have:\nот 3 лет опыта в digital-маркетинге, от 2 лет в iGaming/Gambling/Betting;\nопыт разработки и реализации маркетинговых стратегий;\nопыт работы с международными рынками, в частности Tier 3;\nпонимание Affiliate, SMM, PR, Influencer Marketing, Performance, CRM и SEO;\nопыт планирования маркетинговых бюджетов и оценки эффективности кампаний;\nпонимание iGaming-метрик: FTD, CPA, CAC, LTV, ROI, GGR, NGR;\nанглийский B1+.\n\nКонтакты для отклика: @MaryKM_Recruiter",
+   "contact": {
+    "display": "@MaryKM_Recruiter",
+    "url": "https://t.me/MaryKM_Recruiter"
+   },
+   "contact_url": "https://t.me/MaryKM_Recruiter",
+   "post_url": "https://t.me/gwvaki/101",
+   "status": "posted",
+   "posted_at": "2026-12-21T10:13:04+00:00",
+   "source": ""
+  },
   {
    "id": -117987524671963559,
    "title": "MIDDLE+ / SENIOR DATA ENGINEER",
