@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T16:28:30.325285+00:00",
+ "generated_at": "2026-12-21T16:28:46.927110+00:00",
  "window_days": 7,
- "count": 113,
+ "count": 114,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,33 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791435,
+   "title": "Senior CRM Manage",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "CRM",
+    "iGaming",
+    "LatAm",
+    "analytics"
+   ],
+   "description": "Международный iGaming холдинг ищет Senior CRM Manager для развития CRM-направления на рынках Латинской Америки.\n\nКлючевые задачи:\n• Совместно с командой разрабатывать CRM-стратегию и работать над удержанием, реактивацией и вовлечённостью игроков.\n• Настраивать триггерные цепочки и запускать кампании через Email, Push, SMS, In-App и мессенджеры.\n• Разрабатывать промо-механики, рассчитывать бонусную нагрузку и оценивать влияние кампаний на NGR.\n• Анализировать результаты, проводить A/B-тесты и улучшать ключевые метрики.\n• Синхронизировать массовые кампании с VIP-направлением и взаимодействовать с командами Product, Analytics и Development.\n\nКого мы ищем:\n• Специалиста с практическим опытом работы с рынками LatAm и/или Африки.\n• Кандидата с сильными аналитическими навыками и пониманием бонусной экономики.\n\nЧто предлагаем:\n• Полностью удалённый формат работы.\n• Фиксированный оклад + бонусы KPI.\n\nКонтакты: @AMHRANN1",
+   "contact": {
+    "display": "@AMHRANN1",
+    "url": "https://t.me/AMHRANN1"
+   },
+   "contact_url": "https://t.me/AMHRANN1",
+   "post_url": "https://t.me/gwvaki/113",
+   "status": "posted",
+   "posted_at": "2026-12-21T16:28:46+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008270,
    "title": "Senior Business Development Manager",
