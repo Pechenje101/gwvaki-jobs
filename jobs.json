@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T11:44:37.122590+00:00",
+ "generated_at": "2026-12-21T11:44:45.503989+00:00",
  "window_days": 7,
- "count": 115,
+ "count": 116,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963562,
+   "title": "IGAMING / FINTECH | SALES MANAGER / BUSINESS DEVELOPMENT MANAGER",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Remote, Full-time | Компенсация по итогам интервью\n\nПродукт: Собственная B2B-платформа Prediction Markets; White Label-решение для онлайн-казино и Forex-брокеров; кастомизация под бренд клиента; интеграция за 1–2 дня. Аналог Polymarket и Kalshi.\n\nMust Have:\nот 2 лет опыта в B2B Sales / Business Development;\nопыт работы в iGaming, Gambling, Forex или FinTech;\nсобственная база контактов среди казино, операторов, Forex-брокеров или B2B-провайдеров будет преимуществом;\nопыт самостоятельного привлечения клиентов и ведения полного цикла продаж;\nнавыки проведения презентаций, демо и переговоров с decision-makers;\nанглийский B2+;\nготовность к регулярным командировкам по Европе.\n\nКонтакты для отклика: @tetanec1",
+   "contact": {
+    "display": "@tetanec1",
+    "url": "https://t.me/tetanec1"
+   },
+   "contact_url": "https://t.me/tetanec1",
+   "post_url": "https://t.me/gwvaki/104",
+   "status": "posted",
+   "posted_at": "2026-12-21T11:44:45+00:00",
+   "source": ""
+  },
   {
    "id": -117987524671963561,
    "title": "FINTECH / CRYPTO HEAD OF PRODUCTS",
