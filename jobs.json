@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T16:28:46.927110+00:00",
+ "generated_at": "2026-12-21T16:28:58.675932+00:00",
  "window_days": 7,
- "count": 114,
+ "count": 115,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791439,
+   "title": "Influencer Marketing Manager (iGaming)",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Middle",
+   "location": "",
+   "skills": [
+    "vacancy"
+   ],
+   "description": "Формат: удалённо, full-time\nУровень: junior/middle\n\nОбязанности:\n• поиск и отбор инфлюенсеров под рекламные интеграции;\n• первичный outreach и коммуникация с блогерами;\n• участие в переговорах (цены, форматы, условия);\n• координация размещений;\n• базовый контроль результатов (что вышло, какие показатели);\n• ведение простого учёта интеграций.\n\nМы ищем человека, который:\n• имеет опыт в iGaming (1-2 года);\n• понимает метрики (CPA, ROI, FTD и т.д.);\n• не боится писать первым и договариваться;\n• умеет быстро разбираться в новых задачах;\n• может работать без жёсткого контроля.\n\nУсловия:\n• фикс + бонус;\n• гибкий график;\n• полностью удалённая работа.\n\nКонтакт: @w1adish\n#vacancy",
+   "contact": {
+    "display": "@w1adish",
+    "url": "https://t.me/w1adish"
+   },
+   "contact_url": "https://t.me/w1adish",
+   "post_url": "https://t.me/gwvaki/114",
+   "status": "posted",
+   "posted_at": "2026-12-21T16:28:58+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791435,
    "title": "Senior CRM Manage",
