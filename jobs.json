@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-21T16:51:52.526618+00:00",
+ "generated_at": "2026-12-21T16:51:54.792079+00:00",
  "window_days": 7,
- "count": 120,
+ "count": 119,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,38 +37,6 @@
   ]
  },
  "jobs": [
-  {
-   "id": -799837383741791463,
-   "title": "Tech Lead / ERP Architect",
-   "company": "Python, PostgreSQL",
-   "salary": "",
-   "work_format": "Remote",
-   "employment_type": "Full-time",
-   "grade": "Lead",
-   "location": "",
-   "skills": [
-    "vacancy",
-    "TechLead",
-    "ERP",
-    "Python",
-    "SeniorPython",
-    "Cyprus",
-    "Relocation",
-    "postgresql",
-    "fastapi",
-    "kafka"
-   ],
-   "description": "📍 Cyprus | Remote | Full-time\n\nМіжнародний холдинг у сфері професійної косметики, естетичної медицини та e-commerce шукає технічного лідера для створення власної ERP-системи з нуля.\n\n💎 Discovery завершено. Архітектуру підготовлено. Бюджет на формування команди затверджено.\n\n🎯 Ваші ключові завдання:\n\n▪️ Очолити розробку ERP-системи та відповідати за її архітектуру.\n▪️ Особисто розробляти критичні компоненти на Python.\n▪️ Побудувати інженерні процеси та стандарти розробки.\n▪️ Організувати перехід на нову ERP без зупинки бізнесу.\n▪️ Сформувати власну команду з 3-7 спеціалістів.\n\n🔎 Кого шукаємо:\n\n• Tech Lead / Team Lead / Software Architect із сильною hands-on експертизою в Python.\n• Від 7 років комерційної розробки на Python.\n• Досвід створення ERP, WMS, FinTech або інших транзакційних облікових систем.\n• Досвід побудови архітектури складних систем з нуля.\n• Розуміння фінансового, товарного та складського обліку.\n• Досвід технічного лідерства та організації роботи команди.\n• Українська мова, англійська від B1.\n\n💻 Tech Stack: Python, PostgreSQL, FastAPI, SQLAlchemy, Kafka / RabbitMQ, DDD, Docker, Kubernetes, CI/CD.\n\n⭐ Досвід роботи з Odoo, ERPNext, 1С/BAS буде перевагою.\n\n↗️ Також розглядаємо сильних Senior Python Developers з архітектурною експертизою, готових перейти на рівень Tech Lead.\n\nЩо пропонуємо:\n🏗️ Створення власного ERP-продукту міжнародного холдингу.\n👥 Можливість самостійно сформувати команду.\n⚡ Високий рівень автономії у прийнятті технічних рішень.\n🤝 Пряму взаємодію з Group CTO/CIO та C-level.\n🌎 Віддалену роботу з території Кіпру.\n💰 Фінансові умови обговорюються індивідуально.\n\n🗺 Проживання на Кіпрі або готовність до релокації є обов’язковою умовою.\n\n✉️ Якщо Ви вже створювали ERP-системи та готові очолити масштабний продуктовий проєкт, буду рада познайомитися!\n\n📲 Telegram: @TalentProMatch\n\n📩 Email: TalentProMatch@gmail.com",
-   "contact": {
-    "display": "@TalentProMatch",
-    "url": "https://t.me/TalentProMatch"
-   },
-   "contact_url": "https://t.me/TalentProMatch",
-   "post_url": "https://t.me/gwvaki/119",
-   "status": "posted",
-   "posted_at": "2026-12-21T16:51:52+00:00",
-   "source": ""
-  },
   {
    "id": -799837383741791458,
    "title": "Marketing Manager (part-time) | B2B-маркетинг",
