@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-22T16:34:33.698370+00:00",
+ "generated_at": "2026-12-22T16:34:41.012663+00:00",
  "window_days": 7,
- "count": 124,
+ "count": 125,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008281,
+   "title": "Influence Manager",
+   "company": "NDA",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "Influence"
+   ],
+   "description": "Режим работы: удаленный\n\n📊 Твои обязанности:\n• искать и подбирать блогеров\n• вести переговоры и согласовывать условия сотрудничества\n• организовывать и сопровождать рекламные интеграции\n• взаимодействовать с аналитиками для оценки эффективности закупок\n• анализировать результаты рекламных кампаний\n• вести и расширять базу блогеров\n\n🦸‍♂️ Что от тебя ждут:\n• опыт работы в Influencer Marketing, желательно в iGaming или Betting\n• навыки поиска блогеров и ведения переговоров\n• понимание ключевых метрик эффективности рекламных интеграций\n• самостоятельность, инициативность и ориентация на результат\n\n🎗 Условия:\n• международный iGaming-проект ищет Influence Manager для привлечения блогеров и развития сотрудничества с инфлюенсерами\n• полная занятость, 5/2\n• фиксированный оклад + KPI\n• возможность профессионального роста и развития в iGaming\n\n✅ Контакт для связи\n\n#Influence\n\nПодпишитесь на наш второй канал с вакансиями — FinTech Office🖥️\n✉️ Контакт: @karimovaks",
+   "contact": {
+    "display": "@karimovaks",
+    "url": "https://t.me/karimovaks"
+   },
+   "contact_url": "https://t.me/karimovaks",
+   "post_url": "https://t.me/gwvaki/141",
+   "status": "posted",
+   "posted_at": "2026-12-22T16:34:41+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008280,
    "title": "Media Buyer (Unity Ads)",
