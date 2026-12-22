@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-22T16:35:24.874828+00:00",
+ "generated_at": "2026-12-22T16:35:30.539953+00:00",
  "window_days": 7,
- "count": 127,
+ "count": 128,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008286,
+   "title": "Senior / Lead Retention Manager",
+   "company": "RedCore",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "Lead",
+   "location": "",
+   "skills": [
+    "Retention"
+   ],
+   "description": "Режим работы: офис / гибрид (Польша, Армения, Кипр) / удаленный\n\n🦸‍♂️ Что от тебя ждут:\n• опыт в роли Senior/Team Lead в retention-маркетинге в iGaming от 1 года\n• опыт построения команды с нуля\n• опыт запуска новых продуктов или GEO\n• понимание специфики криптовалюты и криптоаудитории; опыт работы с криптопродуктами будет сильным преимуществом\n• опыт работы с бонусной экономикой\n• глубокое понимание метрик: retention rate, churn rate, lifecycle, сегментация (не только коммуникации и open/click rate)\n• проактивность и внимательность: умение самостоятельно выстраивать работу с опорой на цели\n• знакомство с процессами\n• умение выстраивать retention-стратегию продукта и работу внутри команды\n\n🎗 Условия:\n• RedCore ищет Senior / Lead Retention Manager в новый iGaming-продукт\n• формат: офис или гибрид (Польша, Армения, Кипр) или удаленно\n• кандидаты с локацией РБ и РФ не рассматриваются\n\n✅ Контакт для связи\n\n#Retention\n\nПодпишитесь на наш второй канал с вакансиями — FinTech Office🖥️\n✉️ Контакт: @stasy_redcore",
+   "contact": {
+    "display": "@stasy_redcore",
+    "url": "https://t.me/stasy_redcore"
+   },
+   "contact_url": "https://t.me/stasy_redcore",
+   "post_url": "https://t.me/gwvaki/144",
+   "status": "posted",
+   "posted_at": "2026-12-22T16:35:30+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008285,
    "title": "Farm Specialist",
