@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-22T14:35:52.329428+00:00",
+ "generated_at": "2026-12-22T14:36:04.048526+00:00",
  "window_days": 7,
- "count": 116,
+ "count": 117,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963565,
+   "title": "IGAMING | 2D ARTIST",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Full Remote; Full-time | Компенсация по итогам интервью\n\nПродукт: InOut Games; разработка игровых слотов; полностью удалённый формат работы.\n\nMust Have:\nопыт работы в iGaming;\nопыт разработки и создания графики для слотов;\nумение работать с Claude;\nналичие портфолио.\n\nКонтакты для отклика: @zhanifiera +портфолио",
+   "contact": {
+    "display": "@zhanifiera",
+    "url": "https://t.me/zhanifiera"
+   },
+   "contact_url": "https://t.me/zhanifiera",
+   "post_url": "https://t.me/gwvaki/128",
+   "status": "posted",
+   "posted_at": "2026-12-22T14:36:04+00:00",
+   "source": ""
+  },
   {
    "id": -936699517200237861,
    "title": "Influencer Manager",
