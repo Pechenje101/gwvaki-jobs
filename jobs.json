@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T15:49:03.318167+00:00",
+ "generated_at": "2026-12-23T15:49:09.454348+00:00",
  "window_days": 7,
- "count": 122,
+ "count": 123,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,37 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791699,
+   "title": "Promo Manager",
+   "company": "iGaming",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Middle",
+   "location": "",
+   "skills": [
+    "analytics",
+    "bi",
+    "vacancy",
+    "PromoManager",
+    "iGaming",
+    "CRM",
+    "Retention",
+    "CIS",
+    "Remote"
+   ],
+   "description": "🌍 Remote | Full-time\n\nВ международную продуктовую iGaming-компанию ищем Promo Manager для разработки, реализации и оптимизации промоактивностей.\n\nКлючевой фокус позиции - управление полным циклом промокампаний: от разработки механик и расчёта экономики до запуска и анализа эффективности.\n\nОсновные задачи:\n• Планирование и запуск промокампаний, турниров и программ лояльности.\n• Разработка бонусных механик и управление промобюджетом.\n• Сегментация аудитории и когортный анализ.\n• Оценка эффективности промоактивностей, конверсии и ROI.\n• Контроль корректности конфигураций, условий и сроков запуска.\n• Взаимодействие с командами CRM, Product и Analytics.\n\nКлючевые требования:\n• Релевантный опыт в Promo / CRM / Retention в сфере iGaming.\n• Практический опыт работы с рынками RU/CIS и понимание специфики русскоязычной аудитории.\n• Знание бонусных механик: wagering, cashback, free spins, loyalty programs, tournaments.\n• Понимание экономики промо и ключевых продуктовых метрик.\n• Опыт работы с промоинструментами, административными панелями и BI-дашбордами.\n• Аналитическое мышление, самостоятельность и внимание к деталям.\n• English B2+.\n•\nИщем специалиста, способного эффективно использовать существующие продуктовые инструменты, самостоятельно управлять процессом реализации промоактивностей и обеспечивать измеримый бизнес-результат.\n\n📩 Для отклика: @TLrecruiter / @ryskulomur\n\n#vacancy #hiring #PromoManager #iGaming #CRM #Retention #CIS #Remote",
+   "contact": {
+    "display": "@TLrecruiter",
+    "url": "https://t.me/TLrecruiter"
+   },
+   "contact_url": "https://t.me/TLrecruiter",
+   "post_url": "https://t.me/gwvaki/166",
+   "status": "posted",
+   "posted_at": "2026-12-23T15:49:09+00:00",
+   "source": ""
+  },
   {
    "id": -1134794626809463186,
    "title": "Супервайзер отдела взыскания в FinTech-компанию",
