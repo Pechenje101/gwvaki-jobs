@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T15:50:09.061040+00:00",
+ "generated_at": "2026-12-23T15:50:13.483483+00:00",
  "window_days": 7,
- "count": 129,
+ "count": 130,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,32 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791721,
+   "title": "Security Engineer",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "remote",
+    "security",
+    "appsec"
+   ],
+   "description": "В криптовалютный платежный сервис ищем специалиста, который усилит безопасность наших продуктов и инфраструктуры.\n\nЗадачи:\n• Построение моделей угроз для приложений и фич (например, STRIDE)\n• Проведение Penetration Testing (Burp Suite и др. инструменты)\n• Валидация и приоритизация уязвимостей\n• Развитие DevSecOps: интеграция и настройка инструментов сканирования (в т.ч. DefectDojo)\n• Анализ уязвимостей облачной инфраструктуры\n\nТребования:\n• Опыт построения threat model для приложений\n• Практический опыт penetration testing\n• Понимание DevSecOps подходов\n• Опыт работы с облачной инфраструктурой\n• Сертификаты OSCP / OSWE — как плюс\n\nБудет плюсом:\n• Опыт автоматизации security-процессов\n• Знание современных инструментов AppSec\n\nМы предлагаем:\n• Полностью удалённый формат работы. Ищем кандидата, который находится в европейском часовом поясе (не РФ и не РБ)\n• Конкурентную заработную плату\n• Гибкое начало дня\n• 24 оплачиваемых дня отпуска\n• Сильную команду и сложные технические задачи\n\nРезюме сюда: @emplania",
+   "contact": {
+    "display": "@emplania",
+    "url": "https://t.me/emplania"
+   },
+   "contact_url": "https://t.me/emplania",
+   "post_url": "https://t.me/gwvaki/173",
+   "status": "posted",
+   "posted_at": "2026-12-23T15:50:13+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791720,
    "title": "Head of Sales",
