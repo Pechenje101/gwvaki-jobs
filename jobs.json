@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T15:49:51.835694+00:00",
+ "generated_at": "2026-12-23T15:50:01.162950+00:00",
  "window_days": 7,
- "count": 127,
+ "count": 128,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,34 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791712,
+   "title": "Deliverability Manager",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "remote",
+    "deliverability_manager",
+    "dns",
+    "cloudfare",
+    "devops"
+   ],
+   "description": "Ищем Deliverability Manager, который будет отвечать за повседневную работу email-инфраструктуры: домены, DNS, почтовые аккаунты и мониторинг доставляемости.\n\n🚦 Что нужно уметь/знать:\n- Иметь от 2 лет практического опыта работы с доменами, DNS, корпоративной почтой, email-маркетингом или deliverability;\n- Уверенно работать с DNS-записями и понимать назначение A, CNAME, MX, TXT и NS;\n- Иметь практический опыт настройки SPF, DKIM и DMARC, понимать принципы alignment на базовом рабочем уровне;\n- Уметь подключать домены к Cloudflare, добавлять и проверять DNS-записи;\n- Иметь опыт создания и администрирования корпоративных почтовых ящиков хотя бы в одном сервисе: Zoho Mail, Google Workspace, Microsoft 365 или аналоге;\n\n🍪 Мы предлагаем:\n- Работу с email-инфраструктурой международного AI-продукта;\n- Возможность самостоятельно вести стандартные процессы по доменам, DNS и почтовым аккаунтам;\n- Взаимодействие с CRM & Retention Lead, CRM Manager, DevOps / Infrastructure и другими внутренними командами.\n\nКонтакт для cv: @godefault",
+   "contact": {
+    "display": "@godefault",
+    "url": "https://t.me/godefault"
+   },
+   "contact_url": "https://t.me/godefault",
+   "post_url": "https://t.me/gwvaki/171",
+   "status": "posted",
+   "posted_at": "2026-12-23T15:50:01+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008290,
    "title": "Community & Social Media Lead",
