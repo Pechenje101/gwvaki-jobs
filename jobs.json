@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T11:31:15.788842+00:00",
+ "generated_at": "2026-12-23T11:31:20.619772+00:00",
  "window_days": 7,
- "count": 138,
+ "count": 139,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963573,
+   "title": "PSP ACCOUNT MANAGER",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Remote, Full-time; 5/2, 10:00–18:00 (по Кипру) | Компенсация по итогам интервью\n\nПродукт: iGaming; работа с платёжными провайдерами и платёжными решениями на Tier-1 GEO.\n\nMust Have:\nот 2 лет опыта в iGaming на позиции Payment Manager / PSP Manager или аналогичной;\nобязательный опыт работы с Tier-1 GEO;\nопыт подключения и сопровождения платёжных провайдеров;\nпонимание альтернативных и локальных платёжных методов;\nопыт работы с PSP по коммерческим, техническим и комплаенс-вопросам;\nзнание Approval Rate, Chargeback Rate, комиссий и лимитов;\nпонимание KYC / AML и процессов интеграции платежей;\nнавыки переговоров и согласования коммерческих условий;\nуверенное владение Excel / Google Sheets;\nанглийский B2+.\n\nКонтакты для отклика: @dead_linki",
+   "contact": {
+    "display": "@dead_linki",
+    "url": "https://t.me/dead_linki"
+   },
+   "contact_url": "https://t.me/dead_linki",
+   "post_url": "https://t.me/gwvaki/162",
+   "status": "posted",
+   "posted_at": "2026-12-23T11:31:20+00:00",
+   "source": ""
+  },
   {
    "id": -295297404729558491,
    "title": "Head of Sales в High-Risk PSP",
