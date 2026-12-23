@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T11:29:19.839730+00:00",
+ "generated_at": "2026-12-23T11:29:37.500443+00:00",
  "window_days": 7,
- "count": 133,
+ "count": 134,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963572,
+   "title": "SENIOR SEO",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "analytics"
+   ],
+   "description": "Remote, Full-time | Компенсация по итогам интервью\n\nПродукт: B2C iGaming; развитие SEO-инфраструктуры и органического трафика.\n\nMust Have:\nот 3 лет опыта в SEO в iGaming;\nопыт разработки и реализации комплексных SEO-стратегий;\nопыт технического SEO и построения SEO-инфраструктуры;\nопыт работы с Google и Яндекс;\nзнание линкбилдинга, контентной стратегии и поиска дропов;\nпонимание SEO-аналитики и основных KPI;\nопыт работы с Google Analytics, Search Console, Яндекс.Метрикой, Яндекс.Вебмастером;\nуспешные кейсы и портфолио;\nинициативность и внимательность к деталям;\nБудет плюсом: опыт работы с Ahrefs, SEMrush, Screaming Frog;\nопыт построения SEO-инфраструктуры: линкбилдинг, контент, дизайн.\n\nКонтакты для отклика: @RecruiterSvetlana",
+   "contact": {
+    "display": "@RecruiterSvetlana",
+    "url": "https://t.me/RecruiterSvetlana"
+   },
+   "contact_url": "https://t.me/RecruiterSvetlana",
+   "post_url": "https://t.me/gwvaki/157",
+   "status": "posted",
+   "posted_at": "2026-12-23T11:29:37+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791654,
    "title": "B2B SMM-менеджер в 15M (iGaming-медиа)",
