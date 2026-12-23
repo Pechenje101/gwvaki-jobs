@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T16:46:11.687593+00:00",
+ "generated_at": "2026-12-23T16:47:50.872767+00:00",
  "window_days": 7,
- "count": 133,
+ "count": 134,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,32 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791746,
+   "title": "Business Development Manager",
+   "company": "Advertising",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "remote",
+    "BDM",
+    "Sales"
+   ],
+   "description": "Ищем BD Manager с опытом в рекламной вертикали для развития партнёрской сети белых агентств и привлечения новых клиентов.\n\nОсновные задачи:\n- Поиск и привлечение белых рекламных агентств через LinkedIn и другие каналы.\n- Выход на CMO, баинговые команды и руководителей агентств.\n- Проведение переговоров, презентация программы и закрытие сделок.\n- Формирование и ведение клиентской воронки в CRM.\n\nТребования:\n- Опыт в BD/Sales от 1 года в рекламной вертикали.\n- Опыт самостоятельного поиска клиентов и холодного аутрича.\n- Навыки переговоров и закрытия сделок.\n- Опыт работы с CRM.\n\nБудет плюсом: знание Google Ads, MCC, Net-30/Net-60, наличие контактов среди агентств и реселлеров.\n\nУсловия:\nЗП: фиксированный оклад + %.\nПолностью удалённый формат работы.\nПолная занятость, график 5/2.\nВыплаты в USDT.\n\n📩 Для отклика: @c_wyrm",
+   "contact": {
+    "display": "@c_wyrm",
+    "url": "https://t.me/c_wyrm"
+   },
+   "contact_url": "https://t.me/c_wyrm",
+   "post_url": "https://t.me/gwvaki/179",
+   "status": "posted",
+   "posted_at": "2026-12-23T16:47:50+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791751,
    "title": "Head of Growth / Head of Marketing в Crypto Wallet",
