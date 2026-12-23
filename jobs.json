@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T11:29:14.814580+00:00",
+ "generated_at": "2026-12-23T11:29:19.839730+00:00",
  "window_days": 7,
- "count": 132,
+ "count": 133,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,31 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791654,
+   "title": "B2B SMM-менеджер в 15M (iGaming-медиа)",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Lead",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "remote",
+    "igaming"
+   ],
+   "description": "Нужен SMM с фокусом на рост аудитории, вовлеченность и B2B-лиды в LinkedIn, Instagram, Telegram.\n\n➡️От вас: опыт в B2B-SMM / медиа от 2 лет (плюс за iGaming/affiliate), кейсы с цифрами, EN (B2+) + RU.\n\n💼 Условия: Full-time, удаленка, з\\п с привязкой в $, пакет бенефитов.\n\n📲 Как откликнуться:\nПишите в ЛС: @NB_Recruit_AM\nПожалуйста, прикрепляйте CV + 1–2 ссылки на проекты и один результат в цифрах (рост, ER или лиды).",
+   "contact": {
+    "display": "@NB_Recruit_AM",
+    "url": "https://t.me/NB_Recruit_AM"
+   },
+   "contact_url": "https://t.me/NB_Recruit_AM",
+   "post_url": "https://t.me/gwvaki/156",
+   "status": "posted",
+   "posted_at": "2026-12-23T11:29:19+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791653,
    "title": "Мы ищем Middle/Senior Business Development Manager (Asia)",
