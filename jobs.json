@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T15:50:13.483483+00:00",
+ "generated_at": "2026-12-23T15:50:15.635052+00:00",
  "window_days": 7,
- "count": 130,
+ "count": 131,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,31 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791724,
+   "title": "Sales Manager / Senior Sales Manager",
+   "company": "High-Risk PSP",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "remote",
+    "sales"
+   ],
+   "description": "Ищем амбициозных Sales Managers в платёжные сервисы, работающие с High-Risk и iGaming.\n\n🌍 Приоритетные GEO:\n— Африка;\n— LatAm;\n— Турция (TRY);\n— Россия (RUB).\n\nЧто предстоит делать:\n• Самостоятельно привлекать новых iGaming-мерчантов;\n• Продавать платёжные решения и вести переговоры;\n• Сопровождать клиентов от первого контакта до запуска процессинга;\n• Развивать клиентскую базу и увеличивать обороты.\n\nЧто ожидаем от тебя:\n• Опыт работы в Sales / Business Development на стороне High-Risk PSP;\n• Наличие собственной актуальной базы мерчантов по одному или нескольким из указанных GEO;\n• Прямые контакты с небольшими и средними iGaming-мерчантами;\n• Успешные кейсы самостоятельного привлечения и подключения клиентов;\n• Понимание специфики платёжного рынка.\n\nЧто предлагаем:\n💰 Конкурентный фикс + % от продаж;\n💻 Полностью удалённый формат;\n📈 Возможность напрямую влиять на свой доход;\n🤝 Финансовые условия обсуждаются индивидуально.\n\nРассматриваем специалистов уровня Middle и Senior.\n\n📩 Резюме сюда : @hrkatrina29",
+   "contact": {
+    "display": "@hrkatrina29",
+    "url": "https://t.me/hrkatrina29"
+   },
+   "contact_url": "https://t.me/hrkatrina29",
+   "post_url": "https://t.me/gwvaki/174",
+   "status": "posted",
+   "posted_at": "2026-12-23T15:50:15+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791721,
    "title": "Security Engineer",
