@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-23T11:27:16.642282+00:00",
+ "generated_at": "2026-12-23T11:27:28.739822+00:00",
  "window_days": 7,
- "count": 124,
+ "count": 125,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,38 @@
   ]
  },
  "jobs": [
+  {
+   "id": 1660756,
+   "title": "Junior CRM / Retention Manager (iGaming)",
+   "company": "",
+   "salary": "",
+   "work_format": "remote · global",
+   "employment_type": "",
+   "grade": "junior",
+   "location": "",
+   "skills": [
+    "crm",
+    "igaming",
+    "email marketing",
+    "a b testing",
+    "whatsapp",
+    "sms marketing",
+    "lifecycle marketing",
+    "web push",
+    "retention marketing",
+    "gr8 tech"
+   ],
+   "description": "Ищем Junior CRM / Retention Manager | iGaming | LATAM\nМы запускаем и масштабируем iGaming-продукты на рынке Латинской Америки. Уже запустили два продукта и сейчас активно наращиваем трафик и развиваем партнёрскую сеть.\n\nЧем предстоит заниматься:\nУправлять CRM-каналами: email, web push, SMS и WhatsApp.\nРазвивать сегментацию игроков: RFM, по поведению и по ценности игрока.\nРазрабатывать и запускать бонусные и промомеханики: кешбэк, фриспины и другие.\nНастраивать и масштабировать автоматизированные сценарии: онбординг, приветственные цепочки, реактивация, предотвращение оттока и триггерные коммуникации.\nРаботать в связке с командами продукта, аналитики, маркетинга и VIP.\nАнализировать результаты, готовить отчёты, проводить A/B-тесты и оптимизировать воронки.\n\nЧто важно:\nОт 1 года опыта в Retention, CRM или Lifecycle Marketing.\nОпыт в iGaming, Betting или Gambling обязателен.\nОпыт работы с платформой GR8 Tech на последнем месте работы обязателен.\n\n📩 Для отклика отправьте резюме в Telegram-бот …",
+   "contact": {
+    "display": "@RecruitingMT",
+    "url": "https://t.me/RecruitingMT"
+   },
+   "contact_url": "https://t.me/RecruitingMT",
+   "post_url": "https://t.me/gwvaki/148",
+   "status": "posted",
+   "posted_at": "2026-12-23T11:27:28+00:00",
+   "source": "hirify_rest"
+  },
   {
    "id": -799837383741791625,
    "title": "Key Account Manager",
