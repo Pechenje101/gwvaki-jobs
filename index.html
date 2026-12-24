@@ -114,6 +114,55 @@ body{
 .chip.on{background:var(--chip-on); border-color:rgba(124,92,255,.5); color:var(--text)}
 .meta{margin:18px 2px 6px; color:var(--text-3); font-size:13px; text-align:left; min-height:18px}
 
+/* ============ мои уведомления (v1.5): колокольчик в топбаре → экран ===== */
+.topbtn{width:38px; height:38px; border-radius:12px; border:1px solid var(--card-br);
+  background:var(--chip); color:var(--text-2); cursor:pointer; display:grid; place-items:center;
+  font-size:17px; transition:all .2s; position:relative}
+.topbtn:hover{color:var(--text); background:var(--chip-on)}
+.topbtn .dot{position:absolute; top:6px; right:7px; width:7px; height:7px; border-radius:50%;
+  background:#30d5a8; box-shadow:0 0 0 3px rgba(48,213,168,.25); display:none}
+.topbtn.live .dot{display:block}
+.sheet-wrap{position:fixed; inset:0; z-index:60; display:none;
+  background:rgba(8,10,16,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+.sheet-wrap.open{display:flex; align-items:flex-end; justify-content:center}
+.sheet{background:var(--card); border:1px solid var(--card-br); border-radius:22px 22px 0 0;
+  width:100%; max-width:560px; max-height:88vh; overflow-y:auto; padding:22px 20px 26px;
+  animation:sheetup .35s var(--ease-spring) forwards; box-shadow:0 -18px 60px rgba(0,0,0,.35)}
+@keyframes sheetup{from{transform:translateY(40px); opacity:.4} to{transform:none; opacity:1}}
+.sheet h2{margin:0 0 4px; font-size:19px; font-weight:800; letter-spacing:-.02em}
+.sheet .sheet-sub{color:var(--text-2); font-size:13.5px; margin:0 0 16px; line-height:1.45}
+.sheet .close{position:absolute; margin:0; width:34px; height:34px}
+.ncats{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px}
+.ncat{flex:none; border:1px solid var(--card-br); background:var(--chip); color:var(--text-2);
+  border-radius:var(--r-pill); padding:8px 14px; font-size:13.5px; font-weight:600; cursor:pointer;
+  font-family:inherit; transition:all .2s}
+.ncat:hover{color:var(--text)}
+.ncat.on{background:var(--chip-on); border-color:rgba(124,92,255,.5); color:var(--text)}
+.nrow{display:flex; gap:10px; align-items:center; margin:14px 0}
+.nrow label{flex:none; color:var(--text-2); font-size:13.5px; font-weight:600}
+.nrow input[type=text]{flex:1; min-width:0}
+.nswitch{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 14px; border:1px solid var(--card-br); border-radius:14px; background:var(--chip);
+  cursor:pointer; margin:14px 0 4px}
+.nswitch .lbl{color:var(--text-2); font-size:13.5px; font-weight:600}
+.sw{width:42px; height:24px; border-radius:99px; background:rgba(120,130,150,.35);
+  position:relative; transition:background .25s; flex:none}
+.sw::after{content:''; position:absolute; top:3px; left:3px; width:18px; height:18px;
+  border-radius:50%; background:#fff; transition:left .25s}
+.nswitch.on .sw{background:#30d5a8}
+.nswitch.on .sw::after{left:21px}
+.sheet .note{color:var(--text-3); font-size:12.5px; margin:8px 0 0; line-height:1.5}
+.sheet-actions{display:flex; gap:10px; margin-top:18px}
+.btn-main{flex:1; border:0; border-radius:14px; padding:13px 16px; font-size:14.5px; font-weight:700;
+  font-family:inherit; cursor:pointer; color:#fff; background:linear-gradient(135deg,#7c5cff,#30d5a8);
+  transition:filter .2s}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-ghost{flex:none; border:1px solid var(--card-br); border-radius:14px; padding:13px 16px;
+  font-size:14px; font-weight:600; font-family:inherit; cursor:pointer; color:var(--text-2);
+  background:var(--chip)}
+.btn-ghost:hover{color:var(--text); background:var(--chip-on)}
+@media (max-width:640px){.sheet{border-radius:18px 18px 0 0; padding:18px 16px 22px}}
+
 /* ============ лента вакансий ============ */
 .results{display:flex; flex-direction:column; gap:14px; padding-top:6px}
 .job{background:var(--card); border:1px solid var(--card-br); border-radius:var(--r-card);
@@ -246,6 +295,7 @@ footer a:hover{color:var(--text)}
       <b>Gwaki&nbsp;Jobs</b>
       <span class="count" id="brandCount"><b>—</b></span>
     </a>
+    <button class="topbtn" id="notifyBtn" type="button" aria-label="Мои уведомления" title="Мои уведомления">🔔<span class="dot"></span></button>
   </header>
 
   <section class="hero">
@@ -276,6 +326,28 @@ footer a:hover{color:var(--text)}
   </footer>
 </div>
 
+<!-- ============ мои уведомления (v1.5): персональная рассылка по категориям ============ -->
+<div class="sheet-wrap" id="notifyWrap" aria-hidden="true">
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="notifyTitle">
+    <h2 id="notifyTitle">🔕 Мои уведомления</h2>
+    <p class="sheet-sub">Выберите направления — уведомление приходит в этот чат сразу после публикации вакансии в @gwvaki. Ничего не выбрано = все вакансии.</p>
+    <div class="ncats" id="ncats" role="group" aria-label="Категории уведомлений"></div>
+    <div class="nrow">
+      <label for="nkw">Ключевые слова</label>
+      <input type="text" id="nkw" placeholder="senior, remote, крипта…" autocomplete="off">
+    </div>
+    <div class="nswitch" id="nmute" role="button" tabindex="0" aria-pressed="false">
+      <span class="lbl">Тихий режим (без звука)</span>
+      <span class="sw" aria-hidden="true"></span>
+    </div>
+    <p class="note">Слова (если заданы) должны найтись в заголовке вакансии — узкий фильтр поверх категорий. Сохранение пришлёт выбор в чат с ботом.</p>
+    <div class="sheet-actions">
+      <button class="btn-ghost" id="nallBtn" type="button">Все вакансии</button>
+      <button class="btn-main" id="nsaveBtn" type="button">Сохранить</button>
+    </div>
+  </section>
+</div>
+
 <script>
 'use strict';
 /* ============ Gwaki Jobs: витрина публикаций @gwvaki ============
@@ -295,7 +367,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    остаться в памяти на часы). Маркер в подвале снимает гадание: нет
    «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
    который меняет поведение. */
-const APP_VER = '1.4';
+const APP_VER = '1.5';
 $('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
@@ -1059,6 +1131,106 @@ addEventListener('resize', () => {
     if (renderIdx && DATA) renderList();
   }, 250);
 }, {passive: true});
+
+/* ============ мои уведомления (v1.5): экран персональной рассылки ============
+   Колокольчик в топбаре → шит настроек. ВНЕ Telegram (обычный браузер)
+   экран живёт, но «Сохранить» поясняет, что нужна личка бота: sendData
+   существует только в WebApp. Состояние хранится локально (localStorage)
+   до сохранения — открыл, пощёлкал, закрыл — выбор не теряется.
+
+   Контракт с ботом (sendData → web_app_data): {"cats":[...]|[], "kw":"...",
+   "muted":bool}. cats=[] — «все вакансии» (осознанный выбор всего).
+   Вне Telegram localStorage-копия просто напоминает, что было выбрано. */
+const NKEY = 'gwvaki_notify_v1';
+const notifyBtn = $('#notifyBtn'), notifyWrap = $('#notifyWrap');
+const NCATS = CATS.map(([label]) => label);   // полный словарь — подписка, не топ-чипы
+let nSel = new Set(), nMuted = false;
+
+function nState() {
+  return { cats: [...nSel], kw: $('#nkw').value.trim(), muted: nMuted };
+}
+function nApply(st) {
+  nSel = new Set(Array.isArray(st && st.cats) ? st.cats.filter((c) => NCATS.includes(c)) : []);
+  $('#nkw').value = (st && typeof st.kw === 'string') ? st.kw : '';
+  nMuted = !!(st && st.muted);
+  renderNCats();
+}
+function nLoad() {
+  try { nApply(JSON.parse(localStorage.getItem(NKEY) || 'null')); }
+  catch (e) { nApply(null); }
+}
+function nPersist() {
+  try { localStorage.setItem(NKEY, JSON.stringify(nState())); } catch (e) { /* приватный режим */ }
+}
+function renderNCats() {
+  const box = $('#ncats');
+  box.innerHTML = '';
+  for (const label of NCATS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ncat' + (nSel.has(label) ? ' on' : '');
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      if (nSel.has(label)) nSel.delete(label); else nSel.add(label);
+      b.classList.toggle('on', nSel.has(label));
+      haptic('select');
+    });
+    box.appendChild(b);
+  }
+  $('#nmute').classList.toggle('on', nMuted);
+  $('#nmute').setAttribute('aria-pressed', String(nMuted));
+  notifyBtn.classList.toggle('live', nSel.size > 0 || $('#nkw').value.trim() !== '');
+}
+function openNotify() {
+  nLoad();
+  notifyWrap.classList.add('open');
+  notifyWrap.setAttribute('aria-hidden', 'false');
+  haptic('light');
+}
+function closeNotify() {
+  notifyWrap.classList.remove('open');
+  notifyWrap.setAttribute('aria-hidden', 'true');
+}
+notifyBtn.addEventListener('click', openNotify);
+notifyWrap.addEventListener('click', (e) => { if (e.target === notifyWrap) closeNotify(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && notifyWrap.classList.contains('open')) closeNotify();
+});
+$('#nmute').addEventListener('click', () => {
+  nMuted = !nMuted;
+  $('#nmute').classList.toggle('on', nMuted);
+  $('#nmute').setAttribute('aria-pressed', String(nMuted));
+  haptic('select');
+});
+$('#nkw').addEventListener('input', () => { renderNCats(); });
+$('#nallBtn').addEventListener('click', () => {
+  nSel.clear();
+  $('#nkw').value = '';
+  renderNCats();
+  haptic('medium');
+});
+$('#nsaveBtn').addEventListener('click', () => {
+  nPersist();
+  const st = nState();
+  if (!tg || !tg.sendData) {
+    // вне Telegram: сохранить локально и честно сказать, где включить
+    alert('Настройки сохранены в этом браузере. Чтобы уведомления приходили в Telegram, откройте каталог из чата с ботом — кнопка «⚙️ Тонкая настройка» в /start.');
+    return;
+  }
+  try {
+    tg.sendData(JSON.stringify(st));
+    haptic('success');
+    // Telegram закрывает мини-апп после sendData: подтверждение придёт
+    // сообщением в чат (бот отвечает web_app_data)
+    closeNotify();
+  } catch (e) {
+    alert('Не получилось передать настройки боту — попробуйте ещё раз.');
+  }
+});
+
+/* точка входа экрана: рисуем чипы и тащим сохранённый выбор */
+nLoad();
+renderNCats();
 
 /* ---------- измеритель частоты экрана: ?fps=1 ----------
    Плавность на быстрых экранах проверяем вживую: бейдж меряет реальную
