@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-24T12:57:03.926048+00:00",
+ "generated_at": "2026-12-24T12:57:19.882818+00:00",
  "window_days": 7,
- "count": 126,
+ "count": 127,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963580,
+   "title": "CRM MANAGER",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Remote, Full-time | Компенсация по итогам интервью\n\nПродукт: Международная продуктовая iGaming-компания; развитие CRM- и Retention-направления; работа с Customer.io, Email, SMS и In-app коммуникациями.\n\nMust Have:\nот 2 лет опыта работы в CRM / Retention в iGaming;\nопыт сегментации клиентской базы и персонализации коммуникаций;\nпрактический опыт работы с CRM-платформами, желательно Customer.io;\nопыт настройки клиентских фильтров и сегментов в Backend;\nпонимание A/B-тестирования и основных CRM-метрик;\nопыт запуска бонусных механик, турниров, лотерей и промокампаний;\nаналитическое мышление, самостоятельность и внимание к деталям.\nБудет плюсом: опыт работы с VIP-сегментом;\nопыт проведения A/B-тестов и оптимизации CRM-кампаний;\nнавыки работы с Jira и взаимодействия с cross-functional командами.\n\nКонтакты для отклика: @juuls97",
+   "contact": {
+    "display": "@juuls97",
+    "url": "https://t.me/juuls97"
+   },
+   "contact_url": "https://t.me/juuls97",
+   "post_url": "https://t.me/gwvaki/186",
+   "status": "posted",
+   "posted_at": "2026-12-24T12:57:19+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791792,
    "title": "AI-first React / React Native Developer (SDD)",
