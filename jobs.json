@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-24T12:57:19.882818+00:00",
+ "generated_at": "2026-12-24T12:57:29.582209+00:00",
  "window_days": 7,
- "count": 127,
+ "count": 128,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -417104848618521907,
+   "title": "In-App Media Buyer",
+   "company": "Crypto",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Условия:\n🟣 Команда, с которой можно обсуждать идеи и масштабирование\n🟣 Техническая поддержка и автоматизация процессов\n🟣 Пространство для тестов и реализации собственных подходов\n🟣 Сильный BizDev-отдел, который открывает новые возможности и помогает получать лучшие условия\n🟣 Remote\n🟣 Условия предлагаем обсудить лично\n\nТребования:\n🟢 Опыт работы с источником и достижение результатов в In-App vertical (Crypto)\n\nКонтакт для связи: @Irina_HRTL\n\n🙍‍♂️ ProVacancy | Разместить вакансию",
+   "contact": {
+    "display": "@Irina_HRTL",
+    "url": "https://t.me/Irina_HRTL"
+   },
+   "contact_url": "https://t.me/Irina_HRTL",
+   "post_url": "https://t.me/gwvaki/187",
+   "status": "posted",
+   "posted_at": "2026-12-24T12:57:29+00:00",
+   "source": ""
+  },
   {
    "id": -117987524671963580,
    "title": "CRM MANAGER",
