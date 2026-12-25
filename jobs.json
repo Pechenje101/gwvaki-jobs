@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-25T10:56:00.140764+00:00",
+ "generated_at": "2026-12-25T12:08:14.542715+00:00",
  "window_days": 7,
- "count": 128,
+ "count": 126,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,33 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963585,
+   "title": "FINTECH / CRYPTO",
+   "company": "SENIOR ANALYTICS ENGINEER",
+   "salary": "",
+   "work_format": "",
+   "employment_type": "",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "analytics",
+    "bi",
+    "tableau",
+    "postgresql",
+    "python"
+   ],
+   "description": "Переезд в ОАЭ | Компенсация по итогам интервью\n\nПродукт: Fintech / Crypto; финансовая аналитика, SaaS и B2BinPay; BI-инфраструктура на базе Metabase и Tableau; работа с международными бизнес-командами.\n\nMust Have:\nот 4 лет опыта в Analytics Engineering или Data Engineering;\nот 2 лет коммерческого опыта работы с dbt в production;\nопыт работы с инкрементальными моделями, snapshots, seeds, tests и macros;\nсильное знание PostgreSQL;\nопыт использования Python для построения data pipelines;\nзнание размерного моделирования Kimball, Fact / Dimension tables и SCD Type 2;\nопыт работы с данными из нескольких источников и идентификацией клиентов;\nпонимание финансовых данных и бизнес-процессов;\nопыт взаимодействия с Finance, Treasury, Sales и Product-командами;\nанглийский B2+.\n\nКонтакты для отклика: @VolkTat_7941 или t.volkova@getit.agency",
+   "contact": {
+    "display": "@VolkTat_7941",
+    "url": "https://t.me/VolkTat_7941"
+   },
+   "contact_url": "https://t.me/VolkTat_7941",
+   "post_url": "https://t.me/gwvaki/208",
+   "status": "posted",
+   "posted_at": "2026-12-25T12:08:14+00:00",
+   "source": ""
+  },
   {
    "id": -117987524671963584,
    "title": "SALES MANAGER (PAYMENTS / HIGH-RISK)",
@@ -3123,71 +3150,6 @@
    "post_url": "https://t.me/gwvaki/66",
    "status": "posted",
    "posted_at": "2026-12-18T12:34:24+00:00",
-   "source": ""
-  },
-  {
-   "id": -117987524671963556,
-   "title": "IGAMING | B2B SALES / BUSINESS DEVELOPMENT MANAGER",
-   "company": "",
-   "salary": "",
-   "work_format": "Remote",
-   "employment_type": "Full-time",
-   "grade": "",
-   "location": "",
-   "skills": [],
-   "description": "Remote, Full-time | Компенсация по итогам интервью\n\nПродукт: Собственная B2B-платформа Prediction Markets; White Label-решение для онлайн-казино и Forex-брокеров; кастомизация под бренд клиента; интеграция за 1–2 дня. Аналог Polymarket и Kalshi.\n\nMust Have:\nОт 2 лет опыта в B2B Sales / Business Development;\nОпыт работы в iGaming, Gambling, Forex или FinTech;\nНаличие собственной базы контактов среди казино, операторов, Forex-брокеров или B2B-провайдеров будет преимуществом;\nНавыки самостоятельного поиска и привлечения B2B-клиентов;\nОпыт ведения полного цикла продаж и закрытия сделок;\nНавыки проведения презентаций, демонстраций продукта и переговоров;\nАнглийский B2+;\nГотовность к регулярным командировкам по Европе.\n\nКонтакты для отклика: @tetanec1",
-   "contact": {
-    "display": "@tetanec1",
-    "url": "https://t.me/tetanec1"
-   },
-   "contact_url": "https://t.me/tetanec1",
-   "post_url": "https://t.me/gwvaki/65",
-   "status": "posted",
-   "posted_at": "2026-12-18T11:06:37+00:00",
-   "source": ""
-  },
-  {
-   "id": -1127097811070879050,
-   "title": "Senior Lifecycle / CRM Manager",
-   "company": "iGaming",
-   "salary": "",
-   "work_format": "Remote",
-   "employment_type": "",
-   "grade": "Senior",
-   "location": "",
-   "skills": [
-    "sql"
-   ],
-   "description": "О компании\nМеждународная iGaming-компания с собственным онлайн-покерным продуктом, активно развивающая направление Player Engagement.\n\nО роли\nИщем Senior Lifecycle / CRM Manager, который будет отвечать за автоматизацию коммуникаций, вовлечение и удержание игроков.\n\nОсновные задачи:\n\n— Разработка и автоматизация Lifecycle-сценариев: onboarding, activation, retention, reactivation.\n— Сегментация аудитории и настройка триггерных коммуникаций.\n— Развитие CRM-каналов: Telegram, Push, Inbox, SMS, Email.\n— Сопровождение миграции игроков на новую платформу и запуск промокампаний.\n— A/B-тестирование и анализ эффективности CRM-кампаний.\n\nТребования:\n\n— От 3 лет опыта в CRM / Lifecycle / Retention в iGaming.\n— Опыт работы со Smartico, Optimove, Fast Track, Braze или аналогичными платформами.\n— Навыки самостоятельного построения автоматизированных CRM-цепочек.\n— Понимание Retention-метрик и экономики CRM-кампаний.\n— Грамотный письменный русский язык.\n\nБудет плюсом: опыт в онлайн-покере, запуск CRM с нуля, миграция между платформами и знание SQL.\n\nКомпания предлагает:\n\n— Удалённую работу из любой страны, кроме РФ.\n— Возможность работы из офисов в Батуми или Валенсии.\n— Помощь с релокацией в Грузию или Испанию.\n— Индивидуально обсуждаемое вознаграждение.\n— Карьерный рост до CRM Lead.\n\nОткликнуться: https://t.me/Ksju_R",
-   "contact": {
-    "display": "@Ksju_R",
-    "url": "https://t.me/Ksju_R"
-   },
-   "contact_url": "https://t.me/Ksju_R",
-   "post_url": "https://t.me/gwvaki/64",
-   "status": "posted",
-   "posted_at": "2026-12-18T11:06:06+00:00",
-   "source": ""
-  },
-  {
-   "id": -417104848618521903,
-   "title": "Media Buyer",
-   "company": "Gambling",
-   "salary": "от 1 000 $",
-   "work_format": "",
-   "employment_type": "",
-   "grade": "",
-   "location": "",
-   "skills": [],
-   "description": "Обязанности:\n🟠 Анализировать цифры, находить рабочие связки и масштабировать их\n\nУсловия:\n🟣 Ставка: от 1000$ + сетка до 40% от профита\n🟣 Карьерный рост\n🟣 Рабочие бюджеты на тестирование и масштабирование\n🟣 Любое GEO и возможность тестировать новые подходы\n🟣 Технические ресурсы для комфортной работы\n🟣 Быстрый фидбек, адекватный менеджмент и минимум бюрократии\n\nТребования:\n🟢 Опыт работы с Facebook Ads от 1 года\n🟢 От 1 года опыта именно в Gambling (по CPA-модели)\n🟢 Профессионализм, открытость к новым подходам и стремление к результату\n\nКонтакт для связи: @Jul_9956\n\n🙍‍♂️ ProVacancy | Разместить вакансию",
-   "contact": {
-    "display": "@Jul_9956",
-    "url": "https://t.me/Jul_9956"
-   },
-   "contact_url": "https://t.me/Jul_9956",
-   "post_url": "https://t.me/gwvaki/63",
-   "status": "posted",
-   "posted_at": "2026-12-18T11:00:53+00:00",
    "source": ""
   }
  ]
