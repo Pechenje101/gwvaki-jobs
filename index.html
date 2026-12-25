@@ -175,6 +175,21 @@ body.mode-notify .feedonly{display:none}
 /* основная лента чуть отступает от плавающих вкладок, футер — тоже */
 .wrap{padding-bottom:calc(28px + 76px + env(safe-area-inset-bottom))}
 
+/* тост-пилюля (v1.8): подтверждение локального сохранения без alert */
+.ntoast{position:fixed; left:50%; transform:translateX(-50%) translateY(10px);
+  bottom:calc(86px + env(safe-area-inset-bottom)); z-index:70;
+  background:rgba(16,22,34,.92); color:var(--text); border:1px solid var(--card-br);
+  border-radius:var(--r-pill); padding:10px 18px; font-size:13px; font-weight:600;
+  opacity:0; transition:opacity .25s, transform .25s; pointer-events:none;
+  max-width:86vw; text-align:center; backdrop-filter:blur(12px)}
+.ntoast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+/* кнопка-ссылка синхронизации с ботом (v1.8): аккуратнее основной, без градиента */
+.btn-sync{display:block; margin:12px auto 0; border:0; background:transparent;
+  color:var(--text-3); font-size:12.5px; font-weight:600; font-family:inherit;
+  cursor:pointer; padding:6px 10px; text-decoration:underline dotted; text-underline-offset:3px;
+  transition:color .2s}
+.btn-sync:hover{color:var(--text-2)}
+
 /* ============ лента вакансий ============ */
 .results{display:flex; flex-direction:column; gap:14px; padding-top:6px}
 .job{background:var(--card); border:1px solid var(--card-br); border-radius:var(--r-card);
@@ -350,11 +365,12 @@ footer a:hover{color:var(--text)}
     <span class="lbl">Тихий режим (без звука)</span>
     <span class="sw" aria-hidden="true"></span>
   </div>
-  <p class="note">Слова (если заданы) должны найтись в заголовке вакансии — узкий фильтр поверх категорий. Сохранение пришлёт выбор в чат с ботом.</p>
+  <p class="note">Слова (если заданы) должны найтись в заголовке вакансии — узкий фильтр поверх категорий. Выбор сохраняется в этом браузере сразу, черновик не теряется.</p>
   <div class="sheet-actions">
     <button class="btn-ghost" id="nallBtn" type="button">Все вакансии</button>
     <button class="btn-main" id="nsaveBtn" type="button">Сохранить</button>
   </div>
+  <button class="btn-sync" id="nsyncBtn" type="button">Отправить боту в Telegram — применить рассылку</button>
 </section>
 
 <!-- нижняя навигация: Лента / Мои уведомления — в общем стиле приложения -->
@@ -382,7 +398,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    остаться в памяти на часы). Маркер в подвале снимает гадание: нет
    «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
    который меняет поведение. */
-const APP_VER = '1.7';
+const APP_VER = '1.8';
 $('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
@@ -1192,6 +1208,7 @@ function renderNCats() {
       if (nSel.has(label)) nSel.delete(label); else nSel.add(label);
       b.classList.toggle('on', nSel.has(label));
       haptic('select');
+      nAutoPersist();   // v1.8: черновик обновляется сразу, не только по «Сохранить»
     });
     box.appendChild(b);
   }
@@ -1199,55 +1216,127 @@ function renderNCats() {
   $('#nmute').setAttribute('aria-pressed', String(nMuted));
   tabNotify.classList.toggle('live', nSel.size > 0 || $('#nkw').value.trim() !== '');
 }
-function showFeed() {
-  tabFeed.classList.add('on');
-  tabNotify.classList.remove('on');
-  notifyView.classList.remove('active');
-  document.body.classList.remove('mode-notify');
-  if (feedScroll) { scrollTo(0, feedScroll); feedScroll = 0; }   // вернуться, где стоял
+/* ---------- анимация перехода вкладок (v1.8) ----------
+   Красивая смена экранов и на тап, и на свайп: уходящий экран уезжает
+   в сторону ЖЕСТА (свайп влево — лента уезжает влево, как страница
+   книги), входящий приезжает с противоположной. Смещение+fade+лёгкий
+   scale, кривая cubic-bezier(.2,.7,.3,1) ~ 320мс — плавно, но не вяло.
+   Всё через Web Animations API — не классы, кейфреймы чистые. При
+   prefers-reduced-motion анимации выключены (гвард ниже).
+   ВАЖНО: .wrap содержит topbar (sticky) — анимируем только части ленты
+   (hero/meta/results/footer) и notify-view, шапка остаётся на месте,
+   «прилипание» не дёргается. */
+const TAB_MS = 320, TAB_EASE = 'cubic-bezier(.2,.7,.3,1)';
+function tabAnim(el, dir, from, to, done) {
+  if (!el || !el.offsetParent) { if (done) done(); return; }  // скрытое не анимируем
+  el.animate([
+    { transform: `translateX(${from}px)`, opacity: 0 },
+    { transform: `translateX(${to}px)`, opacity: 1 },
+  ], { duration: reduceMotion ? 0 : TAB_MS, easing: TAB_EASE }).finished
+    .catch(() => {}).then(() => { if (done) done(); });
 }
-function showNotify() {
-  feedScroll = window.scrollY;   // запомнить место в ленте до перехода
-  nLoad();                      // свежий localStorage (мог сохраниться в прошлой сессии)
-  tabNotify.classList.add('on');
-  tabFeed.classList.remove('on');
-  notifyView.classList.add('active');
-  document.body.classList.add('mode-notify');
-  scrollTo(0, 0);               // вкладка начинается сверху, не с 30 000px вниз
-  haptic('light');
+function switchTab(toNotify, dir) {   // dir: -1 влево (жест/клик «вперёд»), +1 вправо
+  const parts = [...document.querySelectorAll('.hero, #meta, #results, .wrap footer')];
+  if (toNotify) {
+    // показать вкладку, спрятать ленту (классы меняются сразу — «мгновенный»
+    // кадр скрыт анимацией: лента уезжает, вкладка въезжает уже сверху)
+    notifyView.classList.add('active');
+    document.body.classList.add('mode-notify');
+    feedScroll = window.scrollY;
+    nLoad();
+    scrollTo(0, 0);
+    tabAnim(notifyView, dir, dir * -60, 0);
+    for (const p of parts) tabAnim(p, dir, 0, dir * 60);
+    tabNotify.classList.add('on'); tabFeed.classList.remove('on');
+    haptic('light');
+  } else {
+    notifyView.classList.remove('active');
+    document.body.classList.remove('mode-notify');
+    for (const p of parts) tabAnim(p, dir, dir * -60, 0);
+    tabAnim(notifyView, dir, 0, dir * 60);
+    if (feedScroll) { scrollTo(0, feedScroll); feedScroll = 0; }  // вернуть, где стоял
+    tabFeed.classList.add('on'); tabNotify.classList.remove('on');
+    haptic('light');
+  }
 }
+function showFeed() { switchTab(false, 1); }
+function showNotify() { switchTab(true, -1); }
 let feedScroll = 0;
 tabFeed.addEventListener('click', showFeed);
 tabNotify.addEventListener('click', showNotify);
+
+/* ---------- тост + автосохранение (v1.8) ----------
+   Заявка владельца 25.12: «Сохранить» ВЫБРАСЫВАЛ из мини-аппа. Причина —
+   контракт Telegram: sendData всегда закрывает приложение (так в SDK
+   web_app_data_send сделан на стороне клиента, параметров «остаться» нет;
+   бот при этом на Actions без публичного адреса — прямого HTTP-канала к
+   нему из страницы нет). Решение — честный UX:
+   · «Сохранить» = зафиксировать выбор ЗДЕСЬ (localStorage, черновик
+     автосохраняется и при каждом изменении чипа/слова/тумблера) —
+     мини-апп НЕ закрывается, тост подтверждает;
+   · «Отправить боту в Telegram» = осознанная синхронизация: нативный
+     showConfirm честно предупреждает, что Telegram закроет приложение
+     (это НЕ наш баг, это платформа), sendData уходит ДО закрытия. */
+let toastTimer = 0;
+function nToast(msg) {
+  let el = document.querySelector('.ntoast');
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'ntoast';
+    el.setAttribute('role', 'status');
+    el.setAttribute('aria-live', 'polite');
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function nAutoPersist() {          // черновик: каждый чип/слово/тумблер сразу в localStorage
+  nPersist();
+  renderNCats();
+}
 $('#nmute').addEventListener('click', () => {
   nMuted = !nMuted;
   $('#nmute').classList.toggle('on', nMuted);
   $('#nmute').setAttribute('aria-pressed', String(nMuted));
   haptic('select');
+  nAutoPersist();
 });
-$('#nkw').addEventListener('input', () => { renderNCats(); });
+$('#nkw').addEventListener('input', nAutoPersist);
 $('#nallBtn').addEventListener('click', () => {
   nSel.clear();
   $('#nkw').value = '';
-  renderNCats();
+  nAutoPersist();
   haptic('medium');
+  nToast('Подписка на все вакансии');
 });
 $('#nsaveBtn').addEventListener('click', () => {
   nPersist();
+  haptic('success');
+  nToast('Сохранено — выбор живёт в этом браузере');
+});
+$('#nsyncBtn').addEventListener('click', () => {
+  nPersist();
   const st = nState();
   if (!tg || !tg.sendData) {
-    // вне Telegram: сохранить локально и честно сказать, где включить
-    alert('Настройки сохранены в этом браузере. Чтобы уведомления приходили в Telegram, откройте каталог из чата с ботом — кнопка «⚙️ Тонкая настройка» в /start.');
+    alert('Уведомления может включить только Telegram: откройте каталог из чата с ботом — кнопка «⚙️ Тонкая настройка» в /start.');
     return;
   }
-  try {
-    tg.sendData(JSON.stringify(st));
-    haptic('success');
-    // Telegram закрывает мини-апп после sendData: подтверждение придёт
-    // сообщением в чат (бот отвечает web_app_data)
-  } catch (e) {
-    alert('Не получилось передать настройки боту — попробуйте ещё раз.');
-  }
+  const go = () => {
+    try {
+      tg.sendData(JSON.stringify(st));
+      haptic('success');
+      // Telegram закроет мини-апп (контракт web_app_data_send):
+      // подтверждение придёт сообщением в чат от бота
+    } catch (e) {
+      alert('Не получилось передать настройки боту — попробуйте ещё раз.');
+    }
+  };
+  // честный confirm вместо мгновенного вылета
+  if (tg.showConfirm) {
+    tg.showConfirm('Настройки уйдут боту, Telegram закроет приложение. Продолжить?', (ok) => { if (ok) go(); });
+  } else { go(); }
 });
 
 /* точка входа вкладки: рисуем чипы и тащим сохранённый выбор */
@@ -1278,8 +1367,8 @@ document.addEventListener('touchend', (e) => {
   const dx = t.clientX - tX, dy = t.clientY - tY;
   if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
   const notifyOn = notifyView.classList.contains('active');
-  if (dx < 0 && !notifyOn) showNotify();   // влево: Лента → Уведомления
-  if (dx > 0 && notifyOn) showFeed();      // вправо: Уведомления → Лента
+  if (dx < 0 && !notifyOn) switchTab(true, -1);   // влево: Лента → Уведомления
+  if (dx > 0 && notifyOn) switchTab(false, 1);    // вправо: Уведомления → Лента
 }, { passive: true });
 
 /* ---------- измеритель частоты экрана: ?fps=1 ----------
