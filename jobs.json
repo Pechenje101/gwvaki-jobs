@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-25T10:55:45.434240+00:00",
+ "generated_at": "2026-12-25T10:55:54.208841+00:00",
  "window_days": 7,
- "count": 126,
+ "count": 127,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,40 @@
   ]
  },
  "jobs": [
+  {
+   "id": 1673812,
+   "title": "Product Manager (iGaming)",
+   "company": "",
+   "salary": "",
+   "work_format": "remote · global",
+   "employment_type": "",
+   "grade": "middle",
+   "location": "",
+   "skills": [
+    "crm",
+    "igaming",
+    "product management",
+    "kyc",
+    "segmentation",
+    "retention",
+    "a b testing",
+    "cdp",
+    "product analytics",
+    "gamification",
+    "personalization",
+    "cross functional team management"
+   ],
+   "description": "🔥 Product Manager в iGaming | 4 направления\n\nИщем опытных Product Manager в iGaming\n\n📍 Формат: Remote / Relocation\n\nКого ищем:\n\n🎰 White Label / Tier-1\nОпыт работы с регулируемыми рынками, KYC, A/B-тестированием, ростом депозитов и LTV.\n\n📊 CRM / CDP\nСегментация, персонализация и развитие CRM-продуктов. Опыт работы с Optimove, Braze, Smartico или аналогичными платформами.\n\n₿ Crypto iGaming\nПонимание криптоплатежей, VIP-сегмента, retention и особенностей работы с криптоаудиторией.\n\n🎯 Gamification\nРазработка игровых механик, бонусных моделей и управление экономикой продукта с фокусом на ROI.\n\nОсновные требования:\n\n✔️ От 3 лет опыта в Product Management в iGaming.\n✔️ Умение работать с продуктовыми метриками и принимать решения на основе данных.\n✔️ Опыт самостоятельного управления roadmap и кросс-функциональными командами.\n✔️ Английский язык — желательно Advanced.\n\n💌 Если узнал себя или вспомнил кого-то из своего окружения — пиши мне в Telegram ….\nБуду рада пообщаться❤️\n\n#Hiring #ProductManager #iGaming #RemoteJobs #OpenVacancies",
+   "contact": {
+    "display": "@darriia_p",
+    "url": "https://t.me/darriia_p"
+   },
+   "contact_url": "https://t.me/darriia_p",
+   "post_url": "https://t.me/gwvaki/206",
+   "status": "posted",
+   "posted_at": "2026-12-25T10:55:54+00:00",
+   "source": "hirify_rest"
+  },
   {
    "id": -799837383741791865,
    "title": "Customer Support Agent (Korean Speaking)",
