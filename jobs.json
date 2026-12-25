@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-25T10:55:54.208841+00:00",
+ "generated_at": "2026-12-25T10:56:00.140764+00:00",
  "window_days": 7,
- "count": 127,
+ "count": 128,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963584,
+   "title": "SALES MANAGER (PAYMENTS / HIGH-RISK)",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Remote, Full-time | Компенсация по итогам интервью\n\nПродукт: Международная платёжная система; 3 года на рынке; 100+ сотрудников; собственная платёжная инфраструктура; основные GEO - RU, СНГ, LATAM и Африка.\n\nMust Have:\nопыт B2B-продаж в платёжной индустрии (PSP, эквайринг, работа с мерчантами);\nпонимание специфики High-Risk / iGaming-платежей;\nзнание платёжных потоков, approval rate, локальных методов оплаты, роутинга и стабильности платежей;\nопыт холодных B2B-продаж и самостоятельной лидогенерации (LinkedIn, Telegram и др.);\nподтверждённые результаты в привлечении новых клиентов;\nнавыки ведения переговоров с ЛПР и сопровождения сделок полного цикла;\nумение самостоятельно вести воронку продаж в CRM;\nанглийский язык - свободный разговорный будет преимуществом.\n\nКонтакты для отклика: @sophie_recruitment",
+   "contact": {
+    "display": "@sophie_recruitment",
+    "url": "https://t.me/sophie_recruitment"
+   },
+   "contact_url": "https://t.me/sophie_recruitment",
+   "post_url": "https://t.me/gwvaki/207",
+   "status": "posted",
+   "posted_at": "2026-12-25T10:56:00+00:00",
+   "source": ""
+  },
   {
    "id": 1673812,
    "title": "Product Manager (iGaming)",
