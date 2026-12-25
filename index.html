@@ -114,82 +114,6 @@ body{
 .chip.on{background:var(--chip-on); border-color:rgba(124,92,255,.5); color:var(--text)}
 .meta{margin:18px 2px 6px; color:var(--text-3); font-size:13px; text-align:left; min-height:18px}
 
-/* ============ мои уведомления (v1.6): вкладка внизу, не колокольчик в шапке ===== */
-/* плавающая навигация внизу — тот же стиль, что у поисковой строки/чипов:
-   карточка с blur-фоном, активная кнопка подсвечена чипом-акцентом */
-.tabbar{position:fixed; left:50%; transform:translateX(-50%);
-  bottom:calc(14px + env(safe-area-inset-bottom)); z-index:50;
-  display:flex; gap:6px; padding:6px; border-radius:var(--r-pill);
-  background:var(--topbar); border:1px solid var(--card-br);
-  box-shadow:0 10px 34px rgba(0,0,0,.35);
-  backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4)}
-.tab{display:flex; align-items:center; gap:8px; border:0; border-radius:var(--r-pill);
-  padding:10px 18px; font-size:13.5px; font-weight:600; color:var(--text-2); cursor:pointer;
-  font-family:inherit; background:transparent; transition:all .2s; position:relative; white-space:nowrap}
-.tab:hover{color:var(--text)}
-.tab.on{background:var(--chip-on); border:1px solid rgba(124,92,255,.5); color:var(--text)}
-.tab .dot{position:absolute; top:7px; right:11px; width:6px; height:6px; border-radius:50%;
-  background:#30d5a8; box-shadow:0 0 0 3px rgba(48,213,168,.25); display:none}
-.tab.live .dot{display:block}
-@media (max-width:640px){.tab{padding:10px 14px; font-size:13px}}
-
-/* экран уведомлений — обычная секция страницы (вкладка), скрытая по умолчанию */
-.notify-view{display:none; max-width:560px; margin:26px auto 0; padding-bottom:96px}
-.notify-view.active{display:block}
-/* режим вкладок (v1.7): на «Уведомлениях» лента (hero/мета/результаты/футер)
-   уходит из лэйаута — иначе секция стоит после 127 карточек и «ничего не
-   происходит». body-класс несёт режим, .feedonly — все части ленты. */
-body.mode-notify .feedonly{display:none}
-.notify-view h2{margin:0 0 4px; font-size:clamp(22px,6vw,26px); font-weight:800; letter-spacing:-.03em}
-.notify-view .sheet-sub{color:var(--text-2); font-size:13.5px; margin:0 0 16px; line-height:1.45}
-.ncats{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px}
-.ncat{flex:none; border:1px solid var(--card-br); background:var(--chip); color:var(--text-2);
-  border-radius:var(--r-pill); padding:8px 14px; font-size:13.5px; font-weight:600; cursor:pointer;
-  font-family:inherit; transition:all .2s}
-.ncat:hover{color:var(--text)}
-.ncat.on{background:var(--chip-on); border-color:rgba(124,92,255,.5); color:var(--text)}
-.nrow{display:flex; gap:10px; align-items:center; margin:14px 0}
-.nrow label{flex:none; color:var(--text-2); font-size:13.5px; font-weight:600}
-.nrow input[type=text]{flex:1; min-width:0}
-.nswitch{display:flex; align-items:center; justify-content:space-between; gap:10px;
-  padding:12px 14px; border:1px solid var(--card-br); border-radius:14px; background:var(--chip);
-  cursor:pointer; margin:14px 0 4px}
-.nswitch .lbl{color:var(--text-2); font-size:13.5px; font-weight:600}
-.sw{width:42px; height:24px; border-radius:99px; background:rgba(120,130,150,.35);
-  position:relative; transition:background .25s; flex:none}
-.sw::after{content:''; position:absolute; top:3px; left:3px; width:18px; height:18px;
-  border-radius:50%; background:#fff; transition:left .25s}
-.nswitch.on .sw{background:#30d5a8}
-.nswitch.on .sw::after{left:21px}
-.notify-view .note{color:var(--text-3); font-size:12.5px; margin:8px 0 0; line-height:1.5}
-.sheet-actions{display:flex; gap:10px; margin-top:18px}
-.btn-main{flex:1; border:0; border-radius:14px; padding:13px 16px; font-size:14.5px; font-weight:700;
-  font-family:inherit; cursor:pointer; color:#fff; background:linear-gradient(135deg,#7c5cff,#30d5a8);
-  transition:filter .2s}
-.btn-main:hover{filter:brightness(1.08)}
-.btn-ghost{flex:none; border:1px solid var(--card-br); border-radius:14px; padding:13px 16px;
-  font-size:14px; font-weight:600; font-family:inherit; cursor:pointer; color:var(--text-2);
-  background:var(--chip)}
-.btn-ghost:hover{color:var(--text); background:var(--chip-on)}
-
-/* основная лента чуть отступает от плавающих вкладок, футер — тоже */
-.wrap{padding-bottom:calc(28px + 76px + env(safe-area-inset-bottom))}
-
-/* тост-пилюля (v1.8): подтверждение локального сохранения без alert */
-.ntoast{position:fixed; left:50%; transform:translateX(-50%) translateY(10px);
-  bottom:calc(86px + env(safe-area-inset-bottom)); z-index:70;
-  background:rgba(16,22,34,.92); color:var(--text); border:1px solid var(--card-br);
-  border-radius:var(--r-pill); padding:10px 18px; font-size:13px; font-weight:600;
-  opacity:0; transition:opacity .25s, transform .25s; pointer-events:none;
-  max-width:86vw; text-align:center; backdrop-filter:blur(12px)}
-.ntoast.show{opacity:1; transform:translateX(-50%) translateY(0)}
-/* кнопка-ссылка синхронизации с ботом (v1.8): аккуратнее основной, без градиента */
-.btn-sync{display:block; margin:12px auto 0; border:0; background:transparent;
-  color:var(--text-3); font-size:12.5px; font-weight:600; font-family:inherit;
-  cursor:pointer; padding:6px 10px; text-decoration:underline dotted; text-underline-offset:3px;
-  transition:color .2s}
-.btn-sync:hover{color:var(--text-2)}
-
 /* ============ лента вакансий ============ */
 .results{display:flex; flex-direction:column; gap:14px; padding-top:6px}
 .job{background:var(--card); border:1px solid var(--card-br); border-radius:var(--r-card);
@@ -324,7 +248,7 @@ footer a:hover{color:var(--text)}
     </a>
   </header>
 
-  <section class="hero feedonly">
+  <section class="hero">
     <h1>Вакансии <span class="hl">iGaming</span><br>и беттинга</h1>
     <p class="sub">Свежие вакансии за 7 дней из канала <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a> — казино, беттинг, крипта, аффилейт. Отклик рекрутеру в один тап.</p>
     <div class="search" id="searchBox">
@@ -339,10 +263,10 @@ footer a:hover{color:var(--text)}
     <div class="chips" id="chips" role="group" aria-label="Быстрые фильтры"></div>
   </section>
 
-  <div class="meta feedonly" id="meta" aria-live="polite"></div>
-  <section class="results feedonly" id="results" aria-label="Список вакансий"></section>
+  <div class="meta" id="meta" aria-live="polite"></div>
+  <section class="results" id="results" aria-label="Список вакансий"></section>
 
-  <footer class="feedonly">
+  <footer>
     <details class="src" id="srcBox">
       <summary><span class="src-ico" aria-hidden="true">📡</span><span id="srcSummary">Откуда вакансии…</span><span class="src-arrow" aria-hidden="true">▾</span></summary>
       <div class="src-note">Парсим анонимно и дедуп между источниками; публикуем в <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a> после модерации владельца.</div>
@@ -351,33 +275,6 @@ footer a:hover{color:var(--text)}
     Каталог обновляется автоматически после каждой публикации · окно 7 дней.<span id="ver"></span>
   </footer>
 </div>
-
-<!-- ============ мои уведомления (v1.6): вкладка внизу, персональная рассылка ============ -->
-<section class="notify-view" id="notifyView" aria-labelledby="notifyTitle">
-  <h2 id="notifyTitle">Мои уведомления</h2>
-  <p class="sheet-sub">Выберите направления — уведомление приходит в этот чат сразу после публикации вакансии в @gwvaki. Ничего не выбрано = все вакансии.</p>
-  <div class="ncats" id="ncats" role="group" aria-label="Категории уведомлений"></div>
-  <div class="nrow">
-    <label for="nkw">Ключевые слова</label>
-    <input type="text" id="nkw" placeholder="senior, remote, крипта…" autocomplete="off">
-  </div>
-  <div class="nswitch" id="nmute" role="button" tabindex="0" aria-pressed="false">
-    <span class="lbl">Тихий режим (без звука)</span>
-    <span class="sw" aria-hidden="true"></span>
-  </div>
-  <p class="note">Слова (если заданы) должны найтись в заголовке вакансии — узкий фильтр поверх категорий. Выбор сохраняется в этом браузере сразу, черновик не теряется.</p>
-  <div class="sheet-actions">
-    <button class="btn-ghost" id="nallBtn" type="button">Все вакансии</button>
-    <button class="btn-main" id="nsaveBtn" type="button">Сохранить</button>
-  </div>
-  <button class="btn-sync" id="nsyncBtn" type="button">Отправить боту в Telegram — применить рассылку</button>
-</section>
-
-<!-- нижняя навигация: Лента / Мои уведомления — в общем стиле приложения -->
-<nav class="tabbar" aria-label="Разделы">
-  <button class="tab on" id="tabFeed" type="button">🧭 Лента</button>
-  <button class="tab live" id="tabNotify" type="button" aria-controls="notifyView">🔔 Уведомления</button>
-</nav>
 
 <script>
 'use strict';
@@ -398,7 +295,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    остаться в памяти на часы). Маркер в подвале снимает гадание: нет
    «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
    который меняет поведение. */
-const APP_VER = '1.8';
+const APP_VER = '1.9';
 $('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
@@ -1162,214 +1059,6 @@ addEventListener('resize', () => {
     if (renderIdx && DATA) renderList();
   }, 250);
 }, {passive: true});
-
-/* ============ мои уведомления (v1.6): вкладка внизу ============
-   Кнопка-колокольчик в топбаре (v1.5) висела почти на логотипе — жалоба
-   владельца 25.12. Теперь внизу плавающая навигация «Лента / Уведомления»
-   в общем стиле (карточка с blur, активная — чип-акцент), уведомления —
-   полноценная вкладка страницы, не модалка.
-
-   ВНЕ Telegram (обычный браузер) вкладка живёт, но «Сохранить» поясняет,
-   что нужна личка бота: sendData существует только в WebApp. Состояние
-   хранится локально (localStorage) до сохранения.
-
-   Контракт с ботом (sendData → web_app_data): {"cats":[...]|[], "kw":"...",
-   "muted":bool}. cats=[] — «все вакансии» (осознанный выбор всего). */
-const NKEY = 'gwvaki_notify_v1';
-const tabFeed = $('#tabFeed'), tabNotify = $('#tabNotify'), notifyView = $('#notifyView');
-const NCATS = CATS.map(([label]) => label);   // полный словарь — подписка, не топ-чипы
-let nSel = new Set(), nMuted = false;
-
-function nState() {
-  return { cats: [...nSel], kw: $('#nkw').value.trim(), muted: nMuted };
-}
-function nApply(st) {
-  nSel = new Set(Array.isArray(st && st.cats) ? st.cats.filter((c) => NCATS.includes(c)) : []);
-  $('#nkw').value = (st && typeof st.kw === 'string') ? st.kw : '';
-  nMuted = !!(st && st.muted);
-  renderNCats();
-}
-function nLoad() {
-  try { nApply(JSON.parse(localStorage.getItem(NKEY) || 'null')); }
-  catch (e) { nApply(null); }
-}
-function nPersist() {
-  try { localStorage.setItem(NKEY, JSON.stringify(nState())); } catch (e) { /* приватный режим */ }
-}
-function renderNCats() {
-  const box = $('#ncats');
-  box.innerHTML = '';
-  for (const label of NCATS) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'ncat' + (nSel.has(label) ? ' on' : '');
-    b.textContent = label;
-    b.addEventListener('click', () => {
-      if (nSel.has(label)) nSel.delete(label); else nSel.add(label);
-      b.classList.toggle('on', nSel.has(label));
-      haptic('select');
-      nAutoPersist();   // v1.8: черновик обновляется сразу, не только по «Сохранить»
-    });
-    box.appendChild(b);
-  }
-  $('#nmute').classList.toggle('on', nMuted);
-  $('#nmute').setAttribute('aria-pressed', String(nMuted));
-  tabNotify.classList.toggle('live', nSel.size > 0 || $('#nkw').value.trim() !== '');
-}
-/* ---------- анимация перехода вкладок (v1.8) ----------
-   Красивая смена экранов и на тап, и на свайп: уходящий экран уезжает
-   в сторону ЖЕСТА (свайп влево — лента уезжает влево, как страница
-   книги), входящий приезжает с противоположной. Смещение+fade+лёгкий
-   scale, кривая cubic-bezier(.2,.7,.3,1) ~ 320мс — плавно, но не вяло.
-   Всё через Web Animations API — не классы, кейфреймы чистые. При
-   prefers-reduced-motion анимации выключены (гвард ниже).
-   ВАЖНО: .wrap содержит topbar (sticky) — анимируем только части ленты
-   (hero/meta/results/footer) и notify-view, шапка остаётся на месте,
-   «прилипание» не дёргается. */
-const TAB_MS = 320, TAB_EASE = 'cubic-bezier(.2,.7,.3,1)';
-function tabAnim(el, dir, from, to, done) {
-  if (!el || !el.offsetParent) { if (done) done(); return; }  // скрытое не анимируем
-  el.animate([
-    { transform: `translateX(${from}px)`, opacity: 0 },
-    { transform: `translateX(${to}px)`, opacity: 1 },
-  ], { duration: reduceMotion ? 0 : TAB_MS, easing: TAB_EASE }).finished
-    .catch(() => {}).then(() => { if (done) done(); });
-}
-function switchTab(toNotify, dir) {   // dir: -1 влево (жест/клик «вперёд»), +1 вправо
-  const parts = [...document.querySelectorAll('.hero, #meta, #results, .wrap footer')];
-  if (toNotify) {
-    // показать вкладку, спрятать ленту (классы меняются сразу — «мгновенный»
-    // кадр скрыт анимацией: лента уезжает, вкладка въезжает уже сверху)
-    notifyView.classList.add('active');
-    document.body.classList.add('mode-notify');
-    feedScroll = window.scrollY;
-    nLoad();
-    scrollTo(0, 0);
-    tabAnim(notifyView, dir, dir * -60, 0);
-    for (const p of parts) tabAnim(p, dir, 0, dir * 60);
-    tabNotify.classList.add('on'); tabFeed.classList.remove('on');
-    haptic('light');
-  } else {
-    notifyView.classList.remove('active');
-    document.body.classList.remove('mode-notify');
-    for (const p of parts) tabAnim(p, dir, dir * -60, 0);
-    tabAnim(notifyView, dir, 0, dir * 60);
-    if (feedScroll) { scrollTo(0, feedScroll); feedScroll = 0; }  // вернуть, где стоял
-    tabFeed.classList.add('on'); tabNotify.classList.remove('on');
-    haptic('light');
-  }
-}
-function showFeed() { switchTab(false, 1); }
-function showNotify() { switchTab(true, -1); }
-let feedScroll = 0;
-tabFeed.addEventListener('click', showFeed);
-tabNotify.addEventListener('click', showNotify);
-
-/* ---------- тост + автосохранение (v1.8) ----------
-   Заявка владельца 25.12: «Сохранить» ВЫБРАСЫВАЛ из мини-аппа. Причина —
-   контракт Telegram: sendData всегда закрывает приложение (так в SDK
-   web_app_data_send сделан на стороне клиента, параметров «остаться» нет;
-   бот при этом на Actions без публичного адреса — прямого HTTP-канала к
-   нему из страницы нет). Решение — честный UX:
-   · «Сохранить» = зафиксировать выбор ЗДЕСЬ (localStorage, черновик
-     автосохраняется и при каждом изменении чипа/слова/тумблера) —
-     мини-апп НЕ закрывается, тост подтверждает;
-   · «Отправить боту в Telegram» = осознанная синхронизация: нативный
-     showConfirm честно предупреждает, что Telegram закроет приложение
-     (это НЕ наш баг, это платформа), sendData уходит ДО закрытия. */
-let toastTimer = 0;
-function nToast(msg) {
-  let el = document.querySelector('.ntoast');
-  if (!el) {
-    el = document.createElement('div');
-    el.className = 'ntoast';
-    el.setAttribute('role', 'status');
-    el.setAttribute('aria-live', 'polite');
-    document.body.appendChild(el);
-  }
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-}
-function nAutoPersist() {          // черновик: каждый чип/слово/тумблер сразу в localStorage
-  nPersist();
-  renderNCats();
-}
-$('#nmute').addEventListener('click', () => {
-  nMuted = !nMuted;
-  $('#nmute').classList.toggle('on', nMuted);
-  $('#nmute').setAttribute('aria-pressed', String(nMuted));
-  haptic('select');
-  nAutoPersist();
-});
-$('#nkw').addEventListener('input', nAutoPersist);
-$('#nallBtn').addEventListener('click', () => {
-  nSel.clear();
-  $('#nkw').value = '';
-  nAutoPersist();
-  haptic('medium');
-  nToast('Подписка на все вакансии');
-});
-$('#nsaveBtn').addEventListener('click', () => {
-  nPersist();
-  haptic('success');
-  nToast('Сохранено — выбор живёт в этом браузере');
-});
-$('#nsyncBtn').addEventListener('click', () => {
-  nPersist();
-  const st = nState();
-  if (!tg || !tg.sendData) {
-    alert('Уведомления может включить только Telegram: откройте каталог из чата с ботом — кнопка «⚙️ Тонкая настройка» в /start.');
-    return;
-  }
-  const go = () => {
-    try {
-      tg.sendData(JSON.stringify(st));
-      haptic('success');
-      // Telegram закроет мини-апп (контракт web_app_data_send):
-      // подтверждение придёт сообщением в чат от бота
-    } catch (e) {
-      alert('Не получилось передать настройки боту — попробуйте ещё раз.');
-    }
-  };
-  // честный confirm вместо мгновенного вылета
-  if (tg.showConfirm) {
-    tg.showConfirm('Настройки уйдут боту, Telegram закроет приложение. Продолжить?', (ok) => { if (ok) go(); });
-  } else { go(); }
-});
-
-/* точка входа вкладки: рисуем чипы и тащим сохранённый выбор */
-nLoad();
-renderNCats();
-
-/* ---------- свайп между вкладками (v1.7) ----------
-   Заявка владельца 25.12: переключать «Лента ⇄ Уведомления» свайпом на
-   сенсорных экранах. Свайп засчитываем только если:
-   - палец ушёл В ГОРИЗОНТАЛИ сильнее, чем в вертикали (иначе это скролл),
-   - горизонтальное смещение ≥ 48px,
-   - жест не начался внутри горизонтально скроллящихся чипов/каталога
-     (там свайп скроллит сами чипы — конфликт недопустим) и не на
-     контролах вкладки.
-   Направление как в нативных приложениях: свайп влево = следующая
-   вкладка (Лента → Уведомления), вправо = предыдущая (Уведомления → Лента). */
-const SWIPE_MIN = 48;
-let tX = 0, tY = 0, tOK = false;
-document.addEventListener('touchstart', (e) => {
-  const t = e.changedTouches[0];
-  tX = t.clientX; tY = t.clientY;
-  // e.target бывает сам document (у него нет closest) — гвардим
-  tOK = !e.target.closest || !e.target.closest('.chips, .src-body, .tabbar, .nrow, .ncats');
-}, { passive: true });
-document.addEventListener('touchend', (e) => {
-  if (!tOK) return;
-  const t = e.changedTouches[0];
-  const dx = t.clientX - tX, dy = t.clientY - tY;
-  if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
-  const notifyOn = notifyView.classList.contains('active');
-  if (dx < 0 && !notifyOn) switchTab(true, -1);   // влево: Лента → Уведомления
-  if (dx > 0 && notifyOn) switchTab(false, 1);    // вправо: Уведомления → Лента
-}, { passive: true });
 
 /* ---------- измеритель частоты экрана: ?fps=1 ----------
    Плавность на быстрых экранах проверяем вживую: бейдж меряет реальную
