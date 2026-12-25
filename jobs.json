@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-25T01:47:45.072724+00:00",
+ "generated_at": "2026-12-25T01:49:43.157353+00:00",
  "window_days": 7,
- "count": 128,
+ "count": 127,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,36 +37,6 @@
   ]
  },
  "jobs": [
-  {
-   "id": 1672473,
-   "title": "Media Buyer (Telegram Ads, Gambling)",
-   "company": "",
-   "salary": "",
-   "work_format": "remote · global",
-   "employment_type": "",
-   "grade": "middle",
-   "location": "",
-   "skills": [
-    "performance marketing",
-    "media buying",
-    "a b testing",
-    "digital advertising",
-    "telegram ads",
-    "campaign management",
-    "roi analysis",
-    "audience analysis"
-   ],
-   "description": "#vacancy\n\nMedia Buyer (Telegram Ads) | Gambling\n\nГео: LATAM (10+ GEO в работе)\n\nФормат: Remote\n\n🧩 Что нужно делать:\n\n— Запускать и масштабировать рекламные кампании в Telegram Ads.\n\n— Подбирать, анализировать и тестировать каналы/аудитории для закупки.\n\n— Работать с готовыми воронками (ТГ-каналы/боты) и тестировать собственные связки и креативы.\n\n— Анализировать показатели CPM, CPC, CPA, цену подписчика, конверсию в FD, ROI и другие метрики.\n\n— Вести ежедневную отчётность.\n\n✍️ Что предлагаем:\n\n— Готовая инфраструктура: кабинеты Telegram Ads, пополнение/платёжки, трекеры, своя обработка и продакшн.\n\n— Безлимитные рекламные бюджеты.\n\n— Готовые связки и прогретые воронки для залива.\n\n— Все расходы на инфраструктуру покрывает команда.\n\n🤝 Условия:\n\n— Удалённая работа.\n\n— Гибкий график (GMT+3).",
-   "contact": {
-    "display": "@RozarioRecrut",
-    "url": "https://t.me/RozarioRecrut"
-   },
-   "contact_url": "https://t.me/RozarioRecrut",
-   "post_url": "https://t.me/gwvaki/199",
-   "status": "posted",
-   "posted_at": "2026-12-25T01:47:45+00:00",
-   "source": "hirify_rest"
-  },
   {
    "id": 1671749,
    "title": "Traffic Manager / Media Buyer (iGaming)",
