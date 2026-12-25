@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-25T06:28:00.443893+00:00",
+ "generated_at": "2026-12-25T06:40:06.396451+00:00",
  "window_days": 7,
- "count": 127,
+ "count": 128,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,31 @@
   ]
  },
  "jobs": [
+  {
+   "id": -936699517200237870,
+   "title": "CRM / Retention Manager",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "crm",
+    "iGaming"
+   ],
+   "description": "Вертикаль: iGaming\nФормат: Удаленка\n\nЗадачи:\n• Разработка и реализация CRM-стратегии для рынков Бразилии и Аргентины.\n• Построение и оптимизация retention-механик для пользователей, привлечённых из холодного Facebook-трафика.\n• Сегментация пользовательской базы и персонализация коммуникаций.\n\nТребования:\n• Опыт работы на позиции CRM / Retention Manager.\n• Практический опыт работы с Латинской Америкой.\n• Опыт работы с холодным трафиком из Facebook Ads.\n• Опыт работы с одной из CRM-платформ: Extendy или Phoenix365.\n\nМы предлагаем:\n• Возможность влиять на CRM-стратегию и ключевые бизнес-показатели.\n• Конкурентную заработную плату.\n• Удалённый формат работы и гибкость в организации рабочего процесса.\n\n👉 @Alex12_HR\n\n#vacancy #crm #iGaming",
+   "contact": {
+    "display": "@Alex12_HR",
+    "url": "https://t.me/Alex12_HR"
+   },
+   "contact_url": "https://t.me/Alex12_HR",
+   "post_url": "https://t.me/gwvaki/200",
+   "status": "posted",
+   "posted_at": "2026-12-25T06:40:06+00:00",
+   "source": ""
+  },
   {
    "id": 1671749,
    "title": "Traffic Manager / Media Buyer (iGaming)",
