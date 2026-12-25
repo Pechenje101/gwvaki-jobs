@@ -136,6 +136,10 @@ body{
 /* экран уведомлений — обычная секция страницы (вкладка), скрытая по умолчанию */
 .notify-view{display:none; max-width:560px; margin:26px auto 0; padding-bottom:96px}
 .notify-view.active{display:block}
+/* режим вкладок (v1.7): на «Уведомлениях» лента (hero/мета/результаты/футер)
+   уходит из лэйаута — иначе секция стоит после 127 карточек и «ничего не
+   происходит». body-класс несёт режим, .feedonly — все части ленты. */
+body.mode-notify .feedonly{display:none}
 .notify-view h2{margin:0 0 4px; font-size:clamp(22px,6vw,26px); font-weight:800; letter-spacing:-.03em}
 .notify-view .sheet-sub{color:var(--text-2); font-size:13.5px; margin:0 0 16px; line-height:1.45}
 .ncats{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px}
@@ -305,7 +309,7 @@ footer a:hover{color:var(--text)}
     </a>
   </header>
 
-  <section class="hero">
+  <section class="hero feedonly">
     <h1>Вакансии <span class="hl">iGaming</span><br>и беттинга</h1>
     <p class="sub">Свежие вакансии за 7 дней из канала <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a> — казино, беттинг, крипта, аффилейт. Отклик рекрутеру в один тап.</p>
     <div class="search" id="searchBox">
@@ -320,10 +324,10 @@ footer a:hover{color:var(--text)}
     <div class="chips" id="chips" role="group" aria-label="Быстрые фильтры"></div>
   </section>
 
-  <div class="meta" id="meta" aria-live="polite"></div>
-  <section class="results" id="results" aria-label="Список вакансий"></section>
+  <div class="meta feedonly" id="meta" aria-live="polite"></div>
+  <section class="results feedonly" id="results" aria-label="Список вакансий"></section>
 
-  <footer>
+  <footer class="feedonly">
     <details class="src" id="srcBox">
       <summary><span class="src-ico" aria-hidden="true">📡</span><span id="srcSummary">Откуда вакансии…</span><span class="src-arrow" aria-hidden="true">▾</span></summary>
       <div class="src-note">Парсим анонимно и дедуп между источниками; публикуем в <a href="https://t.me/gwvaki" target="_blank" rel="noopener">@gwvaki</a> после модерации владельца.</div>
@@ -378,7 +382,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    остаться в памяти на часы). Маркер в подвале снимает гадание: нет
    «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
    который меняет поведение. */
-const APP_VER = '1.6';
+const APP_VER = '1.7';
 $('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
@@ -1199,14 +1203,20 @@ function showFeed() {
   tabFeed.classList.add('on');
   tabNotify.classList.remove('on');
   notifyView.classList.remove('active');
+  document.body.classList.remove('mode-notify');
+  if (feedScroll) { scrollTo(0, feedScroll); feedScroll = 0; }   // вернуться, где стоял
 }
 function showNotify() {
+  feedScroll = window.scrollY;   // запомнить место в ленте до перехода
   nLoad();                      // свежий localStorage (мог сохраниться в прошлой сессии)
   tabNotify.classList.add('on');
   tabFeed.classList.remove('on');
   notifyView.classList.add('active');
+  document.body.classList.add('mode-notify');
+  scrollTo(0, 0);               // вкладка начинается сверху, не с 30 000px вниз
   haptic('light');
 }
+let feedScroll = 0;
 tabFeed.addEventListener('click', showFeed);
 tabNotify.addEventListener('click', showNotify);
 $('#nmute').addEventListener('click', () => {
@@ -1243,6 +1253,34 @@ $('#nsaveBtn').addEventListener('click', () => {
 /* точка входа вкладки: рисуем чипы и тащим сохранённый выбор */
 nLoad();
 renderNCats();
+
+/* ---------- свайп между вкладками (v1.7) ----------
+   Заявка владельца 25.12: переключать «Лента ⇄ Уведомления» свайпом на
+   сенсорных экранах. Свайп засчитываем только если:
+   - палец ушёл В ГОРИЗОНТАЛИ сильнее, чем в вертикали (иначе это скролл),
+   - горизонтальное смещение ≥ 48px,
+   - жест не начался внутри горизонтально скроллящихся чипов/каталога
+     (там свайп скроллит сами чипы — конфликт недопустим) и не на
+     контролах вкладки.
+   Направление как в нативных приложениях: свайп влево = следующая
+   вкладка (Лента → Уведомления), вправо = предыдущая (Уведомления → Лента). */
+const SWIPE_MIN = 48;
+let tX = 0, tY = 0, tOK = false;
+document.addEventListener('touchstart', (e) => {
+  const t = e.changedTouches[0];
+  tX = t.clientX; tY = t.clientY;
+  // e.target бывает сам document (у него нет closest) — гвардим
+  tOK = !e.target.closest || !e.target.closest('.chips, .src-body, .tabbar, .nrow, .ncats');
+}, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!tOK) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - tX, dy = t.clientY - tY;
+  if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) <= Math.abs(dy)) return;
+  const notifyOn = notifyView.classList.contains('active');
+  if (dx < 0 && !notifyOn) showNotify();   // влево: Лента → Уведомления
+  if (dx > 0 && notifyOn) showFeed();      // вправо: Уведомления → Лента
+}, { passive: true });
 
 /* ---------- измеритель частоты экрана: ?fps=1 ----------
    Плавность на быстрых экранах проверяем вживую: бейдж меряет реальную
