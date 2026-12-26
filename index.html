@@ -160,6 +160,27 @@ body{
 .when{color:var(--text-3); font-size:12.5px; white-space:nowrap}
 .golink{color:var(--text-3); font-size:12.5px; text-decoration:none; border-bottom:1px dotted var(--text-3)}
 .golink:hover{color:var(--text-2)}
+/* ---------- голосование вакансий (v2.0, 26.12) ----------
+   👍/👎 рядом со временем карточки: палочки-«пилюли» без фона, счётчики
+   рядом с иконкой. Выбранный голос — заливка (up: акцент, down: тёплый),
+   хаптика medium. Отправка — sendData {vote:{id,voice}} боту
+   @Gwvaki_bot (один человек — один голос, смена/снятие), счётчики —
+   votes.json (глобальные) + localStorage (свои, до перезагрузки). */
+.vbar{display:flex; align-items:center; gap:5px; margin-left:2px}
+.vbtn{display:inline-flex; align-items:center; gap:5px; font:600 12.5px/1 inherit;
+  color:var(--text-2); border:1px solid var(--card-br); border-radius:var(--r-pill);
+  padding:6px 10px; background:transparent; cursor:pointer; user-select:none;
+  -webkit-tap-highlight-color:transparent; transition:background .18s, border-color .18s, color .18s}
+.vbtn:hover{color:var(--text); border-color:var(--text-3)}
+.vbtn:active{transform:scale(.94)}
+.vbtn .n{font-variant-numeric:tabular-nums; color:var(--text-3); font-weight:700}
+.vbtn.on-up{background:rgba(48,213,168,.16); border-color:rgba(48,213,168,.45); color:#2fd5a8}
+.vbtn.on-up .n{color:#2fd5a8}
+.vbtn.on-down{background:rgba(245,192,78,.14); border-color:rgba(245,192,78,.4); color:var(--gold)}
+.vbtn.on-down .n{color:var(--gold)}
+.vbtn.wait{opacity:.55; pointer-events:none}
+.votes-total{color:var(--text-3); font-size:12px; margin-left:auto; white-space:nowrap}
+.votes-total b{color:var(--text-2)}
 .cta{margin-left:auto; text-decoration:none; color:#fff; font-weight:700; font-size:14px;
   background:var(--grad); padding:10px 18px; border-radius:var(--r-pill); white-space:nowrap;
   box-shadow:0 6px 18px rgba(84,160,200,.22); transition:transform .18s var(--ease-spring), box-shadow .18s}
@@ -295,7 +316,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    остаться в памяти на часы). Маркер в подвале снимает гадание: нет
    «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
    который меняет поведение. */
-const APP_VER = '1.9';
+const APP_VER = '2.0';
 $('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
@@ -677,6 +698,91 @@ function displayCompany(job, title) {
 
 /* отклик/пост: пропускаем только http(s)- и tg-ссылки — мусорное значение
    поля из выгрузки не должно превращаться в href */
+/* ---------- голосование вакансий (v2.0, 26.12) ----------
+   👍/👎 на каждой карточке: голос уходит боту @Gwvaki_bot через sendData
+   ({vote:{id,voice}} — один человек один голос, '' снимает), счётчики
+   читаем из votes.json (пишет бот при каждом голосовании), СВОЙ голос
+   держим в localStorage (до нового votes.json с подписанными голосами).
+   Вне Telegram sendData нет — кнопки работают как «локальный выбор»:
+   счётчик в карточке двигается, но в глобальные суммы не попадает.
+   Telegram закрывает приложение после sendData — поэтому голосуем БЕЗ
+   подтверждения (тост не нужен: результат виден в карточке сразу, а
+   возврат в приложение подхватит свежие счётчики votes.json). */
+const VKEY = 'gw_votes_v1';                 // свои голоса: {jobId: 'up'|'down'}
+const VOTES = (() => {
+  try { return JSON.parse(localStorage.getItem(VKEY)) || {}; }
+  catch (e) { return {}; }
+})();
+const canVote = !!(tg && typeof tg.sendData === 'function');
+let VCOUNTS = {};                           // {jobId: {up, down}} — из votes.json
+let Vpending = new Set();                   // jobId в полёте (анти-даблтап)
+
+function persistVotes() {
+  try { localStorage.setItem(VKEY, JSON.stringify(VOTES)); } catch (e) { /* LS забит — ок */ }
+}
+
+function loadVotes() {
+  fetch('votes.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d || typeof d !== 'object' || !Array.isArray(d.votes)) return; // нет файла — 0/0
+    VCOUNTS = {};
+    d.votes.forEach((v) => {
+      if (v && typeof v === 'object' && Number.isFinite(+v.id)) {
+        VCOUNTS[+v.id] = { up: Math.max(0, v.up | 0), down: Math.max(0, v.down | 0) };
+      }
+    });
+    renderList();                           // счётчики в карточках обновились
+  }).catch(() => { /* votes.json нет — молча: кнопки живы, счётчики 0 */ });
+}
+
+function voteBar(job) {
+  const id = +job.id;
+  const c = VCOUNTS[id] || { up: 0, down: 0 };
+  const mine = VOTES[id] || '';
+  const upCls = mine === 'up' ? ' vbtn on-up' : ' vbtn';
+  const downCls = mine === 'down' ? ' vbtn on-down' : ' vbtn';
+  // aria-pressed: свой голос виден скринридеру; счётчик — рядом с иконкой
+  return `<span class="vbar" data-job="${esc(id)}">
+    <button type="button" class="${upCls}" data-v="up" aria-pressed="${mine === 'up'}" aria-label="Нравится">
+      👍<span class="n">${c.up}</span></button>
+    <button type="button" class="${downCls}" data-v="down" aria-pressed="${mine === 'down'}" aria-label="Не нравится">
+      👎<span class="n">${c.down}</span></button>
+  </span>`;
+}
+
+function castVote(jobId, voice) {
+  if (Vpending.has(jobId)) return;          // анти-даблтап в полёте
+  Vpending.add(jobId);
+  const prev = VOTES[jobId] || '';
+  const next = prev === voice ? '' : voice;  // тап по своему голосу — снятие
+  // оптимистично: карточка красится сразу, sendData перезапишет на сервере
+  VOTES[jobId] = next; if (!next) delete VOTES[jobId];
+  persistVotes();
+  haptic('medium');
+  renderList();
+  const send = () => {
+    Vpending.delete(jobId);
+    try {
+      if (tg && typeof tg.sendData === 'function') {
+        tg.sendData(JSON.stringify({ vote: { id: jobId, voice: next } }));
+        // Telegram закроет приложение (контракт sendData) — сюда доходим
+        // только в браузере/старом SDK, где sendData нет: у нас кнопка
+        // была локальной, счётчик уже двинулся
+      }
+    } catch (e) { /* SDK моргнул — голос остался локальным, ок */ }
+  };
+  send();
+}
+
+/* делегированный клик: карточки перерисовываются — слушатель один */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.vbtn');
+  if (!btn) return;
+  e.stopPropagation();                       // голос не раскрывает карточку
+  const bar = btn.closest('.vbar');
+  if (!bar) return;
+  castVote(+bar.dataset.job, btn.dataset.v);
+}, { capture: true });
+
 const safeUrl = (u) => { const s = String(u ?? ''); return /^(https?:|tg:)/i.test(s) ? s : ''; };
 
 /* ---------- поиск: токены с весами (title×3, company/skills×2, текст×1) ---------- */
@@ -834,6 +940,7 @@ function jobCard(job, toks, i) {
     </div>
     <div class="jfoot">
       <span class="when">${timeAgo(job.posted_at)}</span>
+      ${voteBar(job)}
       ${postUrl ? `<a class="golink" href="${esc(postUrl)}" target="_blank" rel="noopener">пост ↗</a>` : ''}
       ${closed
         ? `<a class="cta" style="background:var(--chip);color:var(--text-2);box-shadow:none" href="${esc(postUrl || ctaUrl)}" target="_blank" rel="noopener">Смотреть пост</a>`
@@ -1089,6 +1196,7 @@ if (new URLSearchParams(location.search).has('fps')) {
 
 renderSources();   // сразу с фолбэком; loadJobs перепишет из jobs.json
 loadJobs();
+loadVotes();       // счётчики голосов: votes.json (нет файла — 0/0)
 </script>
 </body>
 </html>
