@@ -739,31 +739,52 @@ function filterJobs(jobs) {
    Development» (продажи!), «product» — «Production» */
 const CATS = [
   ['Affiliate',  /affiliate|аффил|партнерск|cpa/i],
-  ['Buyer',      /buyer|байер|медиаба|арбитраж|traffic|трафик/i],
-  ['CRM',        /crm|retention|ретенш|удержан/i],
+  ['Buyer',      /buyer|байер|медиаба|arbitrage|арбитраж|traffic|трафик|media.?buy|buying|\bfarm(er|ing)\b|фармер|сборщик\s+сетапов/i],
+  ['CRM',        /crm|retention|ретенш|удержан|\bvip\b|вип[ -]?менедж/i],
   ['Dev',        /\bdev(eloper)?\b|\bengineer\b|devops|программ|back.?end|front.?end|full.?stack|инженер|разработчик/i],
   ['Analytics',  /analytic|аналитик|analyst|\bbi\b|\bdata\b|\bsql\b|исследован/i],
-  ['Marketing',  /marketing|маркетинг|маркетер|performance|smm/i],
-  ['Product',    /\bproduct\b|продуктов|продакт|продукт[- ]?менеджер|продукт[- ]?овнер|project.?manager|проектн/i],
+  ['Marketing',  /marketing|маркетинг|маркетер|performance|smm|\bseo\b|сео|influenc|инфлюенс|инфлюент|social.?media|соц[а-яё]*\s+медиа|блогер|стример|promo|промо/i],
+  ['Product',    /\bproducts?\b|продуктов|продакт|продукт[- ]?менеджер|продукт[- ]?овнер|project.?manager|проектн/i],
   ['Payments',   /payment|платеж|казнач|treasury|выплат/i],
-  ['Sales',      /\bsales\b|продаж|business.?development|\bbd\b|\bbdm\b|biz.?dev|развит[а-яё]*\s+бизнес|бизнес.?девелоп/i],
-  ['Design',     /design|дизайн|\bui\b|\bux\b|graphic|графич|brand|бренд|creative|креатив/i],
-  ['HR',         /\bhr\b|recruit|рекруит|рекрутер|персонал|кадр/i],
-  ['Compliance', /compliance|aml|kyc|комплаенс|risk|риск|legal|юрис/i],
+  ['Sales',      /\bsales\b|продаж|business.?development|\bbd\b|\bbdm\b|biz.?dev|развит[а-яё]*\s+бизнес|бизнес.?девелоп|аутрич|outreach|\bsdr\b|мерчант|merchant|холодн/i],
+  ['Design',     /design|дизайн|\bui\b|\bux\b|graphic|графич|brand|бренд|creative|креатив|\bartist\b|художник|\b2d\b|\b3d\b|иллюстрат/i],
+  ['HR',         /\bhr(bd|bp|d|p)?\b|recruit|рекруит|рекрутер|персонал|кадр/i],
+  ['Compliance', /compliance|aml|kyc|комплаенс|risk|риск|legal|юрис|(corporate|information|infosec)\.?[\s_-]*security|security\s+(specialist|officer|manager|lead)|head\s+of\s+security|безопасн|взыскан/i],
   ['Account',    /account|аккаунт/i],
-  ['Support',    /support|саппорт|поддержк|helpdesk/i],
+  ['Support',    /support|саппорт|поддержк|helpdesk|customer.?service|обслуживан|оператор\s+чата/i],
   ['Content',    /copywrit|копирайт|content|контент|writer|автор|редактор|editor/i],
 ];
-function catHay(j) {   // категорию решает ТОЛЬКО заголовок карточки —
-  return norm(displayTitle(j));   // что видит читатель, то и фильтруется
+/* фолбэк-маркеры (аудит 27.12): НАМЕРЕННО уже CATS — описание пишут люди,
+   общие слова («команда», «операции», «аналитика») в половине постов;
+   берём только устойчивые самоназвания ролей */
+const FB_ROLES = [
+  ['Buyer',      /media.?buy|медиаба|закупк[а-яё]*\s+трафик|фарм(?!ком)/i],
+  ['Sales',      /продаж|аутрич|outreach|sdr|мерчант/i],
+  ['Support',    /customer.?service|поддержк[а-яё]*\s+клиент/i],
+  ['HR',         /рекруит|рекрутер|hrbp/i],
+  ['Dev',        /разработчик|backend|frontend|devops/i],
+  ['Marketing',  /seo|маркетинг|smm|influenc|инфлюенс/i],
+  ['Payments',   /payment|платежн/i],
+  ['CRM',        /retention|ретенш/i],
+];
+function catHay(j) {   // категорию решает заголовок карточки —
+  const h = norm(displayTitle(j));   // что видит читатель, то и фильтруется
+  if (CATS.some(([, rx]) => rx.test(h))) return h;
+  // фолбэк по описанию (аудит 27.12): заголовок неинформативен
+  // («Senior / TL (ADULT DATING)») — добираем по НАЧАЛУ описания
+  // (первые 400 симв.), хэштеги вырезаем, маркеры — только роли (FB_ROLES)
+  let hay = norm(String(j.description ?? '').slice(0, 400)).replace(/#\w+/g, ' ');
+  return FB_ROLES.some(([, rx]) => rx.test(hay)) ? 'FB ' + hay : h;
 }
 function computeChips(jobs) {
   // популярность меряем по ЖИВЫМ вакансиям: закрытые (status=closed)
   // категорию не качают — чипы следуют за числом реально открытых ролей
   const hays = jobs.filter((j) => j.status !== 'closed').map(catHay);
-  return CATS
+  const RXS = CATS.concat(FB_ROLES);   // фолбэк-маркеры качают чипы тоже
+  return RXS
     .map(([label, rx]) => [label, hays.reduce((n, h) => n + (rx.test(h) ? 1 : 0), 0)])
     .filter(([, n]) => n > 0)
+    .filter(([label], i) => RXS.findIndex(([l]) => l === label) === i)   // дубль метки (CATS + FB) — один
     .sort((a, b) => b[1] - a[1])   // сортировка стабильна: ничья — в порядке словаря
     .slice(0, 9)
     .map(([label]) => label);
