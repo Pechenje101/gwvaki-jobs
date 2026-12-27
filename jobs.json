@@ -1,7 +1,7 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-27T13:10:07.648525+00:00",
+ "generated_at": "2026-12-27T14:06:23.826481+00:00",
  "window_days": 7,
  "count": 121,
  "sources": {
@@ -37,6 +37,30 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791932,
+   "title": "Performance Marketing Specialist (Mathematics Background)",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "remote"
+   ],
+   "description": "Ищем в команду Performance Marketing специалиста с сильной математической базой. Для этой позиции важна именно математическая подготовка (теория вероятностей, статистика, оптимизация), чтобы анализировать данные, проверять гипотезы и принимать решения на основе цифр — работая с реальными рекламными бюджетами и AI-инструментами.\n\nОпыт в маркетинге, media buying или программировании не требуется — мы готовы всему научить.\n\nЧто предстоит делать\n🔹Запускать и оптимизировать платные кампании в Google Ads, Meta, Taboola и других сетях (полный цикл media buying)\n🔹Анализировать метрики (CPA, ROAS, LTV, CR, retention) и поведение пользователей\n🔹Проектировать A/B- и мультивариантные тесты с проверкой статистической значимости\n🔹Использовать AI-инструменты для отчётов и прогнозов, проверяя их математическую точность\n🔹Работать с командами Creative, Product и Tracking над воронкой и атрибуцией\n\nЧто мы ждём\n🔸Высшее образование в области чистой или прикладной математики (MSc, PhD или текущая аспирантура / PhD candidate)\n🔸Академический уровень знаний: теория вероятностей, статистика, оптимизация, доказательное мышление\n\n📩 Откликнуться / отправить резюме → @AlinaB_HR",
+   "contact": {
+    "display": "@AlinaB_HR",
+    "url": "https://t.me/AlinaB_HR"
+   },
+   "contact_url": "https://t.me/AlinaB_HR",
+   "post_url": "https://t.me/gwvaki/224",
+   "status": "posted",
+   "posted_at": "2026-12-27T14:06:23+00:00",
+   "source": ""
+  },
   {
    "id": -417104848618521909,
    "title": "Media Buyer",
@@ -2972,38 +2996,6 @@
    "post_url": "https://t.me/gwvaki/91",
    "status": "posted",
    "posted_at": "2026-12-21T10:10:57+00:00",
-   "source": ""
-  },
-  {
-   "id": -902963318694609036,
-   "title": "HIRING NOW ⚫️ Senior DevSecOps Engineer",
-   "company": "",
-   "salary": "2 700 $",
-   "work_format": "Hybrid",
-   "employment_type": "Full-time",
-   "grade": "Senior",
-   "location": "",
-   "skills": [
-    "DevSecOps",
-    "Kubernetes",
-    "GitLab",
-    "Crypto",
-    "Trading",
-    "ci/cd",
-    "linux",
-    "devops",
-    "docker",
-    "bash"
-   ],
-   "description": "$2,700 – $3,300 | Minsk | On-site or hybrid | Full-time\n\n#DevSecOps #Kubernetes #GitLab #Crypto #Trading\n\nOmega Solutions is hiring an engineer to secure its infrastructure and software delivery pipelines. Commercial experience in crypto or trading is required.\n\n✦ Key Responsibilities\n— Secure GitLab CI/CD pipelines from build to deployment.\n— Automate checks for code, dependencies, containers and infrastructure.\n— Protect Linux servers, Kubernetes clusters, web apps and APIs.\n— Manage access, secrets and certificates.\n— Investigate incidents and work with developers to fix vulnerabilities.\n\n✦ Requirements\n— 5+ years in DevOps, infrastructure engineering or IT security.\n— Hands-on DevSecOps experience in a crypto or trading environment.\n— Linux, Docker, Kubernetes, Helm and GitOps.\n— Experience with SAST, DAST, SCA and container scanning.\n— Network security, OWASP, IAM and secrets management.\n— Bash and Python or Go, plus Ansible and Terraform.\n\n✦ Nice to Have\n— Vault, Argo CD, Harbor, Trivy, Semgrep, SIEM or technical audit experience.\n\nIMPORTANT:\n\nForward the job posting when applying.\n\n📩 Contact: @TatiSolar\n\n🫡 ✦ @holder_job_devs",
-   "contact": {
-    "display": "@TatiSolar",
-    "url": "https://t.me/TatiSolar"
-   },
-   "contact_url": "https://t.me/TatiSolar",
-   "post_url": "https://t.me/gwvaki/89",
-   "status": "posted",
-   "posted_at": "2026-12-20T13:29:05+00:00",
    "source": ""
   }
  ]
