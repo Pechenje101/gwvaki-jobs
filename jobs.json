@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-27T11:21:38.097694+00:00",
+ "generated_at": "2026-12-27T11:41:52.171683+00:00",
  "window_days": 7,
- "count": 119,
+ "count": 120,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,35 @@
   ]
  },
  "jobs": [
+  {
+   "id": -936699517200237875,
+   "title": "Business Development Manager",
+   "company": "High-Risk Payments",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "резюме",
+    "bdm",
+    "payments",
+    "psp",
+    "sales",
+    "igaming",
+    "partnerships"
+   ],
+   "description": "Опыт:\n• Поиск и привлечение мерчантов в iGaming и Forex.\n• Поиск платёжных провайдеров и локальных платёжных решений.\n• Ведение переговоров и согласование коммерческих условий.\n• Анализ платёжных рынков и развитие новых GEO.\n• Развитие B2B-партнёрств.\n• Работа с рынками Азии и LATAM.\n\nРассматриваю:\n• Позиции — Business Development Manager/ Payment Manager/ Partnership Manager/ Merchant Account Manager.\n• Хочу продолжить развиваться в сфере Payments и iGaming, расширять свою экспертизу и применять имеющийся опыт в сильной команде.\n• Формат — Удалённо, full-time.\n\nЛокация — Португалия, Лиссабон.\n\nРезюме\n\n👉 @Fad1ez\n\n#bdm #payments #psp #sales #igaming #partnerships",
+   "contact": {
+    "display": "@Fad1ez",
+    "url": "https://t.me/Fad1ez"
+   },
+   "contact_url": "https://t.me/Fad1ez",
+   "post_url": "https://t.me/gwvaki/222",
+   "status": "posted",
+   "posted_at": "2026-12-27T11:41:52+00:00",
+   "source": ""
+  },
   {
    "id": -1134794626809463194,
    "title": "Payment Operations Specialist",
