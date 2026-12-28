@@ -38,7 +38,10 @@ html[data-theme="dark"]{
 html[data-theme="light"]{
   --bg:#f4f5f8; --bg-2:#eceef3;
   --text:#10141c; --text-2:#5b6472; --text-3:#8a93a2;
-  --card: rgba(255,255,255,.92); --card-br: rgba(16,20,28,.07);
+  /* .92 → .97: контурные кости/чипы в светлой теме стали плотнее (28.12),
+     и их точки начинали просвечивать сквозь полупрозрачные карточки
+     и строку поиска; .97 глазом не отличить от .92, а bleed — вчетверо тише */
+  --card: rgba(255,255,255,.97); --card-br: rgba(16,20,28,.07);
   --card-hi: #ffffff;
   --chip: rgba(16,20,28,.05); --chip-on: rgba(124,92,255,.14);
   --mark: rgba(48,213,168,.3);
@@ -60,6 +63,12 @@ body{
 .glow{position:fixed; inset:-20% -20% 40%; z-index:0; pointer-events:none;
   background:radial-gradient(50% 45% at 50% 0%, rgba(124,92,255,.14), transparent 70%),
              radial-gradient(34% 30% at 78% 12%, rgba(48,213,168,.10), transparent 70%);
+}
+/* светлая тема: свечение сверху почти не читалось на #f4f5f8 — альфа
+   радиалок поднята, фон сразу «живой», а не серый лист */
+html[data-theme="light"] .glow{
+  background:radial-gradient(50% 45% at 50% 0%, rgba(124,92,255,.26), transparent 70%),
+             radial-gradient(34% 30% at 78% 12%, rgba(48,213,168,.22), transparent 70%);
 }
 .wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto;
   padding:0 18px calc(28px + env(safe-area-inset-bottom));}
@@ -95,6 +104,14 @@ body{
   box-shadow:var(--shadow-card); transition:border-color .25s, box-shadow .25s, background .25s;
 }
 .search input::placeholder{color:var(--text-3)}
+/* нативный ✕ WebKit у type=search: Android-WebView рисует свой крестик
+   рядом с нашим .clear — при вводе их становилось два (жалоба 28.12);
+   прячем на корню, в поле остаётся один кастомный */
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration,
+.search input::-webkit-search-results-button,
+.search input::-webkit-search-results-decoration{
+  -webkit-appearance:none; appearance:none; display:none; width:0; height:0}
 .search input:focus{border-color:rgba(124,92,255,.55); background:var(--card-hi);
   box-shadow:0 0 0 4px rgba(124,92,255,.14), var(--shadow-card)}
 .search .clear{position:absolute; right:10px; top:50%; transform:translateY(-50%);
@@ -120,13 +137,29 @@ body{
   box-shadow:var(--shadow-card); padding:17px 17px 15px; cursor:pointer; position:relative;
   opacity:0; transform:translateY(14px) scale(.985);
   animation:rise .5s var(--ease-spring) forwards; animation-delay:calc(min(var(--i,0),14) * 38ms);
-  transition:background .25s, border-color .25s;
+  transition:background .25s, border-color .25s, translate .34s var(--ease-spring), box-shadow .34s;
   /* 120Hz: заэкранные карточки не лэйаутятся и не красятся — при 105
      вакансиях скролл держит частоту экрана; auto = запоминает реальную
      высоту, 210px — оценка до первого рендера (скроллбар не прыгает) */
   content-visibility:auto; contain-intrinsic-size:auto 210px}
 @keyframes rise{to{opacity:1; transform:none}}
-.job:hover{background:var(--card-hi); border-color:var(--card-br)}
+/* hover-подъём (запрос 28.12 «красивая анимация при наведении»): карточка
+   всплывает на пружине, верх подсвечивает акцентная нить градиента,
+   монограмма чуть увеличивается с наклоном, тень углубляется. ПОДЪЁМ —
+   СВОЙСТВОМ translate, НЕ transform: у карточки живёт animation:rise…forwards,
+   и fill-mode вечно держит transform:none — transform из :hover проиграл бы
+   борьбе с анимацией. Отдельные свойства translate/scale (Transforms L2)
+   независимы от transform и складываются с ним; старые вёбкиты без них
+   получают бордер/тень/нить, деградация тихая */
+.job:hover{background:var(--card-hi); border-color:rgba(124,92,255,.4);
+  translate:0 -5px; box-shadow:0 18px 40px rgba(0,0,0,.42)}
+html[data-theme="light"] .job:hover{box-shadow:0 18px 40px rgba(24,32,48,.17)}
+.job:active{translate:0 -1px; transition-duration:.1s}
+.job::before{content:""; position:absolute; top:-1px; left:18px; right:18px; height:2px;
+  border-radius:0 0 3px 3px; background:var(--grad); opacity:0; transition:opacity .3s; pointer-events:none}
+.job:hover::before{opacity:.9}
+.job:hover .jico{scale:1.08; rotate:-4deg}
+.job:hover .chev{color:var(--text-2)}
 .job.closed{opacity:.55}
 .job.closed:hover{opacity:.75}
 /* мигание новых: раньше анимировали background/border-color — репейнт
@@ -139,7 +172,8 @@ body{
 @keyframes flashfade{35%{opacity:1}}
 .jhead{display:flex; gap:13px; align-items:flex-start}
 .jico{width:46px; height:46px; border-radius:14px; flex:none; display:grid; place-items:center;
-  font-weight:700; font-size:19px; color:#fff; letter-spacing:0; margin-top:2px}
+  font-weight:700; font-size:19px; color:#fff; letter-spacing:0; margin-top:2px;
+  transition:scale .35s var(--ease-spring), rotate .35s var(--ease-spring)}
 .jbody{flex:1; min-width:0}
 .jtitle{margin:0 0 3px; font-size:16.5px; font-weight:700; letter-spacing:-.015em; line-height:1.28}
 .jtitle mark{background:var(--mark); color:inherit; border-radius:4px; padding:0 2px}
@@ -295,7 +329,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    остаться в памяти на часы). Маркер в подвале снимает гадание: нет
    «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
    который меняет поведение. */
-const APP_VER = '1.9';
+const APP_VER = '2.0';
 $('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
@@ -397,6 +431,7 @@ const FALLBACK_SOURCES = {
   // старые вёбкиты без roundRect (Safari < 16) кинули бы исключение на
   // спрайтах — фон не критичен, витрине хватит градиентов
   if (!ctx || !ctx.roundRect) return;
+  const LIGHT = document.documentElement.dataset.theme === 'light';  // initTheme выше уже выставил
   let W, H, dpr, shapes = [], raf = 0, last = 0;
   const rnd = (a, b) => a + Math.random() * (b - a);
   const PIPS = { 1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
@@ -446,8 +481,17 @@ const FALLBACK_SOURCES = {
     // «фигуры всё ещё обрезанные» на любом телефоне (жалоба 19.12, фото)
     g.setTransform(dpr, 0, 0, dpr, c.width / 2, c.height / 2);
     g.lineWidth = lw;
-    g.strokeStyle = `rgba(${s.hue},${s.a * 1.6})`;
-    g.fillStyle = `rgba(255,255,255,${s.a * .95})`;
+    if (LIGHT) {
+      // светлая тема (жалоба 28.12): штрих с α .08-.18 таял на #f4f5f8, а
+      // БЕЛЫЕ точки пипов были белым по белому — «непонятно, что это
+      // кубики и фишки». Контур плотнее (α .17-.38), точки — тёмными
+      // чернилами (α .13-.29): фигуры читаются, оставаясь фоновыми
+      g.strokeStyle = `rgba(${s.hue},${Math.min(.5, s.a * 3.4)})`;
+      g.fillStyle = `rgba(16,20,28,${Math.min(.4, s.a * 2.6)})`;
+    } else {
+      g.strokeStyle = `rgba(${s.hue},${s.a * 1.6})`;
+      g.fillStyle = `rgba(255,255,255,${s.a * .95})`;
+    }
     (s.die ? drawDie : drawChip)(g, s);
     return { c, size };
   }
@@ -455,7 +499,7 @@ const FALLBACK_SOURCES = {
     shapes = Array.from({length: n}, () => {
       const s = {
         x: rnd(0, 1), y: rnd(0, 1.15),            // доли экрана
-        s: rnd(34, 96), rot: rnd(0, Math.PI * 2),
+        s: LIGHT ? rnd(40, 112) : rnd(34, 96), rot: rnd(0, Math.PI * 2),
         // в СЕКУНДУ: |dx| ≤ .036 ширины/с ≈ прежний темп на 60fps
         vr: rnd(-.12, .12),                        // рад/с
         dx: rnd(-.036, .036), dy: rnd(-.027, .018),
@@ -1041,6 +1085,37 @@ $('#clear').addEventListener('click', () => {
   $('#searchBox').classList.remove('dirty');
   renderList(); $('#q').focus();
 });
+
+/* ---------- подсказка в поиске: живой цикл вместо обрезки ----------
+   Полная фраза «Должность, навык или компания…» не влезает в поле на
+   узких экранах — резалась на «компа…» (жалоба 28.12). Печатная
+   машинка: короткие подсказки по очереди, каждая гарантированно видна
+   целиком на любом экране; пауза — стирание — следующая. Пока в поле
+   есть текст, placeholder не виден — цикл просто ждёт. */
+(function placeholderCycle() {
+  const input = $('#q');
+  const PHRASES = ['Должность…', 'Навык или стек…', 'Компания…'];
+  if (!input) return;
+  if (reduceMotion) { input.placeholder = 'Должность, навык…'; return; }
+  let p = 0, i = 0, back = false;
+  const step = () => {
+    if (query) { setTimeout(step, 900); return; }   // поле занято — подсказка не видна
+    const ph = PHRASES[p];
+    if (!back) {
+      i++;
+      input.placeholder = ph.slice(0, i);
+      if (i < ph.length) return setTimeout(step, 62);
+      back = true;
+      return setTimeout(step, 2000);                // фразу держим
+    }
+    i--;
+    if (i > 0) { input.placeholder = ph.slice(0, i); return setTimeout(step, 26); }
+    back = false; p = (p + 1) % PHRASES.length; i = 0;
+    setTimeout(step, 480);
+  };
+  input.placeholder = '';
+  setTimeout(step, 500);
+})();
 
 /* ---------- отклик: клики по CTA внутри карточек ----------
    Один делегированный слушатель на документ (карточки перерисовываются,
