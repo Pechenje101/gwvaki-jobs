@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-28T15:08:47.791426+00:00",
+ "generated_at": "2026-12-28T15:08:52.904947+00:00",
  "window_days": 7,
- "count": 121,
+ "count": 122,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,34 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008304,
+   "title": "Manual QA",
+   "company": "NDA",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "qa",
+    "sql",
+    "playwright",
+    "cypress",
+    "selenium",
+    "ci/cd"
+   ],
+   "description": "Режим работы: офис (Лимасол)\n\n📊 Твои обязанности:\n• проводить ручное функциональное и регрессионное тестирование веб-приложений\n• готовить тест-кейсы, чек-листы и баг-репорты\n• тестировать API (Postman / Insomnia)\n• работать с Charles / Proxyman, DevTools и SQL\n• анализировать дефекты и проверять качество релизов\n• использовать AI-инструменты в QA-процессах\n\n🦸‍♂️ Что от тебя ждут:\n• опыт Manual QA и знание техник тест-дизайна\n• практический опыт API-тестирования\n• уверенная работа с DevTools и Charles / Proxyman\n• знание SQL и REST API\n• опыт применения AI-инструментов\n• внимательность, системность и ответственность\n• Playwright, Cypress, Selenium, автотесты, CI/CD и опыт тестирования микросервисов будут плюсом\n\n🎗 Условия:\n• международная iGaming-компания расширяет команду и ищет Manual QA для тестирования веб-продуктов и развития процессов контроля качества\n• полная занятость\n• работа в офисе в Лимасоле (без удалённого и гибридного формата)\n• профессиональная команда и прозрачные процессы\n• возможности профессионального роста\n• участие в развитии QA-процессов и продукта\n\n✅ Контакт для связи\n\n#QA\n\nПодпишитесь на наш второй канал с вакансиями — FinTech Office🖥️",
+   "contact": {
+    "display": "@firasava911",
+    "url": "https://t.me/firasava911"
+   },
+   "contact_url": "https://t.me/firasava911",
+   "post_url": "https://t.me/gwvaki/244",
+   "status": "posted",
+   "posted_at": "2026-12-28T15:08:52+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008302,
    "title": "Head of CRM & Retention",
