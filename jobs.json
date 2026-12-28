@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-28T12:23:13.301027+00:00",
+ "generated_at": "2026-12-28T12:23:21.798020+00:00",
  "window_days": 7,
- "count": 109,
+ "count": 110,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,30 @@
   ]
  },
  "jobs": [
+  {
+   "id": -799837383741791972,
+   "title": "Telegram байера (Middle) в iGaming-команду",
+   "company": "",
+   "salary": "2 200 $",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Middle",
+   "location": "",
+   "skills": [
+    "vacancy",
+    "remote"
+   ],
+   "description": "🔍Что делать: запускать рекламу на наш внутренний продукт, оптимизировать кампании, тестировать гипотезы и масштабировать рабочие связки.\n\n🔍Что нужно: опыт в баинге от 1 года (обязательно iGaming), Telegram Ads от 3 месяцев, умение запускать и оптимизировать кампании.\n\n🔍Что даём: свои дизайнеры и креативы, рекламные бюджеты, партнёрские ссылки, бонусы и промокоды, разработчик под Telegram-группы и ботов.\n\nУсловия: full-time, до $2200, KPI после испытательного срока (3 месяца),\n Отклик — @Hr1Irina",
+   "contact": {
+    "display": "@Hr1Irina",
+    "url": "https://t.me/Hr1Irina"
+   },
+   "contact_url": "https://t.me/Hr1Irina",
+   "post_url": "https://t.me/gwvaki/230",
+   "status": "posted",
+   "posted_at": "2026-12-28T12:23:21+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741791962,
    "title": "Payment Boarding Manager",
