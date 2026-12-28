@@ -1,7 +1,7 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-28T12:46:00.047591+00:00",
+ "generated_at": "2026-12-28T13:21:04.099695+00:00",
  "window_days": 7,
  "count": 115,
  "sources": {
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963590,
+   "title": "CRM MANAGER",
+   "company": "",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Remote, Full-time | Компенсация по итогам интервью\n\nПродукт: Международный iGaming-проект (Casino / Betting); развитие CRM-направления, повышение Retention и вовлечённости игроков.\n\nMust Have:\nот 2 лет опыта работы в CRM;\nопыт работы в iGaming (Casino / Betting);\nпрактический опыт с Customer.io, Braze, Iterable, Salesforce Marketing Cloud или аналогами;\nумение создавать сложные Customer Journey, сегменты и автоматизации;\nопыт работы с триггерами, событиями, вебхуками и Liquid;\nпонимание CRM-метрик, Retention и пользовательской сегментации;\nнавыки анализа и оптимизации CRM-кампаний.\n\nКонтакты для отклика: @HR_Anastasia_pro отклик: https://lnkd.in/ecdyXMtq",
+   "contact": {
+    "display": "@HR_Anastasia_pro",
+    "url": "https://t.me/HR_Anastasia_pro"
+   },
+   "contact_url": "https://t.me/HR_Anastasia_pro",
+   "post_url": "https://t.me/gwvaki/236",
+   "status": "posted",
+   "posted_at": "2026-12-28T13:21:04+00:00",
+   "source": ""
+  },
   {
    "id": 785775889,
    "title": "Middle Product Manager",
@@ -2820,31 +2841,6 @@
    "post_url": "https://t.me/gwvaki/110",
    "status": "posted",
    "posted_at": "2026-12-21T13:45:56+00:00",
-   "source": ""
-  },
-  {
-   "id": -799837383741791417,
-   "title": "Senior BDM в iGaming (СНГ, Европа / Remote)",
-   "company": "",
-   "salary": "",
-   "work_format": "Remote",
-   "employment_type": "",
-   "grade": "Senior",
-   "location": "",
-   "skills": [
-    "vacancy",
-    "iGaming",
-    "BusinessDevelopment"
-   ],
-   "description": "Продажи казино-операторам СНГ, привлечение игроков через стримеров и платформу.\nНужны:\n• шенген или ВНЖ ЕС,\n• личная база среди казино-сеток СНГ с выходом на собственников и коммерческих директоров,\n• опыт личных B2B-продаж в iGaming,\n• русский обязателен.\n\nУсловия:\n• оклад + процент от сделок,\n• рост до Sales Lead,\n• работа с основателем,\n• конференции SiGMA, ICE, SBC.\n\nПишите в личные сообщения @kivvkor",
-   "contact": {
-    "display": "@kivvkor",
-    "url": "https://t.me/kivvkor"
-   },
-   "contact_url": "https://t.me/kivvkor",
-   "post_url": "https://t.me/gwvaki/109",
-   "status": "posted",
-   "posted_at": "2026-12-21T13:18:04+00:00",
    "source": ""
   }
  ]
