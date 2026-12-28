@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-28T15:08:55.655625+00:00",
+ "generated_at": "2026-12-28T15:08:59.306468+00:00",
  "window_days": 7,
- "count": 123,
+ "count": 124,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008306,
+   "title": "SMM & PR Manager",
+   "company": "Shinigami Studios",
+   "salary": "1 000 – 2 000 $/мес",
+   "work_format": "Remote",
+   "employment_type": "Part-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "Marketing"
+   ],
+   "description": "📊 Responsibilities:\n• run social media and create content about games\n• write press releases and work with iGaming media\n• find partnership and promotion opportunities\n\n🦸‍♂️ What we expect:\n• experience in the iGaming industry (must)\n• good English (must)\n• experience in SMM and/or PR\n\n🎗 Conditions:\n• Shinigami Studios — iGaming game development startup, looking for someone to build presence in the industry\n• $1,000–2,000/month, with room to grow\n• send your CV and work examples when applying\n\n✅ Contact\n\n#Marketing\n\nПодпишитесь на наш второй канал с вакансиями — FinTech Office🖥️",
+   "contact": {
+    "display": "@yulityli",
+    "url": "https://t.me/yulityli"
+   },
+   "contact_url": "https://t.me/yulityli",
+   "post_url": "https://t.me/gwvaki/246",
+   "status": "posted",
+   "posted_at": "2026-12-28T15:08:59+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008305,
    "title": "Facebook Media Buying (Team)",
