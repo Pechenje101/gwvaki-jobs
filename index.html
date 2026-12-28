@@ -9,17 +9,23 @@
 <meta property="og:title" content="GambleWork — вакансии iGaming">
 <meta property="og:description" content="Свежие вакансии за 7 дней из канала @gwvaki. Поиск, фильтры, отклик в один тап.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%230a0e17'/%3E%3Crect x='12' y='12' width='40' height='40' rx='10' fill='none' stroke='%2330d5a8' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%237c5cff'/%3E%3Ccircle cx='40' cy='24' r='4' fill='%237c5cff'/%3E%3Ccircle cx='24' cy='40' r='4' fill='%237c5cff'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%237c5cff'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://pechenje101.github.io/gwvaki-jobs/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="logo.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 /* ============ Gwaki Jobs — тёмная витрина в стиле Apple ============
    Палитра: глубокий графит-навy, стеклянные карточки, один неоновый
-   градиент (violet→mint) на CTA и фокусе, золото — только зарплата.
+   градиент (pink→cyan) на CTA и фокусе — сэмпл фонового градиента
+   лого владельца (28.12 №2: #ff436f → #0cecfd, циановый конец для CTA
+   притемнён до #18b8e6 ради белого текста), золото — только зарплата.
    Светлая тема включается по Telegram colorScheme / системе. */
 :root{
   --maxw: 760px;
-  --grad: linear-gradient(135deg, #7c5cff 0%, #30d5a8 100%);
-  --grad-soft: linear-gradient(135deg, rgba(124,92,255,.16), rgba(48,213,168,.16));
+  --grad: linear-gradient(135deg, #ff436f 0%, #18b8e6 100%);
+  --grad-soft: linear-gradient(135deg, rgba(255,67,111,.16), rgba(12,236,253,.16));
   --gold: #f5c04e;
   --r-card: 22px; --r-pill: 999px;
   --ease-spring: cubic-bezier(.32,.72,.24,1.08);
@@ -30,8 +36,8 @@ html[data-theme="dark"]{
   --text:#f2f5fa; --text-2:#98a2b3; --text-3:#6b7686;
   --card: rgba(255,255,255,.048); --card-br: rgba(255,255,255,.09);
   --card-hi: rgba(255,255,255,.085);
-  --chip: rgba(255,255,255,.06); --chip-on: rgba(124,92,255,.22);
-  --mark: rgba(48,213,168,.28);
+  --chip: rgba(255,255,255,.06); --chip-on: rgba(255,67,111,.22);
+  --mark: rgba(12,236,253,.28);
   --skel: rgba(255,255,255,.06);
   --topbar: rgba(10,14,23,.72);
 }
@@ -43,8 +49,8 @@ html[data-theme="light"]{
      и строку поиска; .97 глазом не отличить от .92, а bleed — вчетверо тише */
   --card: rgba(255,255,255,.97); --card-br: rgba(16,20,28,.07);
   --card-hi: #ffffff;
-  --chip: rgba(16,20,28,.05); --chip-on: rgba(124,92,255,.14);
-  --mark: rgba(48,213,168,.3);
+  --chip: rgba(16,20,28,.05); --chip-on: rgba(255,67,111,.14);
+  --mark: rgba(12,236,253,.3);
   --skel: rgba(16,20,28,.06);
   --topbar: rgba(244,245,248,.78);
   --shadow-card: 0 10px 28px rgba(24,32,48,.09);
@@ -61,14 +67,14 @@ body{
 /* фоновый слой: медленно плывущие кости/чипы + мягкое свечение сверху */
 #bg{position:fixed; inset:0; z-index:0; pointer-events:none}
 .glow{position:fixed; inset:-20% -20% 40%; z-index:0; pointer-events:none;
-  background:radial-gradient(50% 45% at 50% 0%, rgba(124,92,255,.14), transparent 70%),
-             radial-gradient(34% 30% at 78% 12%, rgba(48,213,168,.10), transparent 70%);
+  background:radial-gradient(50% 45% at 50% 0%, rgba(255,67,111,.14), transparent 70%),
+             radial-gradient(34% 30% at 78% 12%, rgba(12,236,253,.10), transparent 70%);
 }
 /* светлая тема: свечение сверху почти не читалось на #f4f5f8 — альфа
    радиалок поднята, фон сразу «живой», а не серый лист */
 html[data-theme="light"] .glow{
-  background:radial-gradient(50% 45% at 50% 0%, rgba(124,92,255,.26), transparent 70%),
-             radial-gradient(34% 30% at 78% 12%, rgba(48,213,168,.22), transparent 70%);
+  background:radial-gradient(50% 45% at 50% 0%, rgba(255,67,111,.26), transparent 70%),
+             radial-gradient(34% 30% at 78% 12%, rgba(12,236,253,.22), transparent 70%);
 }
 .wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto;
   padding:0 18px calc(28px + env(safe-area-inset-bottom));}
@@ -79,8 +85,11 @@ html[data-theme="light"] .glow{
   backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
   border-bottom:1px solid var(--card-br); margin:0 -18px; padding-left:18px; padding-right:18px;}
 .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:inherit}
-.brand .logo{width:34px; height:34px; border-radius:10px; background:var(--grad-soft);
-  border:1px solid var(--card-br); display:grid; place-items:center; flex:none}
+.brand .logo{width:40px; height:40px; border-radius:50%; overflow:hidden; flex:none;
+  border:1px solid var(--card-br); background:var(--chip); box-shadow:0 2px 8px rgba(0,0,0,.16)}
+.brand .logo img{width:100%; height:100%; object-fit:cover; display:block; border-radius:inherit;
+  transition:scale .3s var(--ease-spring)}
+.brand:hover .logo img{scale:1.08}
 .brand b{font-size:17px; font-weight:700; letter-spacing:-.02em}
 .brand .count{margin-left:auto; font-size:12.5px; font-weight:600; color:var(--text-2);
   background:var(--chip); border:1px solid var(--card-br); padding:5px 11px; border-radius:var(--r-pill);
@@ -112,8 +121,8 @@ html[data-theme="light"] .glow{
 .search input::-webkit-search-results-button,
 .search input::-webkit-search-results-decoration{
   -webkit-appearance:none; appearance:none; display:none; width:0; height:0}
-.search input:focus{border-color:rgba(124,92,255,.55); background:var(--card-hi);
-  box-shadow:0 0 0 4px rgba(124,92,255,.14), var(--shadow-card)}
+.search input:focus{border-color:rgba(255,67,111,.55); background:var(--card-hi);
+  box-shadow:0 0 0 4px rgba(255,67,111,.14), var(--shadow-card)}
 .search .clear{position:absolute; right:10px; top:50%; transform:translateY(-50%);
   width:34px; height:34px; border-radius:50%; border:0; background:var(--chip); color:var(--text-2);
   font-size:16px; line-height:1; cursor:pointer; display:none; place-items:center}
@@ -128,7 +137,7 @@ html[data-theme="light"] .glow{
   border-radius:var(--r-pill); padding:8px 15px; font-size:13.5px; font-weight:600; cursor:pointer;
   font-family:inherit; transition:all .2s}
 .chip:hover{color:var(--text)}
-.chip.on{background:var(--chip-on); border-color:rgba(124,92,255,.5); color:var(--text)}
+.chip.on{background:var(--chip-on); border-color:rgba(255,67,111,.5); color:var(--text)}
 .meta{margin:18px 2px 6px; color:var(--text-3); font-size:13px; text-align:left; min-height:18px}
 
 /* ============ лента вакансий ============ */
@@ -151,7 +160,7 @@ html[data-theme="light"] .glow{
    борьбе с анимацией. Отдельные свойства translate/scale (Transforms L2)
    независимы от transform и складываются с ним; старые вёбкиты без них
    получают бордер/тень/нить, деградация тихая */
-.job:hover{background:var(--card-hi); border-color:rgba(124,92,255,.4);
+.job:hover{background:var(--card-hi); border-color:rgba(255,67,111,.4);
   translate:0 -5px; box-shadow:0 18px 40px rgba(0,0,0,.42)}
 html[data-theme="light"] .job:hover{box-shadow:0 18px 40px rgba(24,32,48,.17)}
 .job:active{translate:0 -1px; transition-duration:.1s}
@@ -167,7 +176,7 @@ html[data-theme="light"] .job:hover{box-shadow:0 18px 40px rgba(24,32,48,.17)}
    плашка поверх, анимируется только opacity — её тянет композитор */
 .job.flash{animation:rise .5s var(--ease-spring) forwards}
 .job.flash::after{content:""; position:absolute; inset:0; border-radius:inherit;
-  background:var(--chip-on); border:1px solid rgba(48,213,168,.45);
+  background:var(--chip-on); border:1px solid rgba(12,236,253,.45);
   opacity:0; animation:flashfade 1.6s ease 0s; pointer-events:none}
 @keyframes flashfade{35%{opacity:1}}
 .jhead{display:flex; gap:13px; align-items:flex-start}
@@ -175,7 +184,7 @@ html[data-theme="light"] .job:hover{box-shadow:0 18px 40px rgba(24,32,48,.17)}
   font-weight:700; font-size:19px; color:#fff; letter-spacing:0; margin-top:2px;
   transition:scale .35s var(--ease-spring), rotate .35s var(--ease-spring)}
 .jbody{flex:1; min-width:0}
-.jtitle{margin:0 0 3px; font-size:16.5px; font-weight:700; letter-spacing:-.015em; line-height:1.28}
+.jtitle{margin:0 0 3px; padding-right:24px; font-size:16.5px; font-weight:700; letter-spacing:-.015em; line-height:1.28}
 .jtitle mark{background:var(--mark); color:inherit; border-radius:4px; padding:0 2px}
 .jmeta{display:flex; flex-wrap:wrap; gap:4px 10px; color:var(--text-2); font-size:13px; align-items:center}
 .jmeta .dot{width:2.5px; height:2.5px; border-radius:50%; background:var(--text-3); flex:none}
@@ -234,11 +243,11 @@ footer a:hover{color:var(--text)}
   border:1px solid var(--card-br); background:var(--chip); border-radius:var(--r-pill);
   transition:color .2s, border-color .2s, background .2s}
 .src summary::-webkit-details-marker{display:none}
-.src summary:hover{color:var(--text); background:var(--chip-on); border-color:rgba(124,92,255,.45)}
+.src summary:hover{color:var(--text); background:var(--chip-on); border-color:rgba(255,67,111,.45)}
 .src .src-ico{font-size:13px}
 .src .src-arrow{font-size:10px; color:var(--text-3); transition:transform .25s var(--ease-spring)}
 .src[open] .src-arrow{transform:rotate(180deg)}
-.src[open] summary{color:var(--text); border-color:rgba(124,92,255,.45)}
+.src[open] summary{color:var(--text); border-color:rgba(255,67,111,.45)}
 .src-note{margin:12px auto 0; max-width:520px; text-align:center; color:var(--text-3)}
 .src-group{margin-top:12px}
 .src-cap{font-size:10.5px; font-weight:600; letter-spacing:.6px; text-transform:uppercase;
@@ -247,8 +256,8 @@ footer a:hover{color:var(--text)}
 .src-chip{font-size:12px; color:var(--text-2); background:var(--chip); border:1px solid var(--card-br);
   padding:4px 11px; border-radius:var(--r-pill); text-decoration:none; white-space:nowrap;
   transition:color .2s, background .2s, border-color .2s}
-.src-chip:hover{color:var(--text); background:var(--chip-on); border-color:rgba(124,92,255,.5)}
-:focus-visible{outline:2px solid rgba(124,92,255,.7); outline-offset:2px; border-radius:8px}
+.src-chip:hover{color:var(--text); background:var(--chip-on); border-color:rgba(255,67,111,.5)}
+:focus-visible{outline:2px solid rgba(255,67,111,.7); outline-offset:2px; border-radius:8px}
 @media (max-width:640px){
   .jico{width:40px; height:40px; border-radius:12px; font-size:17px}
   .jtitle{font-size:15.5px}
@@ -268,15 +277,7 @@ footer a:hover{color:var(--text)}
 <div class="wrap">
   <header class="topbar">
     <a class="brand" href="https://t.me/gwvaki" target="_blank" rel="noopener" aria-label="GambleWork, канал gwvaki">
-      <span class="logo" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="url(#g1)" stroke-width="2"/>
-          <circle cx="9" cy="9" r="1.7" fill="#7c5cff"/><circle cx="15" cy="9" r="1.7" fill="#7c5cff"/>
-          <circle cx="9" cy="15" r="1.7" fill="#30d5a8"/><circle cx="15" cy="15" r="1.7" fill="#30d5a8"/>
-          <defs><linearGradient id="g1" x1="3" y1="21" x2="21" y2="3">
-            <stop stop-color="#7c5cff"/><stop offset="1" stop-color="#30d5a8"/></linearGradient></defs>
-        </svg>
-      </span>
+      <span class="logo" aria-hidden="true"><img src="logo.png" alt="" width="40" height="40" decoding="async"></span>
       <b>GambleWork</b>
       <span class="count" id="brandCount"><b>—</b></span>
     </a>
@@ -329,7 +330,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    остаться в памяти на часы). Маркер в подвале снимает гадание: нет
    «v…» — старая страница, нужен перезагапуск. Бампать при каждом пуше,
    который меняет поведение. */
-const APP_VER = '2.0';
+const APP_VER = '2.1';
 $('#ver').textContent = ' · v' + APP_VER;
 
 /* ---------- аналитика витрины (правка 16.12: владелец хочет знать,
@@ -481,15 +482,20 @@ const FALLBACK_SOURCES = {
     // «фигуры всё ещё обрезанные» на любом телефоне (жалоба 19.12, фото)
     g.setTransform(dpr, 0, 0, dpr, c.width / 2, c.height / 2);
     g.lineWidth = lw;
+    // циановая семья (12,236,253) на белом вырождается в бледное небо —
+    // в светлой теме её штрих ведём глубже к синему (22,150,205),
+    // розовая и так достаточно тёмная; в тёмной, наоборот, новый неон ярче
+    // прежнего violet/mint — множитель штриха придушен с 1.6 до 1.3
+    const hue = LIGHT && s.hue === '12,236,253' ? '22,150,205' : s.hue;
     if (LIGHT) {
       // светлая тема (жалоба 28.12): штрих с α .08-.18 таял на #f4f5f8, а
       // БЕЛЫЕ точки пипов были белым по белому — «непонятно, что это
       // кубики и фишки». Контур плотнее (α .17-.38), точки — тёмными
       // чернилами (α .13-.29): фигуры читаются, оставаясь фоновыми
-      g.strokeStyle = `rgba(${s.hue},${Math.min(.5, s.a * 3.4)})`;
+      g.strokeStyle = `rgba(${hue},${Math.min(.5, s.a * 3.4)})`;
       g.fillStyle = `rgba(16,20,28,${Math.min(.4, s.a * 2.6)})`;
     } else {
-      g.strokeStyle = `rgba(${s.hue},${s.a * 1.6})`;
+      g.strokeStyle = `rgba(${s.hue},${s.a * 1.3})`;
       g.fillStyle = `rgba(255,255,255,${s.a * .95})`;
     }
     (s.die ? drawDie : drawChip)(g, s);
@@ -504,7 +510,7 @@ const FALLBACK_SOURCES = {
         vr: rnd(-.12, .12),                        // рад/с
         dx: rnd(-.036, .036), dy: rnd(-.027, .018),
         a: rnd(.05, .11), die: Math.random() < .62, face: 1 + (Math.random() * 6 | 0),
-        hue: Math.random() < .5 ? '124,92,255' : '48,213,168',
+        hue: Math.random() < .5 ? '255,67,111' : '12,236,253',
       };
       s.spr = sprite(s);
       return s;
@@ -585,7 +591,7 @@ function timeAgo(iso) {
   const d = h / 24 | 0;
   return d === 1 ? 'вчера' : `${d} ${plural(d,'день','дня','дней')} назад`;
 }
-const MONO = ['#7c5cff,#30d5a8','#2f8fff,#7c5cff','#30d5a8,#2fb98a','#8f6cf0,#2f8fff'];
+const MONO = ['#ff436f,#18b8e6','#18b8e6,#7c5cff','#ff436f,#7c5cff','#18b8e6,#ff436f'];
 function monogram(job, title, company) {
   const src = (company || title || job.title || 'G') + 'GW';
   const ch = [...src].find((c) => /\p{L}|\d/u.test(c)) || 'G';
