@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-28T13:52:16.366650+00:00",
+ "generated_at": "2026-12-28T14:29:01.510651+00:00",
  "window_days": 7,
- "count": 116,
+ "count": 117,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": 827450408,
+   "title": "Affiliate Manager",
+   "company": "iGaming Компания: NDA",
+   "salary": "",
+   "work_format": "Hybrid",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Задачи:\n\nИскать и привлекать вебмастеров, медиабаинговые команды и affiliate-сети; проводить переговоры, согласовывать условия и организовывать онбординг.\nСопровождать действующих партнёров, развивать сотрудничество, решать технические и организационные вопросы.\nКонтролировать качество и объёмы трафика, анализировать Click2Reg, Reg2Dep, ROI, LTV и повышать эффективность рекламных кампаний.\n\nТребования:\n\nОпыт Affiliate Manager в iGaming от 6 месяцев; опыт холодного поиска и привлечения партнёров, развитые навыки коммуникации и переговоров.\nПонимание CPA, RevShare, Hybrid, условий Baseline и Hold, воронки от клика до депозита; уверенное владение Excel / Google Sheets, аналитическое мышление, внимательность и проактивность.\nГрамотная письменная коммуникация на украинском языке и знание английского на уровне Intermediate и выше будут преимуществом.",
+   "contact": {
+    "display": "@anastasiya_leo12",
+    "url": "https://t.me/anastasiya_leo12"
+   },
+   "contact_url": "https://t.me/anastasiya_leo12",
+   "post_url": "https://t.me/gwvaki/239",
+   "status": "posted",
+   "posted_at": "2026-12-28T14:29:01+00:00",
+   "source": ""
+  },
   {
    "id": -295297404729558506,
    "title": "Head of CRM & Retention в iGaming",
