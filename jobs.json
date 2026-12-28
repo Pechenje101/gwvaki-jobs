@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-28T12:44:10.391878+00:00",
+ "generated_at": "2026-12-28T12:46:00.047591+00:00",
  "window_days": 7,
- "count": 114,
+ "count": 115,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,33 @@
   ]
  },
  "jobs": [
+  {
+   "id": 785775889,
+   "title": "Middle Product Manager",
+   "company": "Mobile Apps (iOS & Android)",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Middle",
+   "location": "",
+   "skills": [
+    "ProductManager",
+    "MobileApps",
+    "Remote",
+    "Fulltime",
+    "Middle"
+   ],
+   "description": "🌍 Remote | Full-time | US-based company\nАмериканская продуктовая компания с собственным портфелем мобильных B2C-приложений ищет Product Manager.\nЗадачи:\n▪️ Развитие существующих мобильных приложений.\n▪️ Оптимизация UX, onboarding и retention.\n▪️ Работа с монетизацией, подписками, paywalls и pricing.\n▪️ Проведение A/B-тестов и анализ продуктовых метрик.\n▪️ Улучшение ASO и конверсии.\nТребования:\n▪️ 3+ года опыта в Product Management.\n▪️ Опыт работы с мобильными B2C-приложениями.\n▪️ Практический опыт с подписочной моделью монетизации или In-App Purchases.\n▪️ Знание Amplitude, Mixpanel или Firebase.\n▪️ Подтверждённые кейсы роста продуктовых метрик.\nПлюсом будет опыт работы с RevenueCat, Adapty, AppsFlyer, Adjust.\n📩 CV и ссылки на приложения, с которыми работали, присылайте в личные сообщения.\n#вакансия #ProductManager #MobileApps #Remote #Fulltime #Middle\n\nКонтакт @MBershadska",
+   "contact": {
+    "display": "@MBershadska",
+    "url": "https://t.me/MBershadska"
+   },
+   "contact_url": "https://t.me/MBershadska",
+   "post_url": "https://t.me/gwvaki/235",
+   "status": "posted",
+   "posted_at": "2026-12-28T12:46:00+00:00",
+   "source": ""
+  },
   {
    "id": 900376196,
    "title": "Lead AI Engineer, Internal Operations (iGaming, remote)",
