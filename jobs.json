@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-29T13:01:28.602628+00:00",
+ "generated_at": "2026-12-29T13:23:35.342178+00:00",
  "window_days": 7,
- "count": 126,
+ "count": 127,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,31 @@
   ]
  },
  "jobs": [
+  {
+   "id": 873780405,
+   "title": "Senior Product Manager (iGaming / Aggregation Platform)",
+   "company": "Solvero Group",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "Senior",
+   "location": "",
+   "skills": [
+    "qa",
+    "figma",
+    "analytics"
+   ],
+   "description": "Industry: iGaming, aggregation\n\nWe are looking for an experienced Senior Product Manager to take ownership of key areas of our multi-brand aggregation platform: driving complex product initiatives, developing scalable platform solutions, and enhancing the player experience across brands and markets.\n\nPriority will be given to candidates with experience in platform products supporting multiple brands or markets.\n\nResponsibilities:\n\nOwn and drive major product areas within the iGaming platform.\nManage initiatives end-to-end, from discovery and requirements to release and post-launch optimization.\nContribute to the platform roadmap and long-term product strategy.\nAnalyze product flows, identify gaps, and proactively propose improvements.\nChallenge requirements when necessary and find solutions that can be reused across brands and markets.\nDefine requirements, user flows, business logic, edge cases, and acceptance criteria.\nBuild, maintain, and prioritize the product backlog.\nWork closely with Engineering and QA, take responsibility for solution quality, and coordinate dependencies between teams.\nWork directly with third-party iGaming providers and integration partners.\nSupport launches of new brands, markets, providers, and platform capabilities.\nMonitor product performance after release and improve the platform based on data and feedback.\nCommunicate decisions, priorities, risks, and dependencies to technical and business stakeholders.\n\nRequirements:\n\n4+ years of product management experience within aggregation.\nStrong understanding of the iGaming ecosystem and player lifecycle.\nProven experience independently owning complex digital products or major product areas.\nAbility to translate complex business requirements into clear, actionable specifications.\nStrong analytical and problem-solving skills.\nExperience working closely with Engineering and QA teams.\nStrong stakeholder management and communication skills.\nAbility to manage multiple priorities and dependencies in a fast-moving environment.\nExperience with Agile, Jira, Confluence, Figma, and analytics platforms.",
+   "contact": {
+    "display": "@talentbymariko",
+    "url": "https://t.me/talentbymariko"
+   },
+   "contact_url": "https://t.me/talentbymariko",
+   "post_url": "https://t.me/gwvaki/258",
+   "status": "posted",
+   "posted_at": "2026-12-29T13:23:35+00:00",
+   "source": ""
+  },
   {
    "id": -799837383741792055,
    "title": "AI-First Game Developer (Slots)",
