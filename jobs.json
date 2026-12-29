@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-29T15:00:42.070279+00:00",
+ "generated_at": "2026-12-29T15:01:04.432924+00:00",
  "window_days": 7,
- "count": 116,
+ "count": 117,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -907637214849008314,
+   "title": "Corporate Administrator",
+   "company": "NDA",
+   "salary": "",
+   "work_format": "Remote",
+   "employment_type": "",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "Legal"
+   ],
+   "description": "Режим работы: удаленный или офис (Лимасол)\n\n📊 Твои обязанности:\n• сопровождать компании в разных юрисдикциях\n• проводить регистрации, ликвидации, corporate changes и лицензирование\n• вести корпоративную документацию и реестры\n• сопровождать KYC/KYB и банковские процедуры\n• взаимодействовать с банками, провайдерами и юридическими консультантами\n\n🦸‍♂️ Что от тебя ждут:\n• опыт в Corporate Administration / Legal Operations / Compliance от 3 лет\n• сильный опыт корпоративных и compliance-процедур\n• опыт работы с международными юрисдикциями\n• свободный English\n• юридический бэкграунд будет плюсом\n\n🎗 Условия:\n• международная iGaming-компания ищет опытного Corporate Administrator для сопровождения группы компаний в разных юрисдикциях\n• удаленный формат или офис в Лимасоле\n\n✅ Контакт для связи\n\n#Legal\n\nПодпишитесь на наш второй канал с вакансиями — FinTech Office🖥️",
+   "contact": {
+    "display": "@nonna_valeika",
+    "url": "https://t.me/nonna_valeika"
+   },
+   "contact_url": "https://t.me/nonna_valeika",
+   "post_url": "https://t.me/gwvaki/265",
+   "status": "posted",
+   "posted_at": "2026-12-29T15:01:04+00:00",
+   "source": ""
+  },
   {
    "id": -907637214849008310,
    "title": "Head of Marketing",
