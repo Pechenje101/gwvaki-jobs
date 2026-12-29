@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-29T13:00:11.813893+00:00",
+ "generated_at": "2026-12-29T13:00:20.936417+00:00",
  "window_days": 7,
- "count": 118,
+ "count": 119,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,31 @@
   ]
  },
  "jobs": [
+  {
+   "id": -936699517200237880,
+   "title": "Head of CRM & Retention",
+   "company": "",
+   "salary": "",
+   "work_format": "",
+   "employment_type": "",
+   "grade": "Principal",
+   "location": "",
+   "skills": [
+    "CRM",
+    "iGaming",
+    "vacancy"
+   ],
+   "description": "Вертикаль: iGaming\n\nИщем руководителя CRM-направления, который возглавит команду, выстроит стратегию удержания пользователей и будет отвечать за рост LTV.\n\nЗадачи:\n• Разрабатывать и реализовывать CRM-стратегию.\n• Управлять командой, развивать сотрудников и выстраивать процессы.\n• Настраивать Customer Journeys, автоматизации и триггерные коммуникации в Customer.io.\n• Развивать email, push и другие каналы коммуникации;\n• Внедрять сегментацию и персонализацию.\n• Анализировать поведение пользователей и метрики Retention, Churn, LTV, ARPU, Revenue.\n• Проводить A/B-тесты и проверять гипотезы.\n• Разрабатывать механики удержания и реактивации пользователей.\n• Определять KPI направления и отвечать за их выполнение.\n\nТребования:\n• От 3 лет опыта в CRM / Retention Marketing.\n• Опыт управления командой или построения CRM-направления.\n• Уверенное владение Customer.io.\n• Опыт разработки и реализации CRM-стратегий.\n• Понимание поведенческой аналитики и ключевых метрик удержания.\n• Умение принимать решения на основе данных.\n\nБудет плюсом:\n• Опыт работы в iGaming, Gambling или Betting.\n• Опыт работы с рынками СНГ и разными сегментами аудитории.\n\n#CRM #iGaming #vacancy",
+   "contact": {
+    "display": "@vvvvvvhgtegy",
+    "url": "https://t.me/vvvvvvhgtegy"
+   },
+   "contact_url": "https://t.me/vvvvvvhgtegy",
+   "post_url": "https://t.me/gwvaki/250",
+   "status": "posted",
+   "posted_at": "2026-12-29T13:00:20+00:00",
+   "source": ""
+  },
   {
    "id": -352041098526330874,
    "title": "Менеджер платёжных агентов / Cash Agent / MobCash",
