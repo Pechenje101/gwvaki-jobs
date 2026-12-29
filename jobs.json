@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-29T14:30:30.167251+00:00",
+ "generated_at": "2026-12-29T14:30:34.376181+00:00",
  "window_days": 7,
- "count": 129,
+ "count": 130,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -1134794626809463200,
+   "title": "Sales Manager (криптоплатежи)",
+   "company": "",
+   "salary": "Зарплата по итогам собеседования",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Международный платежный сервис ищет менеджера для B2B-продаж мерчантам из e-commerce, iGaming, Forex и SaaS.\n\nЧто делать:\n• Вести полный цикл продаж\n• Искать B2B-мерчантов\n• Проводить демонстрации продукта\n• Вести переговоры\n• Закрывать сделки\n• Сопровождать онбординг клиентов\n• Обсуждать варианты интеграции\n\nЧто уметь:\n• Иметь от 2 лет опыта в B2B Sales или BD в криптоплатежах\n• Иметь самостоятельно закрытые сделки\n• Знать криптоэквайринг, USDT и USDC\n• Понимать процесс merchant onboarding\n• Свободно владеть английским языком\n• Русский язык будет плюсом\n\nЧто предлагают:\n• Полностью удаленную работу\n• Полную занятость",
+   "contact": {
+    "display": "@tegrean",
+    "url": "https://t.me/tegrean"
+   },
+   "contact_url": "https://t.me/tegrean",
+   "post_url": "https://t.me/gwvaki/261",
+   "status": "posted",
+   "posted_at": "2026-12-29T14:30:34+00:00",
+   "source": ""
+  },
   {
    "id": -936699517200237881,
    "title": "Business Development Manager",
