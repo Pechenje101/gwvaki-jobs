@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-29T14:30:34.376181+00:00",
+ "generated_at": "2026-12-29T14:30:55.988343+00:00",
  "window_days": 7,
- "count": 130,
+ "count": 131,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,27 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963597,
+   "title": "TRAFFIC ACCOUNT MANAGER",
+   "company": "",
+   "salary": "Компенсация по итогам интервью",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [],
+   "description": "Продукт: Международная iGaming-компания; присутствие более чем в 75 странах; работа с источниками трафика DSP, SSP, Ad Exchanges, Web Networks, OEM.\n\nMust Have:\nот 1 года опыта работы с High-Risk вертикалями (Gambling, iGaming, Adult, Crypto, FinTech);\nпонимание DSP, SSP, RTB, OpenRTB и рекламных форматов;\nопыт поиска, привлечения и подключения новых источников трафика;\nопыт проведения B2B-переговоров и согласования коммерческих условий;\nнавыки развития партнёрских отношений и оптимизации условий сотрудничества;\nанглийский язык от B1+.\n\nКонтакты для отклика: @s_brzn",
+   "contact": {
+    "display": "@s_brzn",
+    "url": "https://t.me/s_brzn"
+   },
+   "contact_url": "https://t.me/s_brzn",
+   "post_url": "https://t.me/gwvaki/262",
+   "status": "posted",
+   "posted_at": "2026-12-29T14:30:55+00:00",
+   "source": ""
+  },
   {
    "id": -1134794626809463200,
    "title": "Sales Manager (криптоплатежи)",
