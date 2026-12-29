@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-29T13:01:15.927695+00:00",
+ "generated_at": "2026-12-29T13:01:23.341971+00:00",
  "window_days": 7,
- "count": 124,
+ "count": 125,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,29 @@
   ]
  },
  "jobs": [
+  {
+   "id": -117987524671963593,
+   "title": "AML OFFICER",
+   "company": "",
+   "salary": "Компенсация по итогам интервью",
+   "work_format": "Remote",
+   "employment_type": "Full-time",
+   "grade": "",
+   "location": "",
+   "skills": [
+    "sql"
+   ],
+   "description": "Продукт: Международная компания; криптоплатёжный шлюз для iGaming-индустрии.\n\nMust Have:\nот 5 лет опыта в AML / Compliance в криптоиндустрии;\nопыт работы с Chainalysis, TRM Labs, Elliptic;\nзнание KYC, KYT, KYB и Travel Rule;\nопыт API-интеграций и знание SQL;\nпонимание MiCA и требований CASP;\nопыт взаимодействия с продуктовыми командами и регуляторами;\nанглийский C1 и свободный русский язык.\n\nКонтакты для отклика: @olga_HRmatch",
+   "contact": {
+    "display": "@olga_HRmatch",
+    "url": "https://t.me/olga_HRmatch"
+   },
+   "contact_url": "https://t.me/olga_HRmatch",
+   "post_url": "https://t.me/gwvaki/256",
+   "status": "posted",
+   "posted_at": "2026-12-29T13:01:23+00:00",
+   "source": ""
+  },
   {
    "id": -117987524671963592,
    "title": "SENIOR INFLUENCE MANAGER",
