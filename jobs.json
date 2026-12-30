@@ -1,9 +1,9 @@
 {
  "channel": "@gwvaki",
  "channel_url": "https://t.me/gwvaki",
- "generated_at": "2026-12-30T12:12:38.443981+00:00",
+ "generated_at": "2026-12-30T13:49:26.392092+00:00",
  "window_days": 7,
- "count": 95,
+ "count": 96,
  "sources": {
   "tg_channels": [
    "cpa_people",
@@ -37,6 +37,35 @@
   ]
  },
  "jobs": [
+  {
+   "id": 1683759,
+   "title": "Team Lead of Affiliate Department (Gambling)",
+   "company": "",
+   "salary": "",
+   "work_format": "remote · global",
+   "employment_type": "",
+   "grade": "lead",
+   "location": "",
+   "skills": [
+    "team leadership",
+    "gambling",
+    "affiliate marketing",
+    "partner management",
+    "affiliate management",
+    "affiliate networks",
+    "geo market analysis"
+   ],
+   "description": "🌟\n🌟\n\n🙋‍♂️ Шукаємо сильного спеціаліста, який очолить команду!\n\nРозглядаємо кандидатів з управлінським досвідом та сильних Senior Affiliate Managers, які готові перейти на наступний кар'єрний рівень\n\n📍\nВіддалена робота\n\n* готова команда\n\n* потужна інфраструктура\n\nВажливо ☝🏼\n\n* від 2-3 рокiв досвіду роботи в Affiliate Marketing\n\n* обов'язковий досвід роботи в Affiliate Network\n\n* глибоке розуміння вертикалі Gambling\n\n* розуміння ринку, партнерських моделей, принципів роботи з різними GEO\n\n* сильні лідерські та комунікативні навички\n\nПропонуємо\n⏳\n\n* конкурентну ЗП\n\n* участь у міжнародних конференціях\n\n* оплачувані відпустки\n\n* можливість офіційного працевлаштування\n\n…\n🧑‍💻",
+   "contact": {
+    "display": "@hrv_mbt",
+    "url": "https://t.me/hrv_mbt"
+   },
+   "contact_url": "https://t.me/hrv_mbt",
+   "post_url": "https://t.me/gwvaki/270",
+   "status": "posted",
+   "posted_at": "2026-12-30T13:49:26+00:00",
+   "source": "hirify_rest"
+  },
   {
    "id": -936699517200237884,
    "title": "Middle / Senior ASO Specialist",
